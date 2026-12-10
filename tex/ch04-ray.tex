@@ -1,0 +1,148 @@
+\chapter{平板波导（一）：射线光学法}\label{ch:ray}
+
+\noindent 射线法把波导里的光看成在芯层里锯齿形前进的光线（锯齿波模型）。这种方法简单直观、\textbf{物理图像清楚}，能得到模式方程和基本传输特性；不过要知道模场的具体分布，还得靠第 5 章的波动方程法。\src{I2-s34}
+
+\section{平板波导的结构}\label{sec:slab}
+
+\begin{formula}{三层平板波导}\ix{平板波导}\ix{对称波导}\ix{非对称波导}
+\begin{itemize}
+\item \textbf{导波层}（芯层）：中间层，折射率 $n_1$ 最大，厚度 $t=2a$。
+\item \textbf{覆盖层}（上包层）：折射率 $n_3<n_1$。
+\item \textbf{衬底层}（下包层）：折射率 $n_2<n_1$。
+\end{itemize}
+$n_2=n_3$ 时为\textbf{对称}平板波导，否则为\textbf{非对称}。通常取 $n_2\ge n_3$，即衬底不低于覆盖层，例如覆盖层是空气的情况。坐标取 $x$ 垂直于膜层，$y$ 沿膜层且结构在 $y$ 方向无限均匀，$z$ 为传播方向。\src{I2-s33,46}
+\end{formula}
+
+\begin{warn}[厚度用 $t$ 还是 $2a$]
+射线法课件用的是全厚度 $t$；波动方程法课件则把芯层放在 $-a\le x\le a$，全厚度 $t=2a$，而 $V$ 参数里用的是\textbf{半厚度} $a$。所以代数之前先看清题目给的是全厚度还是半厚度，这里是\textbf{最常见的一倍误差的来源}。
+\end{warn}
+
+\section{自洽条件：模式方程的射线法推导}\label{sec:selfcons}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\fill[gray!10] (0,1.6) rectangle (10,2.3); \node[anchor=west] at (10.1,1.95) {$n_3$};
+\fill[gray!28] (0,0) rectangle (10,1.6); \node[anchor=west] at (10.1,0.8) {$n_1$};
+\fill[gray!16] (0,-0.7) rectangle (10,0); \node[anchor=west] at (10.1,-0.35) {$n_2$};
+\draw (0,0)--(10,0); \draw (0,1.6)--(10,1.6);
+\draw[->,thick] (0.5,0)--(2.5,1.6); \draw[->,thick] (2.5,1.6)--(4.5,0); \draw[->,thick] (4.5,0)--(6.5,1.6); \draw[->,thick] (6.5,1.6)--(8.5,0);
+\draw[dashed] (2.5,1.6)--(2.5,0.4); \draw (2.5,1.1) arc (-90:-141.3:0.5); \node at (2.2,0.85) {$\theta$};
+\draw[<->] (9.4,0)--(9.4,1.6) node[midway,right] {$t=2a$};
+\node[font=\scriptsize] at (2.5,1.85) {$-\phi_{13}$}; \node[font=\scriptsize] at (4.5,-0.25) {$-\phi_{12}$};
+\draw[->,thick,gray] (0.5,-1.0)--(3.0,-1.0) node[right,black] {$\beta=n_1k_0\sin\theta$（沿 $z$）};
+\draw[->,thick,gray] (7.5,-1.35)--(7.5,-0.8);
+\node[font=\scriptsize,anchor=west] at (7.6,-1.1) {$k_x=n_1k_0\cos\theta$（沿 $x$）};
+\end{tikzpicture}
+
+{\small 锯齿光线：每次在上界面反射多出 $-\phi_{13}$，在下界面反射多出 $-\phi_{12}$。波矢 $n_1k_0$ 拆成横向 $k_x$ 和纵向 $\beta$。}
+\end{center}
+
+\begin{exam}{推导：平板波导的模式方程（课件中的请推导题）\src{I2-s47--53}}
+\textbf{第 1 步}（物理要求）：要维持光波在导波层内传播，同一束平面波经过上下各一次全反射后，必须和原来的波\textbf{同相叠加}，否则多次反射后的各部分会互相抵消。这个要求叫\textbf{自洽条件}（self-consistency）。
+
+\textbf{第 2 步}（分解波矢）：芯层里的平面波波矢大小为 $n_1k_0$，和界面法线的夹角为 $\theta$，所以横向分量 $k_x=n_1k_0\cos\theta$，纵向分量 $\beta=n_1k_0\sin\theta$。纵向的相位 $\beta z$ 对来回两束波相同，不影响自洽，因此\textbf{只需看横向}。
+
+\textbf{第 3 步}（横向往返一趟的相位）：从下界面出发向上，走过厚度 $t$ 积累相位 $k_xt$；在上界面全反射，相位加 $-\phi_{13}$；向下再走 $t$，积累 $k_xt$；在下界面全反射，加 $-\phi_{12}$。总计
+\[
+2k_xt-\phi_{12}-\phi_{13}.
+\]
+\textbf{第 4 步}（同相条件）：回到出发点时总相位必须是 $2\pi$ 的整数倍：
+\[
+\boxed{2n_1k_0t\cos\theta-\phi_{12}-\phi_{13}=2m\pi},\qquad m=0,1,2,\dots
+\]
+\textbf{第 5 步}（课件的几何说法）：课件图中，从 $A$ 点直接到 $B$ 点所积累的相位，与从 $A$ 点反射、经 $C$ 点再反射所积累的相位，二者之差必须为 $2\pi$ 的整数倍。两条路的几何光程差算出来正好是 $2n_1t\cos\theta$，再加上两次反射相移，\textbf{得到的是同一个式子}。
+\end{exam}
+
+\begin{idea}[为什么叫横向谐振]
+单看第 3 步的横向部分，它就是一个长度为 $t$ 的\textbf{法布里-珀罗腔}，两面镜子的反射相移分别是 $-\phi_{12}$、$-\phi_{13}$，腔内往返相位为 $2\pi$ 的整数倍时才谐振。不同的是，这里镜子的相移随角度 $\theta$ 变化，所以得到的是关于 $\theta$ 的超越方程。
+\end{idea}
+
+\section{TE 和 TM 的射线法模式方程}\label{sec:raymodeeq}
+
+\begin{formula}[label=fml:raymode]{射线法模式方程（除以 2 后的形式）}\ix{特征方程}
+把全反射相移代入并除以 2：
+
+\textbf{TE 模}：
+\[
+n_1k_0t\cos\theta-\arctan\frac{\sqrt{n_1^2\sin^2\theta-n_2^2}}{n_1\cos\theta}-\arctan\frac{\sqrt{n_1^2\sin^2\theta-n_3^2}}{n_1\cos\theta}=m\pi .
+\]
+\textbf{TM 模}：
+\[
+n_1k_0t\cos\theta-\arctan\left[\frac{n_1^2}{n_2^2}\frac{\sqrt{n_1^2\sin^2\theta-n_2^2}}{n_1\cos\theta}\right]-\arctan\left[\frac{n_1^2}{n_3^2}\frac{\sqrt{n_1^2\sin^2\theta-n_3^2}}{n_1\cos\theta}\right]=m\pi .
+\]
+其中上、下界面的全反射相移（TE）为 $\phi_{1j}=2\arctan\dfrac{\sqrt{n_1^2\sin^2\theta-n_j^2}}{n_1\cos\theta}$，$j=2,3$；TM 在 $\arctan$ 内多乘 $(n_1/n_j)^2$。\src{I2-s53}
+\end{formula}
+
+\begin{idea}[方程说明了什么]
+这个方程的未知数只有一个角度 $\theta$。给定 $m$，最多只能解出一个 $\theta_m$，所以\textbf{模式是分立的}。$m$ 越大，需要的横向相位 $k_xt$ 就越大，于是 $\cos\theta$ 越大、$\theta_m$ 越小（光线越陡），$\beta_m=n_1k_0\sin\theta_m$ 也随之变小。
+
+再比较两种偏振：同一个 $m$ 下 TM 的相移更大，所以 TM 模的 $\theta$ 略小、$\beta$ 略小，也就是说，\textbf{同阶 TM 模的有效折射率略低于 TE 模}。
+\end{idea}
+
+\section{传播常数和有效折射率}\label{sec:beta}
+
+\begin{formula}{传播常数、有效折射率}\ix{传播常数}\ix{有效折射率}
+芯层中平面波的波矢为 $k_1=n_1k_0$，它的两个分量是
+\[
+k_{1x}=n_1k_0\cos\theta,\qquad k_{1z}=n_1k_0\sin\theta .
+\]
+定义\textbf{传播常数} $\beta=k_{1z}=n_1k_0\sin\theta$，\textbf{有效折射率} $\neff=\beta/k_0=n_1\sin\theta$。\src{I2-s54}
+\end{formula}
+
+\begin{idea}[有效折射率是什么]
+整个模式沿 $z$ 前进时，就好像一束平面波在折射率为 $\neff$ 的均匀材料里传播，相速度为 $c/\neff$，沿 $z$ 的波长为 $\lambda/\neff$。由于光一部分在芯层、一部分在包层，$\neff$ 介于两者之间，可以理解成\textbf{按场的分布加权得到的平均折射率}。
+\end{idea}
+
+\section{导模存在条件，导模与辐射模}\label{sec:guidecond}
+
+\subsection{导模条件和三类光}
+
+\begin{formula}{导模存在条件}\ix{导模}\ix{导模条件}
+导模要求上、下界面都发生全反射，即$\theta>\theta_{c12}=\arcsin(n_2/n_1)$ 且 $\theta>\theta_{c13}=\arcsin(n_3/n_1)$。用 $\beta$ 表示就是
+\[
+k_0n_2<\beta<k_0n_1,\quad k_0n_3<\beta<k_0n_1\qquad\Longleftrightarrow\qquad \max(n_2,n_3)<\neff<n_1 .
+\]
+\src{I2-s54--55}
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,>=Stealth]
+\draw[->] (0,0)--(11.5,0) node[right] {$\neff$};
+\foreach \x/\l in {3/$n_3$,6/$n_2$,9.5/$n_1$} \draw (\x,0.1)--(\x,-0.1) node[below] {\l};
+\node[align=center] at (1.4,0.55) {辐射模\\（上下都漏）};
+\node[align=center] at (7.75,0.55) {导模\\（上下都全反射）};
+\node[align=center] at (1.4,-0.75) {$\neff<n_3$};
+\node[align=center] at (7.75,-0.75) {$n_2<\neff<n_1$};
+\node[align=center] at (4.5,-0.75) {$n_3<\neff<n_2$};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (3,-1.05)--(6,-1.05) node[midway,below=4pt,align=center] {衬底辐射模\\（只从衬底漏）};
+\node at (10.5,0.45) {$\neff>n_1$ 无解};
+\end{tikzpicture}
+
+{\small 以 $n_2>n_3$ 为例，按 $\neff=n_1\sin\theta$ 的大小把芯层中的光分成三类。}
+\end{center}
+
+\begin{formula}{按入射角分类（$n_2>n_3$）}\ix{辐射模}\ix{衬底模}
+\begin{itemize}
+\item $\theta>\theta_{c12}$：上下都全反射，\textbf{导模}（$\theta$ 只能取模式方程允许的分立值）。
+\item $\theta_{c13}<\theta<\theta_{c12}$：上界面全反射，下界面部分透射，光逐渐漏进衬底，\textbf{衬底辐射模}。
+\item $\theta<\theta_{c13}$：上下都部分透射，\textbf{辐射模}（空气辐射模）。
+\end{itemize}
+和导模不同，辐射模的 $\theta$（即 $\beta$）\textbf{可以连续取值}，而且沿传播方向有损耗。\src{I2-s55,89}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{射线法的答题步骤与算例}
+
+\begin{recipe}[label=rc:ray]{射线法题目的答题步骤}
+\begin{enumerate}
+\item 画三层结构和锯齿光线，标出 $\theta$（光线和界面法线的夹角）、$t$、$n_1,n_2,n_3$。
+\item 写全反射条件和临界角 $\theta_{c12},\theta_{c13}$，说明导模要求 $\theta$ 同时大于二者。
+\item 写自洽条件 $2n_1k_0t\cos\theta-\phi_{12}-\phi_{13}=2m\pi$，交代每一项的来源（横向往返相位、两次全反射相移）。
+\item 代入 TE 或 TM 的相移（F\ref{fml:raymode}），得到关于 $\theta$ 的超越方程。
+\item 由 $\theta_m$ 得 $\beta_m=n_1k_0\sin\theta_m$、$\neff=n_1\sin\theta_m$；检查 $\max(n_2,n_3)<\neff<n_1$。
+\item 要求场分布、模式数、截止时，换到第 5 章的波动方程法和 $V$ 参数（\pageref{sec:Vb}）。
+\end{enumerate}
+\end{recipe}
+
+\begin{exam}{数值例：从 $\neff$ 反推光线角}
+对称波导 $n_1=1.5$，$n_2=n_3=1.45$，$t=6\,\mu$m，$\lambda=1.55\,\mu$m。由第 5 章解出 TE$_0$、TE$_1$、TE$_2$ 的有效折射率为 1.4962、1.4851、1.4676（\pageref{ex:symnum}）。对应的光线角 $\theta_m=\arcsin(\neff/n_1)$ 分别为$85.9^\circ$、$81.9^\circ$、$78.1^\circ$，都大于临界角 $\theta_c=\arcsin(1.45/1.5)=75.2^\circ$。阶数越高，光线越陡、越接近临界角，\textbf{模式也就被关得越松}。
+\end{exam}

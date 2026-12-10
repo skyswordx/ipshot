@@ -1,0 +1,183 @@
+\chapter{界面反射与全反射}\label{ch:tir}
+
+\noindent 波导靠全反射关住光，所以本章要回答两件事：什么条件下会发生全反射，以及全反射时反射光多了多少相位。后一个问题的答案，也就是\textbf{全反射相移}，会原样进入第 4 章的模式方程。本章内容取自 \src{I2-s35--45}。
+
+\section{反射定律与 Snell 定律}\label{sec:snell}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\fill[gray!20] (-3,0) rectangle (3,2); \node at (2.4,-1.7) {$n_2$}; \node at (2.4,1.7) {$n_1$};
+\draw (-3,0)--(3,0) node[right] {$z$}; \draw[dashed,->] (0,2)--(0,-2) node[below] {$x$（法线，指向 $n_2$）};
+\draw[->,thick] (-1.0,1.73)--(0,0) node[pos=0.4,left] {入射 $\bm k_i$};
+\draw[->,thick] (0,0)--(1.0,1.73) node[pos=0.6,right] {反射 $\bm k_r$};
+\draw[->,thick] (0,0)--(1.43,-1.26) node[pos=0.7,right] {折射 $\bm k_t$};
+\draw (0,0.7) arc (90:120:0.7); \node at (-0.25,0.95) {$\theta_i$};
+\draw (0,0.9) arc (90:60:0.9); \node at (0.3,1.12) {$\theta_r$};
+\draw (0,-0.8) arc (-90:-41.4:0.8); \node at (0.42,-0.98) {$\theta_t$};
+\end{tikzpicture}
+
+{\small 坐标约定：界面为 $x=0$，$x$ 轴沿法线从 $n_1$ 指向 $n_2$，光沿 $z$ 方向前进。图中按 $n_1=1.5$、$n_2=1.0$ 画（灰色为光密的 $n_1$），入射角 $30^\circ$，折射角 $48.6^\circ$，折射光偏离法线。}
+\end{center}
+
+\begin{formula}{反射定律、折射定律}\ix{Snell 定律}
+因为\textbf{界面上电场的切向分量处处连续}，三束波在界面上的相位因子 $\ee^{ik_{z}z}$ 必须对每个 $z$ 都相同，所以
+\[
+k_{zi}=k_{zr}=k_{zt}\quad\Longrightarrow\quad n_1k_0\sin\theta_i=n_1k_0\sin\theta_r=n_2k_0\sin\theta_t ,
+\]
+\[
+\boxed{\theta_i=\theta_r,\qquad n_1\sin\theta_i=n_2\sin\theta_t}
+\]
+此外，反射光在入射面内，和入射光分居法线两侧。\src{I2-s37--38}
+\end{formula}
+
+\begin{idea}[Snell 定律说的是什么]
+Snell 定律表达的是\textbf{沿界面方向的波矢分量跨过界面保持不变}。这个分量到了波导里就叫传播常数 $\beta=n_1k_0\sin\theta$，而 $\beta$ 守恒这件事在整门课里会反复出现，耦合、光栅、棱镜耦合都要用到它。
+\end{idea}
+
+\section{Fresnel 公式}\label{sec:fresnel}
+
+\subsection{TE 反射系数的推导}
+
+\begin{exam}{推导：TE 波的反射系数（照抄）\src{I2-s39--40}}
+\textbf{第 1 步}（切向电场连续）：TE 波的电场只有 $y$ 分量，平行于界面：
+\[
+E_i+E_r=E_t .\tag{1}
+\]
+\textbf{第 2 步}（切向磁场连续）：磁场在入射面内，切向分量是 $H\cos\theta$：
+\[
+H_i\cos\theta_i-H_r\cos\theta_i=H_t\cos\theta_t .\tag{2}
+\]
+\textbf{第 3 步}（$H$ 换成 $E$）：$H=\sqrt{\varepsilon/\mu}\,E\propto nE$，代入 (2)：
+$n_1E_i\cos\theta_i-n_1E_r\cos\theta_i=n_2E_t\cos\theta_t$。
+
+\textbf{第 4 步}（消去 $E_t$）：把 (1) 代入，$(n_1\cos\theta_i-n_2\cos\theta_t)E_i=(n_1\cos\theta_i+n_2\cos\theta_t)E_r$，所以
+\[
+r_{\TE}=\frac{E_r}{E_i}=\frac{n_1\cos\theta_i-n_2\cos\theta_t}{n_1\cos\theta_i+n_2\cos\theta_t}.
+\]
+\textbf{第 5 步}（用 Snell 定律消去 $\theta_t$）：$n_2\cos\theta_t=\sqrt{n_2^2-n_1^2\sin^2\theta_i}$，得
+\[
+r_{\TE}=\frac{n_1\cos\theta_i-\sqrt{n_2^2-n_1^2\sin^2\theta_i}}{n_1\cos\theta_i+\sqrt{n_2^2-n_1^2\sin^2\theta_i}} .
+\]
+\end{exam}
+
+\hbneed{6\baselineskip}\subsection{TE 与 TM 的反射系数}
+
+\begin{formula}{Fresnel 反射系数}\ix{Fresnel 公式}
+\[
+r_{\TE}=\frac{n_1\cos\theta_i-\sqrt{n_2^2-n_1^2\sin^2\theta_i}}{n_1\cos\theta_i+\sqrt{n_2^2-n_1^2\sin^2\theta_i}},\qquad
+r_{\TM}=\frac{n_2^2\cos\theta_i-n_1\sqrt{n_2^2-n_1^2\sin^2\theta_i}}{n_2^2\cos\theta_i+n_1\sqrt{n_2^2-n_1^2\sin^2\theta_i}} .
+\]
+TM 的式子等价于 $r_{\TM}=\dfrac{n_2\cos\theta_i-n_1\cos\theta_t}{n_2\cos\theta_i+n_1\cos\theta_t}$（分子分母同乘 $n_2$）。\src{I2-s40}
+\end{formula}
+
+\begin{warn}[TE 和 TM 别抄反]
+TE 的分子是 $n_1\cos\theta_i-n_2\cos\theta_t$（\textbf{同侧折射率配同侧角}）；TM 的分子是 $n_2\cos\theta_i-n_1\cos\theta_t$（\textbf{交叉配}）。全反射时 TM 的相移公式里之所以多出 $(n_1/n_2)^2$，就是从这个交叉来的。
+\end{warn}
+
+\section{全内反射}\label{sec:tirr}
+
+\begin{formula}{临界角与全反射条件}\ix{全反射}\ix{临界角}
+设光从光密介质 $n_1$ 射向光疏介质 $n_2$（$n_1>n_2$），Fresnel 公式里的根号 $\sqrt{n_2^2-n_1^2\sin^2\theta_i}$ 在
+\[
+\theta_c=\arcsin\frac{n_2}{n_1}
+\]
+处变为零。$\theta_i<\theta_c$ 时根号为实数，$r$ 也是实数且 $|r|<1$，光部分反射、部分折射；$\theta_i\ge\theta_c$ 时根号变成虚数，$r$ 成为复数且 $|r|=1$，这就是\textbf{全反射}，它的等价写法是 $k_{zi}=n_1k_0\sin\theta_i\ge k_2=n_2k_0$。全内反射（TIR）是\textbf{光波导的物理基础}。\src{I2-s41--42}
+\end{formula}
+
+\begin{exam}{数值例：玻璃 / 空气界面}
+$n_1=1.5,\ n_2=1.0$：$\theta_c=\arcsin(1/1.5)=41.8^\circ$。换成掺锗石英波导 $n_1=1.47,\ n_2=1.46$，则 $\theta_c=\arcsin(1.46/1.47)=83.3^\circ$，只有\textbf{非常贴着界面走的光}才能被关住。而硅 / SiO$_2$（$3.48/1.444$）的 $\theta_c=24.5^\circ$，\textbf{在很大的角度范围内都能全反射}。
+\end{exam}
+
+\section{全反射相移}\label{sec:tirphase}
+
+\subsection{全反射相移的推导}
+
+\begin{exam}{推导：全反射时 $r_{\TE}=\ee^{-i\phi_{\TE}}$ \src{I2-s42--44}}
+\textbf{第 1 步}：$\theta_i>\theta_c$ 时 $n_2^2-n_1^2\sin^2\theta_i<0$，根号写成
+\[
+\sqrt{n_2^2-n_1^2\sin^2\theta_i}=\pm i\sqrt{n_1^2\sin^2\theta_i-n_2^2}.
+\]
+\textbf{第 2 步}（取号）：取 $+i$。理由是，折射区的场为 $\ee^{i(k_{xt}x+\beta z)}$，$k_{xt}=k_0\sqrt{n_2^2-n_1^2\sin^2\theta_i}$；取 $+i$ 时 $k_{xt}=i\alpha$，场为 $\ee^{-\alpha x}$，在 $n_2$ 中\textbf{离开界面指数衰减}；取 $-i$ 会指数增长到无穷，不合物理。
+
+\textbf{第 3 步}：记 $a=n_1\cos\theta_i$，$b=\sqrt{n_1^2\sin^2\theta_i-n_2^2}$，则
+\[
+r_{\TE}=\frac{a-ib}{a+ib}=\frac{\sqrt{a^2+b^2}\,\ee^{-i\phi/2}}{\sqrt{a^2+b^2}\,\ee^{i\phi/2}}=\ee^{-i\phi},\qquad \frac{\phi}{2}=\arctan\frac ba .
+\]
+它的模为 1（全反射），反射光相对入射光有相移 $-\phi$。
+
+\textbf{TM 同理}：把同一个 $+ib$ 代进 $r_{\TM}$，得到 $r_{\TM}=\dfrac{n_2^2\cos\theta_i-i\,n_1b}{n_2^2\cos\theta_i+i\,n_1b}$，所以 $\tan\dfrac{\phi_{\TM}}2=\dfrac{n_1b}{n_2^2\cos\theta_i}=\Big(\dfrac{n_1}{n_2}\Big)^2\dfrac{b}{n_1\cos\theta_i}$，多出来的 $(n_1/n_2)^2$ 就是这样来的。
+\end{exam}
+
+\hbneed{6\baselineskip}\subsection{相移公式及其随入射角的变化}
+
+\begin{formula}[label=fml:tirphase]{全反射相移}\ix{全反射相移}
+\[
+\phi_{\TE}=2\arctan\frac{\sqrt{n_1^2\sin^2\theta-n_2^2}}{n_1\cos\theta}
+=2\arctan\frac{\sqrt{\sin^2\theta-(n_2/n_1)^2}}{\cos\theta},
+\]
+\[
+\phi_{\TM}=2\arctan\left[\Big(\frac{n_1}{n_2}\Big)^{2}\frac{\sqrt{n_1^2\sin^2\theta-n_2^2}}{n_1\cos\theta}\right].
+\]
+这里 $r=\ee^{-i\phi}$。在 $\theta=\theta_c$ 时 $\phi=0$，随着 $\theta\to90^\circ$（掠入射），$\phi\to\pi$。又因为 $(n_1/n_2)^2>1$，同一角度下总有 $\phi_{\TM}>\phi_{\TE}$。\src{I2-s44--45}
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.6cm,xlabel={入射角 $\theta$ / 度},ylabel={相移 $\phi$ / 度},
+ xmin=40,xmax=90,ymin=0,ymax=185,grid=major,grid style={gray!20},legend pos=south east,
+ tick label style={font=\scriptsize},label style={font=\small},legend style={font=\scriptsize}]
+\addplot[thick,domain=41.82:89.9,samples=120] {2*atan(sqrt(2.25*sin(x)^2-1)/(1.5*cos(x)))};
+\addlegendentry{$\phi_{\TE}$}
+\addplot[thick,dashed,domain=41.82:89.9,samples=120] {2*atan(2.25*sqrt(2.25*sin(x)^2-1)/(1.5*cos(x)))};
+\addlegendentry{$\phi_{\TM}$}
+\draw[dotted] (axis cs:41.8,0)--(axis cs:41.8,185);
+\node[font=\scriptsize,anchor=west] at (axis cs:42,170) {$\theta_c=41.8^\circ$};
+\end{axis}
+\end{tikzpicture}
+
+{\small 全反射相移随入射角的变化（$n_1=1.5$，$n_2=1.0$）。实线 TE，虚线 TM。$\theta=60^\circ$ 时 $\phi_{\TE}=95.7^\circ$，$\phi_{\TM}=136.2^\circ$。}
+\end{center}
+
+\hbneed{6\baselineskip}\subsection{相移的符号约定与课件图}
+
+\begin{warn}[两种写法的相位符号]
+\begin{itemize}
+\item 本书和课件写 $r=\ee^{-i\phi}$，$\phi>0$，模式方程里于是出现 $-\phi_{12}-\phi_{13}$。有的教材写 $r=\ee^{i2\Phi}$，$\Phi<0$，形式不同但等价。\textbf{答题时沿用课件的写法}。
+\item TM 的 $(n_1/n_2)^2$ 放在 $\arctan$ 里面，乘的是正切值，\textbf{不是乘在整个相移外面}。
+\item \textbf{课件 \src{I2-s45} 的相移图横轴 $\theta_1$ 是光线与界面的夹角}（掠射角），等于 $90^\circ-\theta$。图中空气与玻璃界面的 $\phi_c=48^\circ$ 指 $\theta_1=48^\circ$，对应入射角 $42^\circ$，就是临界角。相移从 $\theta_1=0$（掠入射）的 $180^\circ$ 降到 $\theta_1=48^\circ$ 的 0。课件按 $\theta_1$ 写的公式（$n=n_1/n_2$）：
+$\tan\frac{\delta_N}{2}=\frac{\sqrt{n^2\cos^2\theta_1-1}}{n\sin\theta_1}$（垂直分量，即 TE），$\tan\frac{\delta_P}{2}=\frac{n\sqrt{n^2\cos^2\theta_1-1}}{\sin\theta_1}$（平行分量，即 TM）。把 $\cos\theta_1=\sin\theta$、$\sin\theta_1=\cos\theta$ 代入，就是上面 F\ref{fml:tirphase} 的两式。
+\end{itemize}
+\end{warn}
+
+\section{倏逝波}\label{sec:evan}
+
+\subsection{衰减系数与穿透深度}
+
+\begin{formula}{倏逝波的衰减系数和穿透深度}\ix{倏逝波}\ix{穿透深度}
+全反射时光疏介质里的场为
+\[
+E\propto\ee^{-\alpha x}\ee^{i\beta z},\qquad \alpha=k_0\sqrt{n_1^2\sin^2\theta-n_2^2}=\sqrt{\beta^2-k_0^2n_2^2},\qquad \beta=n_1k_0\sin\theta .
+\]
+这个场沿界面（$z$）照常前进，沿法向（$x$）却指数衰减，所以它的\textbf{等振幅面与等相位面相互垂直}。场衰减到 $1/\ee$ 的距离叫\textbf{穿透深度} $d_p=1/\alpha$，量级为波长的几分之一到几倍。
+
+入射角越接近临界角，$\alpha$ 越小，场伸得越远；掠入射时 $\alpha$ 最大，场伸得最浅。理想全反射时，倏逝波沿 $x$ \textbf{不带走能量}（时间平均能流的 $x$ 分量为零）。
+\src{I2-s9,41,62,83}
+\end{formula}
+
+\begin{idea}[倏逝波为什么重要]
+后面的模式方程里出现的 $\alpha_2,\alpha_3$，就是两侧倏逝波的衰减系数。倏逝尾巴还决定了波导之间怎样相互影响：两根波导靠得很近时，一根的倏逝尾巴会伸到另一根里，光就耦合过去，\textbf{这就是定向耦合器的原理}（旧版讲义的内容，见附录 A）。
+
+同样因为有这条尾巴，\textbf{包层不能做得太薄}，否则尾巴碰到下面的高折射率衬底（例如硅），光就会漏出去。
+\end{idea}
+
+\hbneed{6\baselineskip}\subsection{全反射类题目的步骤}
+
+\begin{recipe}{全反射类题目怎么做}
+\begin{enumerate}
+\item 判断方向：必须\textbf{从光密到光疏}（$n_1>n_2$）才可能全反射。
+\item 求 $\theta_c=\arcsin(n_2/n_1)$，比较入射角。
+\item 小于临界角：用 Fresnel 公式求实数 $r$，反射率 $R=|r|^2$。
+\item 大于临界角：$|r|=1$，用 F\ref{fml:tirphase} 写相移，TM 记得 $(n_1/n_2)^2$。
+\item 问场分布：光疏一侧写 $\ee^{-\alpha x}$，$\alpha=k_0\sqrt{n_1^2\sin^2\theta-n_2^2}$，说明根号前取 $+i$ 的理由。
+\end{enumerate}
+\end{recipe}

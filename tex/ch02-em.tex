@@ -1,0 +1,160 @@
+\chapter{电磁场基础：麦克斯韦方程、边界条件、平面波}\label{ch:em}
+
+\noindent 后面所有推导的起点只有两样，一是\textbf{无源麦克斯韦方程}，二是\textbf{界面上的边界条件}。课件对此的原话是：六个方程、六个未知数，加上初始条件和边界条件，解方程，This is all we do。\src{I2-s20}
+
+\section{无源麦克斯韦方程}\label{sec:maxwell}
+
+\subsection{方程组与物质方程}
+
+\begin{formula}{无源、时域麦克斯韦方程}\ix{麦克斯韦方程}
+\[
+\nabla\times\bm E=-\mu\frac{\partial\bm H}{\partial t},\qquad
+\nabla\times\bm H=\varepsilon\frac{\partial\bm E}{\partial t},\qquad
+\nabla\cdot\bm D=0,\qquad \nabla\cdot\bm B=0 .
+\]
+物质方程（光频、非磁性介质）：
+\[
+\bm D=\varepsilon\bm E=n^2\varepsilon_0\bm E,\qquad \bm B=\mu\bm H=\mu_0\bm H .
+\]
+其中 $\bm E$ 是电场强度，$\bm H$ 是磁场强度，$\bm D$ 是电位移，$\bm B$ 是磁感应强度。\textbf{折射率} $n=\sqrt{\varepsilon/\varepsilon_0}=\sqrt{\varepsilon_r}$。\src{I2-s18--20}
+\end{formula}
+
+\begin{idea}[为什么只看两个旋度方程]
+无源时，两个散度方程可以由旋度方程推出（对旋度方程取散度即得；严格地说，时域里这样只能得到散度不随时间变，还要加上初始时刻散度为零的条件，时谐场则直接成立），所以\textbf{独立的只有两个旋度方程}。它们展开以后是 6 个分量方程，正好对应 $\bm E$、$\bm H$ 的 6 个未知分量。\src{I2-s20}
+\end{idea}
+
+\hbneed{6\baselineskip}\subsection{旋度的分量写法}
+
+\begin{formula}{旋度的分量写法（推导波动方程时照抄）}\ix{旋度}
+\[
+\nabla\times\bm E=-\mu\partial_t\bm H:\quad
+\begin{cases}
+\partial_yE_z-\partial_zE_y=-\mu\,\partial_tH_x\\
+\partial_zE_x-\partial_xE_z=-\mu\,\partial_tH_y\\
+\partial_xE_y-\partial_yE_x=-\mu\,\partial_tH_z
+\end{cases}
+\]
+\[
+\nabla\times\bm H=\varepsilon\partial_t\bm E:\quad
+\begin{cases}
+\partial_yH_z-\partial_zH_y=\varepsilon\,\partial_tE_x\\
+\partial_zH_x-\partial_xH_z=\varepsilon\,\partial_tE_y\\
+\partial_xH_y-\partial_yH_x=\varepsilon\,\partial_tE_z
+\end{cases}
+\]
+散度：$\nabla\cdot\bm A=\partial_xA_x+\partial_yA_y+\partial_zA_z$。\src{I2-s19}
+\end{formula}
+
+\section{边界条件}\label{sec:boundary}
+
+\begin{formula}{界面上的边界连续条件}\ix{边界条件}
+设 $\bm n$ 为界面法向，1、2 表示界面两侧（无自由电荷、无面电流）：
+\[
+\bm n\times(\bm E_1-\bm E_2)=0,\quad \bm n\times(\bm H_1-\bm H_2)=0,\quad
+\bm n\cdot(\bm D_1-\bm D_2)=0,\quad \bm n\cdot(\bm B_1-\bm B_2)=0 .
+\]
+概括起来就是：\textbf{$\bm E$ 和 $\bm H$ 的切向分量连续，$\bm D$ 和 $\bm B$ 的法向分量连续}。\src{I2-s21}
+\end{formula}
+
+\begin{idea}[后面怎么用]
+第 3 章推 Snell 定律和 Fresnel 公式时，用的就是电场、磁场的切向分量在界面上\textbf{处处相等}。
+
+到了第 5 章的平板波导，TE 模的 $E_y$ 是切向分量，所以连续；$H_z\propto\partial E_y/\partial x$ 也是切向分量，因此 $\partial E_y/\partial x$ 同样连续。TM 模的情况类似，$H_y$ 连续，$E_z\propto\frac1{n^2}\partial H_y/\partial x$ 也连续，而这里多出来的 $1/n^2$，正是 TM 特征方程里 $(n_1/n_2)^2$ 的来源。
+\end{idea}
+
+\section{基本光学量}\label{sec:basiclaws}
+
+\begin{formula}{光速、波长、折射率}\ix{折射率}\ix{波数}
+\[
+c=3\times10^8\ \text{m/s},\qquad \lambda=\frac{c}{\nu},\qquad c_n=\frac cn,\qquad \lambda_n=\frac{\lambda_0}{n},\qquad
+k=\frac{2\pi}{\lambda_n}=\frac{2\pi n}{\lambda_0}=nk_0=n\frac{\omega}{c}.
+\]
+常见折射率：空气 1.00027，水 1.33，玻璃（SiO$_2$）1.47，钻石 2.42，硅 3.5。两种介质相比，折射率大的叫\textbf{光密介质}，小的叫\textbf{光疏介质}。\src{I2-s22}
+
+\textbf{课件这里给的是粗略值}，所以和书里别处的数不完全一样。按常见数据，熔融石英在可见光（589 nm）约 1.458，在 1550 nm 约 1.444，第零章说的 1.46 左右就是这个量级；掺锗的石英芯层略高，例题里取 1.47 左右；硅在 1550 nm 约 3.48。本书例题按 1550 nm 取 SiO$_2$ 包层 1.444、硅 3.48。
+\end{formula}
+
+\begin{warn}[$\lambda$ 指哪个波长]
+课件和本书的 $\lambda$、$\lambda_0$、$\lambda_c$ 若不特别说明都是\textbf{真空波长}，$k_0=2\pi/\lambda$。介质中的波长是 $\lambda/n$，不要把它代进 $k_0$。
+\end{warn}
+
+\section{用复数表示时谐场}\label{sec:phasor}
+
+\subsection{复振幅与时间导数}
+
+\begin{formula}{复振幅与时间导数}\ix{复振幅}\ix{时谐场}
+任意正弦时变量都可以写成一个复数的实部：
+\[
+A(\bm x,t)=|A(\bm x)|\cos(\omega t+\varphi_0)=\mathrm{Re}\big[A(\bm x)\ee^{-i\omega t}\big],\qquad A(\bm x)=|A(\bm x)|\ee^{-i\varphi_0}.
+\]
+$A(\bm x)$ 叫\textbf{复振幅}，它只是空间的函数；矢量场对每个分量分别这样处理。时间因子取 $\ee^{-i\omega t}$ 时，时间导数变成乘法：
+\[
+\frac{\partial}{\partial t}\to-i\omega,\qquad \frac{\partial^2}{\partial t^2}\to-\omega^2 .
+\]
+\src{I2-s23--24}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{时谐方程与符号约定}
+
+\begin{formula}{时谐场的无源麦克斯韦方程}
+\[
+\nabla\times\bm E=i\omega\mu_0\bm H,\qquad \nabla\times\bm H=-i\omega\varepsilon\bm E,\qquad \nabla\cdot\bm D=0,\qquad\nabla\cdot\bm B=0 .
+\]
+\src{I2-s57}
+\end{formula}
+
+\begin{warn}[课件里时谐方程的符号]
+\begin{itemize}
+\item 课件 \src{I2-s25} 把两式都写成了 $-j\omega$，和 \src{I2-s57} 的 $\nabla\times\bm E=i\omega\mu_0\bm H$ 不一致。按 $\partial_t\to-i\omega$ 代入 $\nabla\times\bm E=-\mu\partial_t\bm H$，应得 $+i\omega\mu\bm H$，所以以 \src{I2-s57} 为准。
+\item 也有教材取时间因子 $\ee^{+j\omega t}$，这时 $\partial_t\to+j\omega$，所有式子里的 $j$ 都要变号，但\textbf{物理结论不变}。答题时先写一句约定，保证前后一致就行。
+\end{itemize}
+\end{warn}
+
+\section{单色平面波}\label{sec:planewave}
+
+\subsection{平面波与等相位面的移动}
+
+\begin{formula}{沿任意方向传播的平面波}\ix{平面波}
+\[
+\bm E(\bm r,t)=\bm E_0\exp[i(\bm k\cdot\bm r-\omega t)],\qquad
+\bm k=k_x\bm e_x+k_y\bm e_y+k_z\bm e_z=k(\cos\theta_x,\cos\theta_y,\cos\theta_z),
+\]
+$|\bm k|=k=nk_0$，$\theta_x,\theta_y,\theta_z$ 是 $\bm k$ 与三个坐标轴的夹角。课件把这三个角写作 $\alpha,\beta,\gamma$，这里换了字母，因为从第 3 章起 $\beta$ 专指传播常数、$\alpha$ 专指衰减系数。展开：$\bm E=\bm E_0\exp[i(k_xx+k_yy+k_zz)]\ee^{-i\omega t}$。
+\begin{itemize}
+\item $\bm k$ 的方向是传播方向，大小是介质中的波数。
+\item $\bm E$、$\bm H$、$\bm k$ 两两垂直（横波），$|\bm H_0|=\sqrt{\varepsilon/\mu}\,|\bm E_0|\propto n|\bm E_0|$。
+\item 按本书约定，指数里的\textbf{正相位代表相位落后}。原因是 $\cos(kz-\omega t)=\cos[\omega(t-z/v)]$，位置 $z$ 处的振动要比 $z=0$ 处晚 $z/v$ 才发生，所以 $kz$ 越大，相位越落后。
+\end{itemize}
+\src{I2-s26--29}
+\end{formula}
+
+\begin{exam}{课堂小测：等相位面往哪边移动 \xin\ \src{I2-s30--32}}
+\textbf{题}：$\bm E=\bm E_0\exp(ikz)\exp(-i\omega t)$，时间 $t$ 增加时，等相位面朝什么方向移动？(1) $-z$；(2) $+z$；(3) 不移动。
+
+\textbf{解}：总相位 $\Phi=kz-\omega t$。跟住一个等相位面，$\Phi=$ 常数，$\dd\Phi=k\dd z-\omega\dd t=0$，所以
+\[
+\frac{\dd z}{\dd t}=\frac{\omega}{k}=\frac{c}{n}>0 ,
+\]
+等相位面\textbf{朝 $+z$ 移动}，速度是相速度 $c/n$。选 (2)。
+
+\textbf{变式}：若写成 $\exp[i(\omega t-kz)]$，同样朝 $+z$；若写成 $\exp[i(kz+\omega t)]$，则朝 $-z$。不管怎么写，判断方法都一样，\textbf{令总相位为常数}，看 $\dd z/\dd t$ 的符号。
+\end{exam}
+
+\hbneed{6\baselineskip}\subsection{平面波与模式的关系}
+
+\begin{idea}[平面波和模式的关系]
+自由空间的平面波 $E_0\ee^{ikz}$ 在横向是均匀的，无限宽。波导模式 $E_0(x)\ee^{i\beta z}$ 在横向则有一个形状 $E_0(x)$，纵向仍像平面波一样前进，只是波数从 $nk_0$ 变成了 $\beta=\neff k_0$。
+
+反过来，把芯层里的模式拆开看，它就是\textbf{两束上下斜着走的平面波的叠加}，也就是第 4 章的锯齿光线。\src{I2-s84--85}
+\end{idea}
+
+\hbneed{6\baselineskip}\subsection{TE 与 TM 两种偏振}
+
+\begin{formula}{偏振的两个名字（第 3 章起要用）}\ix{偏振}
+入射面是入射光线和界面法线所在的平面，按场相对于它的方向，偏振分成两种：
+\begin{itemize}
+\item \textbf{TE 波（横电波，s 波）}：$\bm E\perp$ 入射面，$\bm H\parallel$ 入射面。
+\item \textbf{TM 波（横磁波，p 波）}：$\bm E\parallel$ 入射面，$\bm H\perp$ 入射面。
+\end{itemize}
+\textbf{任何偏振的光都可以分解成这两种成分}。在平板波导里（$xz$ 为入射面，$y$ 沿界面），TE 模只有 $E_y,H_x,H_z$，TM 模只有 $H_y,E_x,E_z$。\src{I2-s35--36}
+\end{formula}

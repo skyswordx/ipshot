@@ -1,0 +1,227 @@
+\chapter{数值方法：FDTD 及其他}\label{ch:fdtd}
+
+\noindent 平板波导还能靠手算，换成弯波导、光栅、微环、光子晶体或者纳米结构就算不动了，这时只能求助数值方法。它相当于\textbf{在电脑上做实验}（numerical experiments），比在实验室里做更便宜、更省时，也更方便可靠。本章依据课件 Numerical modeling methods（英文，\src{N-s1--25}）。FEM 虽然在讲义目录里列了出来，但新版讲义正文只讲到 FDTD 的实现流程为止。
+
+{\small\noindent\textbf{术语对照}：analytical 解析的，numerical 数值的，rigorous 严格的，simulate 模拟，optimization 优化，discretization 离散化，mesh 网格，derivative 导数，iteration 迭代，temporal evolution 随时间的演化。}
+
+\section{为什么要数值方法，有哪些方法}\label{sec:numover}
+
+\subsection{为什么需要严格数值方法}
+
+\begin{formula}{为什么需要严格数值方法（简答模板）}\ix{数值方法}
+要理解物理，离不开解析理论（如描述小球散射的 Mie 理论）和模型（如描述共振线形的 Fano 模型），可它们\textbf{只适用于简单的几何结构}，或者要带上很多假设。
+
+所以一旦要模拟纳米结构的电磁响应、做设计和优化，就得靠严格的数值方法来做数值实验，这比实验室实验更便宜、省时，也更方便可靠。
+
+结构类型不同，适用的方法也不同，例如光子晶体就可以用平面波展开法、FDTD 或传输矩阵法来算。
+
+所有这些方法都是在用某种技巧求解麦克斯韦方程。方法和商业软件虽然很多，但\textbf{没有一种方法（软件）能解决所有问题}，因此使用者必须熟悉软件本身、方法的原理和局限，也要熟悉自己所分析的问题。\src{N-s3--4}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{数值方法的分类}
+
+\begin{formula}{数值方法的分类}
+{\small
+\begin{tabular}{@{}P{3.4cm}P{5.6cm}P{5.6cm}@{}}
+\toprule
+分类维度 & 一类 & 另一类\\ \midrule
+频域 / 时域 & \textbf{频域}：矩量法 MoM、有限元 FEM、光栅模态法（傅里叶模态法 FMM、坐标变换法 C 方法） & \textbf{时域}：时域有限差分 FDTD、多分辨时域 MRTD、伪谱时域 PSTD\\
+离散什么 & \textbf{区域离散}：FEM、FDTD（整个计算区域都划网格） & \textbf{边界离散}：多重多极 MMP、辅助源法 MAS、无网格边界积分方程 BIE\\
+结构 & \textbf{周期结构}：FMM、C 方法、微分法、积分法、Rayleigh--Fourier 法、线方法 MoL & \textbf{非周期结构}：FDTD、FEM、非周期 FMM（a-FMM）、体积分法 VIM、迭代法、局部本征模法 LEMM\\
+其他 & 近场方法 & 远场方法\\
+ & 全矢量方法 & 近似方法\\
+\bottomrule
+\end{tabular}}
+\src{N-s4--7}
+\end{formula}
+
+\section{FDTD 与 FMM 的比较}\label{sec:compare}
+
+\begin{formula}{两类最常用方法的优缺点}\ix{FDTD}\ix{FMM}
+\begin{tabular}{@{}P{2.2cm}P{6.3cm}P{6.3cm}@{}}
+\toprule
+ & FDTD、FEM（复杂、尤其非周期结构） & FMM，又称 RCWA（周期结构、光栅）\\ \midrule
+优点 & 几乎任意复杂的几何都能建模；FDTD 能直接展示场随时间的演化；擅长近场响应的建模和表示 & 快（单次计算几秒）、准、高效；资源省，台式机内存够用；擅长光栅的远场响应\\
+缺点 & 计算量大：时间长，内存大（10 GB 以上） & 复杂图案结构（如球阵列）难处理；不适合非周期结构（虽有 a-FMM）\\
+\bottomrule
+\end{tabular}
+\src{N-s8}
+\end{formula}
+
+\section{有限差分原理}\label{sec:fd}
+
+\begin{formula}{中心差分}\ix{有限差分}\ix{中心差分}
+函数 $f(x)$ 在 $x_0$ 处的导数用有限差分近似：
+\[
+f'(x_0)\approx\frac{f(x_0+\Delta x/2)-f(x_0-\Delta x/2)}{\Delta x}.
+\]
+\src{N-s9}
+\end{formula}
+
+\begin{exam}{推导：中心差分的精度（泰勒展开）\src{N-s10}}
+\[
+f\Big(x_0\pm\frac{\Delta x}{2}\Big)=f(x_0)\pm\frac{\Delta x}{2}f'(x_0)+\frac{\Delta x^2}{8}f''(x_0)\pm\frac{\Delta x^3}{48}f'''(x_0)+\cdots
+\]
+两式相减，偶次项抵消：
+\[
+\frac{f(x_0+\Delta x/2)-f(x_0-\Delta x/2)}{\Delta x}=f'(x_0)+\frac{\Delta x^2}{24}f'''(x_0)+\cdots
+\]
+剩下的误差与 $\Delta x^2$ 成正比，这叫\textbf{二阶精度}，也就是说网格加密一倍，误差就降为原来的四分之一。时间导数也照此处理：$\partial_tf\approx[f^{n+1/2}-f^{n-1/2}]/\Delta t$，记 $f(x_i,t_n)\equiv f_i^n$，$x_i=(i-1)\Delta x$，$t_n=n\Delta t$。
+\end{exam}
+
+\section{Yee 网格}\label{sec:yee}
+
+\begin{formula}{FDTD 的出发点与网格}\ix{Yee 网格}
+从麦克斯韦旋度方程出发：
+\[
+\nabla\times\bm H=\varepsilon\frac{\partial\bm E}{\partial t},\qquad \nabla\times\bm E=-\mu\frac{\partial\bm H}{\partial t},
+\]
+把它们展开成 6 个分量方程，再把其中所有空间和时间的偏导数都换成有限差分。要做到这一步，先得把结构离散成网格，而且\textbf{整个计算区域（不只是散射体）都要划网格}。
+
+标准的网格叫 \textbf{Yee 网格}（Yee's lattice），它的巧妙之处在于\textbf{空间和时间两个方向上都错开半步}。在空间上，$\bm E$ 的分量放在单元格的棱上，$\bm H$ 的分量放在面心，二者错开半个网格，于是每个 $\bm E$ 分量都被四个 $\bm H$ 分量环绕，反过来也一样，这正好对应旋度的结构。
+
+在时间上，$\bm E$ 在整数时刻 $n\Delta t$ 更新，$\bm H$ 在半整数时刻 $(n+\frac12)\Delta t$ 更新，两者交替前进，这种推进方式叫\textbf{蛙跳}（leapfrog）。
+\src{N-s11--13}
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,x=1.1cm,y=1.1cm]
+\draw[->] (-0.3,0)--(8.6,0) node[right] {$z$};
+\draw[->] (-0.3,-1.8)--(-0.3,1.9) node[above] {$t$};
+\foreach \k in {0,...,4} {\fill (2*\k,0) circle (2pt);}
+\foreach \k/\l in {0/{$E_x$},1/{$E_x(k)$},2/{$E_x(k{+}1)$},3/{$E_x$},4/{$E_x$}} {\node[below] at (2*\k,-0.08) {\l};}
+\foreach \k/\l in {0/{$H_y$},1/{$H_y(k{+}\frac12)$},2/{$H_y$},3/{}} {\draw[fill=white] (2*\k+1,0.9) circle (2pt); \node[above] at (2*\k+1,0.95) {\l};}
+\foreach \k in {0,...,4} {\fill (2*\k,1.8) circle (2pt);}
+\foreach \k in {0,...,3} {\draw[fill=white] (2*\k+1,-0.9) circle (2pt);}
+\node[anchor=east] at (-0.4,0) {$n$}; \node[anchor=east] at (-0.4,0.9) {$n+\frac12$}; \node[anchor=east] at (-0.4,1.8) {$n+1$}; \node[anchor=east] at (-0.4,-0.9) {$n-\frac12$};
+\draw[->,gray] (2,0)--(2.9,0.83); \draw[->,gray] (4,0)--(3.1,0.83);
+\draw[->,gray] (3,0.9)--(3.9,1.72); \draw[->,gray] (5,0.9)--(4.1,1.72);
+\node[gray,align=left,anchor=west] at (5.4,1.3) {两侧的 $E$ 更新中间的 $H$，\\两侧的 $H$ 再更新中间的 $E$};
+\end{tikzpicture}
+
+{\small 一维 FDTD 的时空网格：实心点 $E_x$ 在整数格点和整数时刻，空心点 $H_y$ 在半格点和半整数时刻。}
+\end{center}
+
+\hbneed{30\baselineskip}% 排版：后面的推导框不拆页，标题跟它一起换页
+\section{一维 FDTD 更新公式}\label{sec:fdtd1d}
+
+\subsection{一维更新公式的推导}
+
+\begin{exam}{推导：一维（沿 $z$ 传播，$E_x$、$H_y$）的更新公式 \src{N-s17--23}}
+\textbf{第 1 步}（只留一维分量）：对沿 $z$ 传播、只有 $E_x$ 和 $H_y$ 的波，旋度方程化为
+\[
+\varepsilon\frac{\partial E_x}{\partial t}=-\frac{\partial H_y}{\partial z},\qquad \mu\frac{\partial H_y}{\partial t}=-\frac{\partial E_x}{\partial z}.
+\]
+\textbf{第 2 步}（在 $(k,\ n+\frac12)$ 处对第一式做中心差分）：
+\[
+\varepsilon\frac{E_x^{n+1}(k)-E_x^{n}(k)}{\Delta t}=-\frac{H_y^{n+\frac12}(k+\frac12)-H_y^{n+\frac12}(k-\frac12)}{\Delta z}.
+\]
+\textbf{第 3 步}（在 $(k+\frac12,\ n)$ 处对第二式做中心差分）：
+\[
+\mu\frac{H_y^{n+\frac12}(k+\frac12)-H_y^{n-\frac12}(k+\frac12)}{\Delta t}=-\frac{E_x^{n}(k+1)-E_x^{n}(k)}{\Delta z}.
+\]
+\textbf{第 4 步}（解出新值）：
+\[
+\boxed{H_y^{n+\frac12}(k+\tfrac12)=H_y^{n-\frac12}(k+\tfrac12)-\frac{\Delta t}{\mu\Delta z}\big[E_x^{n}(k+1)-E_x^{n}(k)\big]}
+\]
+\[
+\boxed{E_x^{n+1}(k)=E_x^{n}(k)-\frac{\Delta t}{\varepsilon\Delta z}\big[H_y^{n+\frac12}(k+\tfrac12)-H_y^{n+\frac12}(k-\tfrac12)\big]}
+\]
+\textbf{第 5 步}（怎么推进）：$t=0$ 加激励；$t=\frac12$ 用 $E$ 算出各处 $H$；$t=1$ 用 $H$ 算出各处 $E$；$t=\frac32$ 再算 $H$……如此往复。因为每一步只用到相邻格点的旧值，所以这种格式是\textbf{显式}的，不用解方程组。
+\end{exam}
+
+\hbneed{6\baselineskip}\subsection{稳定性与网格尺寸}
+
+\begin{warn}[两条课件没讲、但写代码一定会碰到的规则（补充）]
+\begin{itemize}
+\item \textbf{稳定性（Courant 条件）}：时间步不能取得太大，一维要求 $c\Delta t\le\Delta z$，三维要求 $\Delta t\le\dfrac{1}{c\sqrt{1/\Delta x^2+1/\Delta y^2+1/\Delta z^2}}$，一旦超过，计算就会数值发散。
+\item \textbf{网格尺寸}：一般取材料中波长的 $1/10$ 到 $1/20$，即 $\Delta\le\dfrac{\lambda}{10n}$。材料中的波长随折射率变短，所以高折射率材料（如硅）和细小结构的地方\textbf{要加密}。
+\end{itemize}
+\end{warn}
+
+\section{边界条件、光源、材料}\label{sec:bc}
+
+\subsection{边界条件与 PML}
+
+\begin{formula}{边界条件}\ix{PML}
+计算区域总要有边，边界上怎么处理分两类。一类是\textbf{屏蔽边界}，包括理想电导体 PEC（边界上切向 $\bm E=0$）和理想磁导体 PMC（切向 $\bm H=0$），它们常用于有对称性的问题，借助对称性可以只算一半或四分之一的区域。另一类是开放边界，包括吸收边界条件 ABC 和\textbf{完美匹配层 PML}。
+
+PML 是一层人为设计的吸收材料，理想情况下，任何角度、任何频率的出射波进入它\textbf{都不会反射}，而是被吸收掉（离散成网格计算时仍有很小的反射，但不为零），效果相当于把计算区域延伸到了无穷远，所以大多数实际问题都用它来解决。
+\src{N-s14}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{调制高斯脉冲光源}
+
+\begin{formula}{光源：调制高斯脉冲}\label{sec:source}\ix{高斯脉冲}
+\[
+E_i(t)=-\cos(\omega_0t)\exp\!\Big[-\frac{4\pi(t-t_0)^2}{\tau^2}\Big],\qquad
+|E_i(f)|\propto\exp\!\Big[-\frac{\pi(f-f_0)^2\tau^2}{4}\Big].
+\]
+这个光源在时域上是包络为高斯的振荡，在频域上是以 $f_0$ 为中心的高斯谱，脉冲越短（$\tau$ 越小），谱就越宽。用它的好处是\textbf{一次仿真就激发了一整段频率}，仿真结束后做一次傅里叶变换就能得到整条光谱（透射谱、反射谱），不必一个频率算一次。\src{N-s15}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{用解析模型拟合材料数据}
+
+\begin{formula}{材料}
+实测的材料数据（如金属、半导体的 $n(\lambda)$、$k(\lambda)$）\textbf{不能直接}用于 FDTD，因为时域算法需要的是 $\varepsilon$ 随频率变化的解析形式。所以通常的做法是\textbf{先用解析模型拟合实测数据}，再把拟合结果代入计算。常用的模型有（补充）：Drude 模型（金属自由电子）、Lorentz 模型（束缚电子共振）、Debye 模型及其组合。\src{N-s16}
+\end{formula}
+
+\section{FDTD 的完整流程}\label{sec:fdtdflow}
+
+\subsection{终止条件、监视器与实现流程}
+
+\begin{formula}{终止条件与监视器}
+仿真有两种终止条件，\textbf{满足其中一种就停下来}：一种是计算区域内的光能量低于设定的阈值（例如光已经被 PML 吸收完），另一种是仿真时间达到了预设值。
+
+结果靠\textbf{监视器}来记录，监视器也有两种。时域监视器记录某个区域内的场随时间的变化；频域监视器同样记录场随时间的变化，但会再做傅里叶变换，得到各个频率的场（光谱）。
+\src{N-s23--24}
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,node distance=4mm,
+ b/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=6.2cm}]
+\node[b] (a) {初始化（建模、划网格、设边界和材料）};
+\node[b,below=of a] (b) {加激励（光源）};
+\node[b,below=of b] (c) {$t_2=t_1+\Delta t/2$：更新全空间的 $\bm H$};
+\node[b,below=of c] (d) {$t_1=t_2+\Delta t/2$：更新全空间的 $\bm E$};
+\node[b,below=of d,diamond,aspect=3.2,text width=3.6cm,inner sep=1pt] (e) {满足两个终止条件之一？};
+\node[b,below=of e] (f) {后处理（傅里叶变换等）};
+\draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e); \draw[->] (e)--node[right]{是}(f);
+\draw[->] (e.east)--++(1.2,0) node[above,pos=0.4]{否} |- (c.east);
+\end{tikzpicture}
+
+{\small FDTD（Yee 算法）的实现流程。\src{N-s25} 图中沿用课件的记号：$t_1$ 是 $\bm E$ 所在的整数时刻，$t_2$ 是 $\bm H$ 所在的半整数时刻。每一步只把时间往前推半步，先由 $t_1$ 推到 $t_2$ 更新 $\bm H$，再由 $t_2$ 推到新的 $t_1$ 更新 $\bm E$，所以两个式子是交替赋值，\textbf{不是循环定义}。}
+\end{center}
+
+\hbneed{6\baselineskip}\subsection{FDTD 简答题的要点}
+
+\begin{recipe}[label=rc:fdtd]{FDTD 简答题怎么答}
+\begin{enumerate}
+\item \textbf{原理}：把麦克斯韦旋度方程中的时间、空间导数用中心差分代替，在 Yee 网格上 $\bm E$、$\bm H$ 空间错开半格、时间错开半步，交替显式更新。
+\item \textbf{关键设置}：网格（整个区域）、边界（PML 吸收出射波，PEC/PMC 用于对称）、光源（调制高斯脉冲，宽谱）、材料（实测数据拟合成解析模型）。
+\item \textbf{流程}：初始化 $\to$ 激励 $\to$ 更新 $H$ $\to$ 更新 $E$ $\to$ 判断终止 $\to$ 傅里叶变换后处理。
+\item \textbf{优缺点}：能处理任意几何，能看时域演化，擅长近场；缺点是计算量和内存大。周期结构的远场优先用 FMM/RCWA。
+\end{enumerate}
+\end{recipe}
+
+\hbneed{6\baselineskip}\subsection{一维 FDTD 的 Python 程序}
+
+\begin{idea}[自己动手：十几行的一维 FDTD（在自己电脑上跑）]
+下面的 Python 程序用归一化单位（$c=1$，$\Delta z=1$，$\Delta t=0.5$，满足 Courant 条件），在 $z=100$ 处注入调制高斯脉冲，在 $z=250$ 到 $350$ 放一块 $n=2$ 的介质。运行后可以看到脉冲在界面上部分反射，进入介质后变慢、变短。程序没有加 PML，\textbf{边界会把波全部反射回来}，所以计算时间取短一点就好。
+\small
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+N, steps, dt = 500, 700, 0.5        # 格点数、步数、时间步（dz=1, c=1）
+eps = np.ones(N); eps[250:350] = 4.0  # n = 2 的介质板
+E = np.zeros(N); H = np.zeros(N - 1)
+t0, tau, w0 = 60.0, 40.0, 2*np.pi/20  # 脉冲中心、宽度、载频（真空波长 20 格）
+for n in range(steps):
+    H -= dt * (E[1:] - E[:-1])                 # 用 E 更新 H（半格点）
+    E[1:-1] -= dt / eps[1:-1] * (H[1:] - H[:-1])  # 用 H 更新 E
+    t = n * dt
+    E[100] += -np.cos(w0*t) * np.exp(-4*np.pi*(t - t0)**2 / tau**2)  # 软源
+    if n % 140 == 139:                 # 避开 n=0 时的全零场
+        plt.plot(E + 2.5*(n//140), lw=0.8)
+plt.axvspan(250, 350, color='0.9'); plt.xlabel('z (cells)'); plt.show()
+\end{verbatim}
+\end{idea}

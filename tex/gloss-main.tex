@@ -1,0 +1,52 @@
+% 第 0 到 8 章给术语表的行：术语 & 释义 & 入门页 & 详解页\\  （由 tools/make_glossary.py 合并排序）
+倏逝波 & 全反射时界面外沿法向指数衰减、沿界面前进的场 & \pageref{sec:p-tir} & \pageref{sec:evan}\\
+边界条件 & 界面上 $\bm E$、$\bm H$ 切向连续，$\bm D$、$\bm B$ 法向连续 &  & \pageref{sec:boundary}\\
+波动方程（Helmholtz 方程） & $E''+(k_0^2n^2-\beta^2)E=0$，芯层振荡、包层衰减 & \pageref{sec:p-math} & \pageref{sec:waveeq}\\
+传播常数 $\beta$ & 模式沿 $z$ 的波数 $\beta=n_1k_0\sin\theta=\neff k_0$ & \pageref{sec:p-mode} & \pageref{sec:beta}\\
+穿透深度 $1/\alpha$ & 倏逝场衰减到 $1/\ee$ 的距离 $1/\alpha$ &  & \pageref{sec:evan}\\
+单模条件 & 只有基模：对称平板 $V<\pi/2$，$t<\lambda/(2\NA)$ & \pageref{sec:p-V} & \pageref{sec:modecount}\\
+导模 & 包层中指数衰减、$\beta$ 分立、无损耗的模式；$n_2<\neff<n_1$ & \pageref{sec:p-mode} & \pageref{sec:guidecond}\\
+导波层（芯层） & 中间折射率最大的一层 &  & \pageref{sec:slab}\\
+对称波导 & 衬底与覆盖层折射率相同；基模没有截止 &  & \pageref{sec:graph}\\
+非对称波导 & $n_2\ne n_3$；基模也有截止 &  & \pageref{sec:asym}\\
+辐射模 & 包层中振荡、$\beta$ 连续、沿传播方向有损耗 &  & \pageref{sec:orth}\\
+覆盖层 & 芯层上方的包层，折射率 $n_3$ &  & \pageref{sec:slab}\\
+衬底层 & 芯层下方的包层，折射率 $n_2$ &  & \pageref{sec:slab}\\
+衬底辐射模 & 上界面全反射、下界面漏光的光线，$n_3<\neff<n_2$ &  & \pageref{sec:guidecond}\\
+复振幅 & 去掉 $\ee^{-i\omega t}$ 后只依赖位置的复数 & \pageref{sec:p-math} & \pageref{sec:phasor}\\
+Fresnel 公式 & 界面反射系数；TE 同侧配，TM 交叉配 &  & \pageref{sec:fresnel}\\
+归一化传播常数 $b$ & $b=(\neff^2-n_2^2)/(n_1^2-n_2^2)\in[0,1)$ & \pageref{sec:p-whole} & \pageref{sec:Vb}\\
+归一化频率（$V$ 参数） & $V=k_0a\sqrt{n_1^2-n_2^2}$，决定模式数 & \pageref{sec:p-V} & \pageref{sec:Vb}\\
+光子学 & 研究光子的产生、控制、探测及应用的技术科学 &  & \pageref{sec:i-photonics}\\
+光源（FDTD） & 调制高斯脉冲，一次仿真得到宽谱 &  & \pageref{sec:bc}\\
+横向波矢 $k_x$ & $k_x=\sqrt{n_1^2k_0^2-\beta^2}=n_1k_0\cos\theta$ &  & \pageref{sec:fieldsol}\\
+横向谐振条件 & 同自洽条件 & \pageref{sec:p-self} & \pageref{sec:selfcons}\\
+集成光学 & 研究薄膜中光学现象及光学元件集成化的学科 & \pageref{sec:p-overview} & \pageref{sec:i-what}\\
+集成光路（PIC） & 用波导把多种光学元件集成在同一衬底上 &  & \pageref{sec:i-what}\\
+截止 & $\neff\to n_2$、$\alpha\to0$，场不再被束缚，$b=0$；对称平板 $V_c=m\pi/2$ & \pageref{sec:p-V} & \pageref{sec:cutoff}\\
+截止波长 $\lambda_c$ & 对称平板 $\lambda_c^{(m)}=2t\NA/m$ &  & \pageref{sec:cutoff}\\
+渐变折射率波导 & 芯层折射率连续变化，如 Ti 扩散 LiNbO$_3$ &  & \pageref{sec:i-material}\\
+临界角 $\theta_c$ & $\theta_c=\arcsin(n_2/n_1)$ & \pageref{sec:p-tir} & \pageref{sec:tirr}\\
+模式 & 横向形状固定、沿 $z$ 以 $\ee^{i\beta z}$ 前进的场 & \pageref{sec:p-mode} & \pageref{sec:field}\\
+模式数 & 对称平板每种偏振 $\lfloor2V/\pi\rfloor+1$ & \pageref{sec:p-V} & \pageref{sec:modecount}\\
+模式展开 & 任意入射场 = 各模式叠加，$E=\sum A_mE^{(m)}\ee^{i\beta_mz}$，系数用重叠积分 &  & \pageref{sec:expand}\\
+平板波导 & 三层介质、$y$ 方向无限均匀的波导 & \pageref{sec:p-overview} & \pageref{sec:slab}\\
+全反射 & 光密到光疏且超过临界角时 $|r|=1$ & \pageref{sec:p-tir} & \pageref{sec:tirr}\\
+全反射相移 $\phi$ & $r=\ee^{-i\phi}$，$\phi_{\TE}=2\arctan\frac{\sqrt{n_1^2\sin^2\theta-n_2^2}}{n_1\cos\theta}$ & \pageref{sec:p-tir} & \pageref{sec:tirphase}\\
+群速度 $v_g$、群折射率 $\ngr$ & $v_g=\dd\omega/\dd\beta=c/\ngr$ &  & \pageref{sec:Vb}\\
+射线光学法 & 把模式看成锯齿光线，用自洽条件求模式 & \pageref{sec:p-self} & \pageref{ch:ray}\\
+时域有限差分法（FDTD） & Yee 网格上用中心差分交替更新 $E$、$H$ & \pageref{sec:p-num} & \pageref{sec:yee}\\
+衰减系数 $\alpha_2,\alpha_3$ & 衬底、覆盖层中 $\alpha=\sqrt{\beta^2-k_0^2n_{2,3}^2}$ &  & \pageref{sec:fieldsol}\\
+特征方程 & $2k_xa=m\pi+\arctan\frac{\alpha_2}{k_x}+\arctan\frac{\alpha_3}{k_x}$；又称本征方程、色散方程、模式方程 & \pageref{sec:p-self} & \pageref{sec:charTE}\\
+TE 模（横电模） & Transverse Electric，电场只有 $E_y$（平行界面） & \pageref{sec:p-mode} & \pageref{sec:waveeq}\\
+TM 模（横磁模） & Transverse Magnetic，磁场只有 $H_y$；特征方程多 $(n_1/n_2)^2$ & \pageref{sec:p-mode} & \pageref{sec:charTM}\\
+图解法 & 画 $w=u\tan(u-m\pi/2)$ 与圆 $u^2+w^2=V^2$ 求交点 &  & \pageref{sec:graph}\\
+完美匹配层（PML） & 无反射吸收出射波的人工边界 & \pageref{sec:p-num} & \pageref{sec:bc}\\
+有效折射率 $\neff$ & $\neff=\beta/k_0$，介于包层和芯层折射率之间 & \pageref{sec:p-mode} & \pageref{sec:beta}\\
+有限差分 & 用相邻点函数值之差近似导数，中心差分二阶精度 &  & \pageref{sec:fd}\\
+Yee 网格 & $E$、$H$ 空间错开半格、时间错开半步，蛙跳更新 & \pageref{sec:p-num} & \pageref{sec:yee}\\
+正交性 & 不同导模重叠积分为零，$\int E^{(m)}E^{(s)*}\dd x\propto\delta_{ms}$ &  & \pageref{sec:orth}\\
+自洽条件 & 横向往返相位 $2k_xt-\phi_{12}-\phi_{13}=2m\pi$ & \pageref{sec:p-self} & \pageref{sec:selfcons}\\
+中心差分 & $f'\approx[f(x+\frac{\Delta}{2})-f(x-\frac{\Delta}{2})]/\Delta$ &  & \pageref{sec:fd}\\
+FMM（RCWA） & Fourier Modal Method，傅里叶模态法，周期结构（光栅）快而准 &  & \pageref{sec:compare}\\
+拍长 $L_\pi$ & TE$_0$、TE$_1$ 同时激发时光斑从一侧摆到另一侧的距离 $\pi/(\beta_0-\beta_1)$ &  & \pageref{sec:expand}\\

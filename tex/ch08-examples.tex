@@ -1,0 +1,127 @@
+\chapter{综合例题与答题模板}\label{ch:examples}
+
+\noindent 计算类的每组题前面先用一段话说明这类题要交出什么、该去哪一页查公式。解答都按考卷的格式写，\textbf{步骤可以照抄}，换上自己的数字即可。文中的数值都用 Python 核算过。
+
+\section{简答题}\label{sec:exA}
+
+\subsection{集成光学的定义与发展}
+
+\begin{exam}[label=ex:short1]{简答：什么是集成光学？它为什么比集成电路发展慢？}
+\textbf{答}：集成光学是研究媒质薄膜中的光学现象以及光学元器件集成化的学科，它的目标是用光波导把激光器、调制器、耦合器、探测器等集成在同一衬底上，构成具有一定功能的\textbf{集成光路}（PIC），如果再把电子器件也集成进来，就成了 OEIC。它建立在光电子学、光波导理论、激光技术和微细加工工艺的基础上。
+
+它发展得慢，是因为和集成电路相比\textbf{条件差得多}。集成电路只有一种材料（硅）、一个平台（CMOS）、一种基本元件（晶体管），还有统一的路线图；而集成光学的材料很多且互不兼容（GaAs、InP、LiNbO$_3$、聚合物、SiO$_2$、Si），工艺配方各不相同，基本元件的种类也多（激光器、探测器、调制器、滤波器），各公司的方案不统一，再加上器件尺寸受波长限制，只能在微米到厘米量级。（\pageref{sec:i-history}）
+\end{exam}
+
+\hbneed{6\baselineskip}\subsection{四种波导平台的比较}
+
+\begin{exam}[label=ex:short2]{简答：比较硅、InP、LiNbO$_3$、SiO$_2$ 四种波导平台}
+\textbf{答}：SiO$_2$（掺锗石英）\textbf{损耗最低}，适合无源器件（AWG、分束器），但折射率差小、器件大，不能发光和高速调制。硅（SOI）折射率差大、集成度高、与 CMOS 兼容，但间接带隙不能高效发光，需要异质集成激光器。
+
+InP 是直接带隙半导体，\textbf{可做激光器、高速调制器和光开关}，但损耗较大、晶圆小、成本高。LiNbO$_3$ 电光系数和非线性系数高，适合高速调制器，但传统扩散波导损耗较大、尺寸大。（\pageref{sec:i-material}）
+\end{exam}
+
+\section{界面与全反射}\label{sec:exB}
+
+\noindent 这类题给出折射率和入射角，问临界角、反射相移或倏逝场。做法是先判断光是不是\textbf{从光密介质射向光疏介质}、入射角有没有超过临界角，再根据情况选用 Fresnel 公式或全反射相移公式（\pageref{sec:tirphase}）。
+
+\begin{exam}[label=ex:tir]{玻璃 / 空气界面的全反射}
+\textbf{题}：$n_1=1.5$ 的玻璃射向空气（$n_2=1.0$），$\lambda=1\,\mu$m，入射角 $60^\circ$。求：(1) 临界角；(2) TE、TM 的反射相移；(3) 空气中倏逝场的穿透深度。
+
+\textbf{解}：
+(1) $\theta_c=\arcsin(1/1.5)=41.8^\circ<60^\circ$，发生全反射。
+
+(2) $\sqrt{n_1^2\sin^2\theta-n_2^2}=\sqrt{2.25\times0.75-1}=\sqrt{0.6875}=0.829$，$n_1\cos\theta=0.75$。
+\[
+\phi_{\TE}=2\arctan\frac{0.829}{0.75}=2\times47.9^\circ=95.7^\circ,\qquad
+\phi_{\TM}=2\arctan\Big(2.25\times\frac{0.829}{0.75}\Big)=2\times68.1^\circ=136.2^\circ .
+\]
+$r_{\TE}=\ee^{-i\,95.7^\circ}$，$r_{\TM}=\ee^{-i\,136.2^\circ}$，$|r|=1$。
+
+(3) $\alpha=k_0\times0.829=\frac{2\pi}{1}\times0.829=5.21\,\mu\text{m}^{-1}$，所以穿透深度 $1/\alpha=0.19\,\mu$m，约为波长的五分之一。
+\end{exam}
+
+\section{推导题}\label{sec:exC}
+
+\noindent \textbf{推导题只有三种}，分别是射线法自洽条件（\pageref{sec:selfcons}）、Helmholtz 方程（\pageref{sec:waveeq}）和特征方程（\pageref{sec:charTE}）。最常见的考法是把它们组合起来，分别用两种方法推出模式方程，\textbf{再证明两者一致}。
+
+\begin{exam}[label=ex:equiv]{证明：射线法与波动方程法得到同一个 TE 模式方程}
+\textbf{射线法}：芯层中的平面波为 $\bm k=n_1k_0(\cos\theta,0,\sin\theta)$。它横向往返一趟积累相位 $2n_1k_0t\cos\theta$，再加上上下界面的全反射相移 $-\phi_{13},-\phi_{12}$，得到自洽条件
+\[
+2n_1k_0t\cos\theta-\phi_{12}-\phi_{13}=2m\pi,\qquad \phi_{1j}=2\arctan\frac{\sqrt{n_1^2\sin^2\theta-n_j^2}}{n_1\cos\theta}.
+\]
+\textbf{波动法}：由 $E_y''+(k_0^2n^2-\beta^2)E_y=0$ 及 $E_y$、$\partial_xE_y$ 在 $x=\pm a$ 连续，得
+\[
+2k_xa=m\pi+\arctan\frac{\alpha_2}{k_x}+\arctan\frac{\alpha_3}{k_x}.
+\]
+\textbf{对应}：令 $\beta=n_1k_0\sin\theta$，则 $k_x=\sqrt{n_1^2k_0^2-\beta^2}=n_1k_0\cos\theta$，$\alpha_j=\sqrt{\beta^2-n_j^2k_0^2}=k_0\sqrt{n_1^2\sin^2\theta-n_j^2}$，于是 $\arctan\frac{\alpha_j}{k_x}=\frac{\phi_{1j}}{2}$。又 $t=2a$，射线法方程除以 2 即为波动法方程。证毕。
+
+\textbf{物理解释}：芯层中的 $\cos(k_xx-\varphi)\ee^{i\beta z}$ 可以拆成两束波矢为 $(\pm k_x,\beta)$ 的平面波之和，它们就是射线图像里的锯齿光线；而包层里的指数尾巴，\textbf{就是全反射产生的倏逝波}。
+\end{exam}
+
+\section{模式计算}\label{sec:exD}
+
+\noindent 这类题给出 $n_1,n_2,t,\lambda$，问模式数、单模条件、截止波长或有效折射率。照\pageref{rc:modes}的总套路来做，先算 $V$，再判断模式数，最后用图解或数值方法求 $\neff$。
+
+\hbneed{6\baselineskip}\subsection{截止波长与模式数}
+
+\begin{exam}[label=ex:cutoff]{截止波长与工作波长下的模式数}
+\textbf{题}：对称平板波导 $n_1=1.5$，$n_2=1.45$，芯厚 $t=6\,\mu$m。求前三个高阶模的截止波长，并判断 $\lambda=1.55\,\mu$m 时有几个 TE 模。
+
+\textbf{解}：$\NA=0.384$，$\lambda_c^{(m)}=\frac{2t\NA}{m}$：
+$\lambda_c^{(1)}=4.61\,\mu$m，$\lambda_c^{(2)}=2.30\,\mu$m，$\lambda_c^{(3)}=1.54\,\mu$m。
+$1.55\,\mu$m 小于 $\lambda_c^{(1)}$ 和 $\lambda_c^{(2)}$，大于 $\lambda_c^{(3)}$，所以 TE$_1$、TE$_2$ 能传，TE$_3$ 截止，再加上总是存在的 TE$_0$，一共 3 个 TE 模。这与 $V=4.67$、$\lfloor2V/\pi\rfloor+1=3$ 一致（\pageref{ex:symnum}）。
+\end{exam}
+
+\hbneed{6\baselineskip}\subsection{SOI 平板波导的模式}
+
+\begin{exam}[label=ex:soi]{SOI 平板波导}
+\textbf{题}：硅层 $t=220$ nm（$n_1=3.48$），上下都是 SiO$_2$（$n=1.444$），$\lambda=1.55\,\mu$m。(1) 是否单模？(2) 求 TE$_0$ 的有效折射率和穿透深度；(3) TM$_0$ 的有效折射率是多少，说明 TE、TM 差别的原因。
+
+\textbf{解}：
+(1) $a=0.11\,\mu$m，$\NA=\sqrt{3.48^2-1.444^2}=3.166$，$V=4.054\times0.11\times3.166=1.412<\pi/2=1.571$，单模（每种偏振各一个模）。
+
+(2) 解 $w=u\tan u$，$u^2+w^2=1.412^2$：$u=0.889$，$w=1.097$。$\neff=\sqrt{3.48^2-(0.889/0.446)^2}=2.852$；穿透深度 $a/w=0.10\,\mu$m。
+
+(3) TM：解 $w=(n_2/n_1)^2u\tan u=0.172\,u\tan u$，得 $u=1.252$，$\neff=2.056$。
+
+TM 的边界条件含 $1/n^2$，在高折射率差的界面上，电场法向分量的跳变很大（$E_x$ 在 SiO$_2$ 一侧是硅一侧的 $n_1^2/n_2^2=5.8$ 倍），于是更多能量跑到了包层，$\neff$ 也就低得多。高折射率差波导的\textbf{偏振相关性因此很强}，硅光器件常常要专门做偏振处理。
+\end{exam}
+
+\hbneed{6\baselineskip}\subsection{单模石英波导的最大芯厚}
+
+\begin{exam}[label=ex:design]{设计：单模石英波导的最大芯厚}
+\textbf{题}：用 $n_1=1.47$、$n_2=1.46$ 做对称平板波导，要求在 $1.3\,\mu$m 和 $1.55\,\mu$m 都单模，芯厚最大多少？
+
+\textbf{解}：单模条件 $t<\frac{\lambda}{2\NA}$，$\NA=0.171$。波长越短越容易出现多模，所以\textbf{要按短波长来设计}：$t<\frac{1.3}{2\times0.171}=3.80\,\mu$m。这时 $1.55\,\mu$m 处的条件 $t<4.53\,\mu$m 自然也满足。答：芯厚小于 $3.8\,\mu$m。
+\end{exam}
+
+\section{模式展开与数值方法}\label{sec:exE}
+
+\subsection{对称激发与模式拍频}
+
+\begin{exam}[label=ex:expand]{对称激发与模式拍频}
+\textbf{题}：在 \pageref{ex:symnum} 的三模波导中，用一束关于芯层中心对称的高斯光正入射激发。(1) 哪些模被激发？(2) 若改成偏离中心入射，TE$_0$ 和 TE$_1$ 之间的拍长 $L_\pi$ 是多少？
+
+\textbf{解}：
+(1) 展开系数 $A_m\propto\int E_{\text{入}}E^{(m)*}\dd x$。由于 $E_{\text{入}}$ 是偶函数，而奇数阶模（TE$_1$）是奇函数，\textbf{它们的积分为零}，所以只激发 TE$_0$ 和 TE$_2$（还有少量辐射模）。
+
+(2) 偏心入射时，TE$_1$ 也会被激发。$\beta_0-\beta_1=k_0(1.4962-1.4851)=4.054\times0.0111=0.0450\,\mu\text{m}^{-1}$，$L_\pi=\frac{\pi}{0.0450}=70\,\mu$m，也就是说光斑每走约 $70\,\mu$m，就从芯层的一侧摆到另一侧。
+\end{exam}
+
+\hbneed{6\baselineskip}\subsection{FDTD 的网格和时间步}
+
+\begin{exam}[label=ex:fdtdset]{FDTD 网格和时间步的估算}
+\textbf{题}：用三维 FDTD 仿真 1550 nm 的硅波导器件，均匀网格。网格尺寸和时间步各取多少？
+
+\textbf{解}：硅中的波长为 $1.55/3.48=0.445\,\mu$m，按每个波长至少 10 格计算，$\Delta\le44.5$ nm，取 $\Delta=40$ nm。三维 Courant 条件 $\Delta t\le\frac{\Delta}{c\sqrt3}=\frac{40\times10^{-9}}{3\times10^8\times1.732}=7.7\times10^{-17}$ s $\approx0.077$ fs。若仿真 2 ps，大约需要 $2.6\times10^4$ 步。
+
+此外，计算区域的边界要加 PML，光源用中心在 1550 nm 的调制高斯脉冲，透射谱则用频域监视器得到。
+\end{exam}
+
+\hbneed{6\baselineskip}\subsection{光栅与弯曲波导各选哪种方法}
+
+\begin{exam}[label=ex:numcmp]{简答：分析一个二维周期光栅的衍射效率和一个弯曲波导的损耗，各选什么方法}
+\textbf{答}：光栅是周期结构，关心的是远场各衍射级的效率，所以\textbf{选 FMM（RCWA）}，它只需算一个周期，几秒就出结果，内存也小。
+
+弯曲波导是非周期结构，关心的是近场传播和辐射损耗，所以\textbf{选 FDTD}（或 FEM、BPM），它对任意几何都能建模，还能看到光随时间泄漏的过程，代价是计算量和内存大。
+\end{exam}

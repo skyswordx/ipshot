@@ -1,0 +1,49 @@
+% 第 7 章（后续预习）给术语表的行，格式同模板：术语 & 释义 & 入门页 & 详解页\\
+% 每行前的注释是拼音首字母，合并时按字母插进对应分组；本文件不要直接 \input。
+% A
+阵列波导光栅（AWG） & 一组长度依次差 $\Delta L$ 的波导造出与波长相关的相位面，把不同波长聚到不同输出口；$n_a\Delta L=m\lambda_c$ &  & \pageref{sec:nx-awg}\\
+% B
+布拉格光栅 & 周期波纹把正向模耦合成反向模，只反射 $2\neff\Lambda=m\lambda_0$ 附近的窄带；反射率 $\tanh^2(KL)$ &  & \pageref{sec:nx-bragg}\\
+弯曲损耗 & 弯曲波导外侧倏逝场跟不上而辐射；半径大、波长短、折射率差大则损耗小 &  & \pageref{sec:nx-bend}\\
+% C
+超模 & 把两根耦合波导看成一体时的偶、奇本征模，$K=(\beta_e-\beta_o)/2$ &  & \pageref{sec:nx-supermode}\\
+重叠积分 & 入射场与模式场的归一化内积的模平方，就是端面耦合的功率效率 &  & \pageref{sec:nx-butt}\\
+% D
+等效折射率法 & 条形波导先竖着切成几段平板求 $\neff$，再横着拼成新平板求 $\beta$；偏振两步相反 &  & \pageref{sec:nx-eim}\\
+定向耦合器 & 两根靠近的平行波导靠倏逝场交换功率；同步时耦合长度 $\pi/(2K)$，一半长度为 3 dB &  & \pageref{sec:nx-dc}\\
+端面耦合 & 光从波导端面直接射入（聚焦耦合、对接耦合），效率由重叠积分决定 &  & \pageref{sec:nx-butt}\\
+多模干涉耦合器（MMI） & 宽多模区里各模式相位按 $\nu(\nu+2)$ 增长，在 $3L_\pi$、$\frac32L_\pi$ 等处自成像 &  & \pageref{sec:nx-mmi}\\
+% F
+费米分布 & 能级被电子占据的概率 $1/\{1+\exp[(E-E_f)/k_BT]\}$ &  & \pageref{sec:nx-semi}\\
+% G
+光栅耦合器 & 波导表面的光栅补上动量差：$n_0k_0\sin\theta_i=\beta+2\pi m/\Lambda$ &  & \pageref{sec:nx-gratingcoupler}\\
+光隔离器 & 只许光单向通过的非互易器件，插损约 0.5 dB、隔离度 40 至 50 dB &  & \pageref{sec:nx-isolator}\\
+% J
+精细度 & FP 腔的 FSR 与 3 dB 带宽之比，$\pi\sqrt R/(1-R)$ &  & \pageref{sec:nx-fp}\\
+绝热锥形（taper） & 宽度变化足够慢的过渡波导，模式跟着慢慢变形，耦合损耗趋于 0 &  & \pageref{sec:nx-butt}\\
+% L
+棱镜耦合 & 高折射率棱镜底面全反射，倏逝场隧穿间隙进波导；$\beta_m=k_0n_p\sin\theta_p$ &  & \pageref{sec:nx-prism}\\
+粒子数反转 & 导带电子多于空穴、价带空穴多于电子，$E_{fc}-E_{fv}>h\nu>E_g$，才有净增益 &  & \pageref{sec:nx-gain}\\
+临界耦合 & 微环 $t_1=t_2\ee^{-2\pi R\alpha_R}$ 时谐振波长的直通输出为 0，光全部下载 &  & \pageref{sec:nx-ring}\\
+% M
+马卡梯里法 & 矩形波导忽略四个角区，$x$、$y$ 两个方向各解一个平板式特征方程 &  & \pageref{sec:nx-marcatili}\\
+马赫-曾德尔干涉仪（MZI） & 两个 3 dB 耦合器夹两条不等长臂，两输出口随频率交替出光 &  & \pageref{sec:nx-mzi}\\
+% O
+耦合模方程 & 弱耦合下各模式场形不变、只有复振幅沿 $z$ 缓变的一阶方程组 &  & \pageref{sec:nx-dc}\\
+耦合长度 & 同步定向耦合器中功率完全转到另一根波导的最短长度 $L_0=\pi/(2K)$ &  & \pageref{sec:nx-dc}\\
+% P
+品质因子 $Q$ & 谐振频率与 3 dB 带宽之比 $f/\Delta f=\lambda/\Delta\lambda$ &  & \pageref{sec:nx-fp}\\
+% S
+双异质结 & 有源层夹在宽带隙、低折射率材料之间，同时约束载流子和光（就是一个平板波导） &  & \pageref{sec:nx-dh}\\
+% T
+条形波导 & 横截面两个方向都约束光的波导（矩形、脊形、埋入式），无严格解析解 &  & \pageref{sec:nx-strip}\\
+% W
+微环谐振器 & 环形波导与直波导耦合，$2\pi R\neff=m\lambda$ 处谐振，用作滤波、分插复用、传感 &  & \pageref{sec:nx-ring}\\
+% X
+相位失配因子 $\delta$ & 两耦合模式传播常数差的一半，$\delta\gg K$ 时几乎不交换功率 &  & \pageref{sec:nx-dc}\\
+% Y
+Y 分支 & 单模波导经锥形过渡分成两臂的功分器；尖端的工艺间隙是主要损耗来源 &  & \pageref{sec:nx-ybranch}\\
+% Z
+转移矩阵法 & 每层用 $2\times2$ 矩阵联系上下表面的 $(E_y,E_y')$，连乘求多层平板的特征方程 &  & \pageref{sec:nx-tmm}\\
+自由光谱范围（FSR） & 相邻两个谐振（或衍射级）的间隔，FP 为 $c/(2nd)$ &  & \pageref{sec:nx-fp}\\
+自成像 & 多模区里各模式相位在特定长度上重新对齐，输入场重现为单像或多像 &  & \pageref{sec:nx-mmi}\\

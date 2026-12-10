@@ -1,0 +1,136 @@
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries\sffamily 集成光学 · 入门手册\par}
+\vspace{0.8cm}
+{\Large\sffamily 依据新版讲义：绪论 · 平板波导 · FDTD\par}
+\vspace{0.5cm}
+{\large 零基础入门 · 公式 · 推导 · 例题 · 索引\par}
+\vfill
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+\fill[gray!10] (0,1.2) rectangle (11,1.9); \fill[gray!35] (0,0) rectangle (11,1.2); \fill[gray!18] (0,-0.8) rectangle (11,0);
+\draw (0,0)--(11,0); \draw (0,1.2)--(11,1.2);
+\draw[->,very thick] (0.4,0.05)--(1.9,1.15)--(3.4,0.05)--(4.9,1.15)--(6.4,0.05)--(7.9,1.15)--(9.0,0.35);
+\begin{scope}[shift={(9.9,0)}]
+\draw[thick,domain=-0.8:0,samples=30,smooth] plot ({0.8*0.62*exp(2.5*\x)},\x);
+\draw[thick,domain=0:1.2,samples=30,smooth] plot ({0.8*cos(deg(1.5*(\x-0.6)))},\x);
+\draw[thick,domain=1.2:1.9,samples=30,smooth] plot ({0.8*0.62*exp(-2.5*(\x-1.2))},\x);
+\end{scope}
+\node[font=\small] at (5.5,-1.2) {$2k_xa=m\pi+\arctan\dfrac{\alpha_2}{k_x}+\arctan\dfrac{\alpha_3}{k_x}$};
+\end{tikzpicture}\par
+\vfill
+{\large 集成光子技术 · 零基础入门与开卷速查\par}
+\vspace{0.3cm}
+{\small 本书页码写作 p.$n$，以页面下方印的页码为准。课件页码按课件右下角印的数字：\src{I1-s$n$} 第一章讲义，\src{I2-s$n$} 第二章讲义（最新版），\src{N-s$n$} 数值方法讲义，\src{25-$k$-s$n$} 旧版第 $k$ 份讲义。标有补充字样的内容不在课件里，供理解和自查用。\par}
+\vspace{2cm}
+\end{titlepage}
+
+\chapter*{使用说明}\markboth{使用说明}{使用说明}
+\addcontentsline{toc}{chapter}{使用说明}
+\begin{idea}[零基础怎么用这本书]
+零基础的读者\textbf{先读第零章}零基础入门（\pageref{ch:primer}，约 1 小时），它讲五个核心概念，每个配一张图、一个类比；数学不熟的话，先看其中的数学预备包（\pageref{sec:p-math}）。然后按顺序读第 2 到 5 章：电磁场基础 $\to$ 全反射 $\to$ 射线法 $\to$ 波动方程法。
+
+第 1 章绪论不讲推导，是简答题和名词解释的素材，考前浏览即可。\textbf{第 5 章是核心}，其中的三个推导（Helmholtz 方程、TE 特征方程、两法一致）一定要自己推一遍。第 6 章数值方法偏简答，记住 Yee 网格、PML、高斯脉冲以及 FDTD 与 FMM 的对比就够了。
+
+附录 A 是按旧版讲义整理的后续内容（条形波导、耦合模理论、无源和有源器件），新版尚未讲到，只作预习，\textbf{考试范围以新版讲义为准}。第 \ref{ch:examples} 章的解答按考卷格式写，步骤可以照抄。
+
+到了考场上，先用本节后面的题型索引（\pageref{tab:typeindex}）认出题型、翻到对应页码，遇到不认识的词或缩写就查书末术语表（\pageref{tab:glossary}），想找某个概念出现在哪几页再查关键词索引。
+\end{idea}
+
+全书的记号约定如下：时间因子 $\ee^{-i\omega t}$，模式沿 $z$ 传播 $\ee^{i\beta z}$，$x$ 垂直于膜层；芯层 $n_1$、衬底 $n_2$、覆盖层 $n_3$，芯层半厚度 $a$、全厚度 $t=2a$；$k_0=2\pi/\lambda$（真空）。
+
+射线法里 $\theta$ 是光线与界面法线的夹角，$\phi_{12}$、$\phi_{13}$ 是下、上两个界面的全反射相移；波动方程法里芯层横向波矢记作 $k_x$，衬底、覆盖层中的衰减系数记作 $\alpha_2$、$\alpha_3$，图解法用 $u=k_xa$、$w=\alpha a$；$m$ 是模式阶数，也就是芯层中场的零点数；$\NA=\sqrt{n_1^2-n_2^2}$；FDTD 的时间步和网格尺寸记作 $\Delta t$、$\Delta z$。
+
+课件中 $i$、$j$ 混用，本书统一写 $i$。
+
+书里的五种框靠标题前的图标、标题里的文字标签和边框样式来区分，黑白打印也分得清。公式框装可以直接抄的公式和结论，全书连续编号；套路框是认出题型以后照着一步步做的解题步骤；易错框列出最容易抄错的符号、系数和约定，适合交卷前对照检查；直觉框用浅白的话讲道理，适合复习时看；例题框是完整解答，做同类题时对照着写。
+
+图不靠颜色区分，而是\textbf{靠线型}（实线、虚线、点线、点划线）、粗细和旁边的文字标注，图注里说的实线、虚线就是指这些。
+
+{\small
+\begin{tcbraster}[raster columns=5,raster equal height=rows,raster column skip=2mm]
+\begin{tcolorbox}[fmlstyle,unbreakable,title={\icoF\ 【公式 F$n$】}]公式、结论\end{tcolorbox}
+\begin{tcolorbox}[rcpstyle,unbreakable,title={\icoR\ 【套路 $n$】}]解题步骤\end{tcolorbox}
+\begin{tcolorbox}[warnstyle,unbreakable,title={\icoW\ 【易错】}]易错点\end{tcolorbox}
+\begin{tcolorbox}[ideastyle,unbreakable,title={\icoI\ 【直觉】}]为什么\end{tcolorbox}
+\begin{tcolorbox}[examstyle,unbreakable,title={\icoE\ 【例】}]例题解答\end{tcolorbox}
+\end{tcbraster}}
+
+\section*{新版讲义的新增与改动}\phantomsection\label{sec:new2026}
+\addcontentsline{toc}{section}{新版讲义的新增与改动}
+\noindent 本书正文只依据新版讲义。下表是把新版三份讲义和旧版同名讲义逐页比对的结果（文字逐页比对，只有图片的页面单独看过图）。正文里新增的内容标有\xin。
+
+\smallskip
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}P{2.2cm}P{9.8cm}P{1.6cm}r@{}}
+\toprule
+讲义 & 新版相对旧版的变化 & 性质 & 本书\\ \midrule
+\endhead
+I1-s6 & 课程内容的数值模拟方法里加上了有限时域差分法（FDTD），排在第一位 & 新增 & \pageref{sec:i-course}\\
+I1-s28 & Web of Science 论文数柱状图更新到 2019--2026 年 & 更新 & \pageref{sec:i-what}\\
+I1-s32--33 & 共封装光学（CPO），以 NVIDIA 硅光网络产品为例 & 新增 & \pageref{sec:i-app}\\
+I1-s34 & 光 I/O 芯粒：12 英寸硅光晶圆异质集成半导体激光器（国内研究团队） & 新增 & \pageref{sec:i-app}\\
+I1-s40 & Miller 1969 年在 Bell System Technical Journal 发表的 Integrated Optics: An Introduction & 新增 & \pageref{sec:i-history}\\
+I1-s2 & 上课时间调整；旧版的三张重复目录页和一张图片页删去 & 改动 & \\
+I2-s30--32 & \textbf{课堂小测}：单色平面波的等相位面随时间朝哪个方向移动（$-z$、$+z$、不移动） & 新增 & \pageref{sec:planewave}\\
+I2-s47 & 自洽条件页的错字全发射改为全反射 & 勘误 & \\
+I2 其余 & 第 1 到 89 页与旧版第 1 到 82 页内容一致；新版讲到特征模展开为止，旧版后面的条形波导（马卡梯里法、等效折射率法、数值方法）新版尚未发 & 未发 & 附录 A\\
+N & 除日期外与旧版前 25 页相同；旧版后面的 FDTD 课堂小测、FEM 部分新版尚未发 & 未发 & 附录 A\\
+\bottomrule
+\end{longtable}}
+\section*{题型索引}\phantomsection\label{tab:typeindex}
+\addcontentsline{toc}{section}{题型索引}
+\noindent 拿到题目先圈出题干里的关键词，在下表找到对应的一行，翻到页码处照做。页码列先列讲解所在页，分号后面以\textbf{例}开头的是可以对照着写的例题。
+
+\smallskip
+{\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}P{11.4cm}P{4.6cm}@{}}
+\toprule
+题目长什么样 & 页码\\ \midrule
+\endhead
+\textbf{看不懂题目里的概念或缩写} & 第零章 \pgs{ch:primer}，术语表 \pgs{tab:glossary}\\
+\multicolumn{2}{@{}l}{\rule{0pt}{14pt}\sffamily\bfseries【绪论：简答和名词解释】}\\
+什么是集成光学，PIC 与 OEIC 的区别 & \pgs{sec:i-what}；例 \pgs{ex:short1}\\
+为什么叫光子学，光与电的三次结合，光子学的优点 & \pgs{sec:i-photonics}\\
+集成光学的历史，为什么比集成电路发展慢 & \pgs{sec:i-history}；例 \pgs{ex:short1}\\
+各种波导材料的优缺点 & \pgs{sec:i-material}；例 \pgs{ex:short2}\\
+应用，平面光波导器件的优点；本课程讲什么 & \pgs{sec:i-app,sec:i-course}\\
+\multicolumn{2}{@{}l}{\rule{0pt}{14pt}\sffamily\bfseries【电磁场与界面】}\\
+写麦克斯韦方程、物质方程、边界条件 & \pgs{sec:maxwell,sec:boundary}\\
+折射率、波长、波数的换算 & \pgs{sec:basiclaws}\\
+改写成时谐（复振幅）形式，平面波，等相位面移动方向 & \pgs{sec:phasor,sec:planewave}\\
+推 Snell 定律、TE 的 Fresnel 公式，写出 TM 的结果 & \pgs{sec:snell,sec:fresnel}\\
+临界角，全反射相移，根号前为什么取 $+i$ & \pgs{sec:tirr,sec:tirphase}；例 \pgs{ex:tir}\\
+倏逝波的衰减系数、穿透深度 & \pgs{sec:evan}；例 \pgs{ex:tir}\\
+\multicolumn{2}{@{}l}{\rule{0pt}{14pt}\sffamily\bfseries【平板波导】}\\
+平板波导的结构，对称和非对称 & \pgs{sec:slab}\\
+推导射线法模式方程（自洽条件），写 TE、TM 的射线法方程 & \pgs{sec:selfcons,sec:raymodeeq}\\
+传播常数、有效折射率的定义，导模条件，按角度区分导模和辐射模 & \pgs{sec:beta,sec:guidecond}\\
+推导 TE 波动方程，写分区场解，推特征方程 & \pgs{sec:waveeq,sec:fieldsol,sec:charTE}\\
+TM 特征方程（$1/n^2$ 的来源） & \pgs{sec:charTM}\\
+证明射线法和波动方程法一致 & \pgs{sec:raywave}；例 \pgs{ex:equiv}\\
+图解法，模式数，单模条件 & \pgs{sec:graph,sec:modecount}；例 \pgs{ex:symnum,ex:design}\\
+截止波长、截止厚度 & \pgs{sec:cutoff}；例 \pgs{ex:cutoff}\\
+非对称波导的截止（基模也截止） & \pgs{sec:asym}\\
+$V$、$b$、色散曲线，求 $\neff$ & \pgs{sec:Vb,rc:order}；例 \pgs{ex:soi}\\
+场分布、穿透深度，高阶模束缚弱 & \pgs{sec:field}\\
+导模和辐射模，正交性，特征模展开，拍长 & \pgs{sec:orth,sec:expand}；例 \pgs{ex:expand}\\
+\multicolumn{2}{@{}l}{\rule{0pt}{14pt}\sffamily\bfseries【数值方法】}\\
+为什么要严格的数值方法，方法分类 & \pgs{sec:numover}\\
+FDTD 与 FMM（RCWA）的优缺点、该选哪种 & \pgs{sec:compare}；例 \pgs{ex:numcmp}\\
+中心差分及其精度，Yee 网格，一维更新公式 & \pgs{sec:fd,sec:yee,sec:fdtd1d}；例 \pgs{ex:fdtdset}\\
+边界条件（PEC、PMC、ABC、PML）、光源、材料 & \pgs{sec:bc}\\
+FDTD 的完整流程、终止条件、监视器 & \pgs{sec:fdtdflow}\\
+\multicolumn{2}{@{}l}{\rule{0pt}{14pt}\sffamily\bfseries【附录 A：旧版讲义的后续内容】}\\
+多层或渐变折射率平板求特征方程（转移矩阵法） & \pgs{sec:nx-tmm}\\
+矩形、脊形波导求传播常数（马卡梯里法、等效折射率法） & \pgs{sec:nx-strip}\\
+对接耦合效率（重叠积分），弯曲损耗 & \pgs{sec:nx-butt,sec:nx-bend}\\
+定向耦合器的耦合长度、3 dB 耦合、光开关 & \pgs{sec:nx-dc}\\
+布拉格光栅的反射波长、反射率；棱镜耦合、光栅耦合的入射角 & \pgs{sec:nx-bragg,sec:nx-prism,sec:nx-gratingcoupler}\\
+Y 分支，MMI 自成像长度，MZI 的输出和通道间隔 & \pgs{sec:nx-passive,sec:nx-mmi,sec:nx-mzi}\\
+FP 滤波器、微环的 FSR、$Q$、临界耦合；AWG 的中心波长、FSR、温漂、偏振 & \pgs{sec:nx-fp,sec:nx-ring,sec:nx-awg}\\
+半导体激光器为什么要粒子数反转，双异质结 & \pgs{sec:nx-active}\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents

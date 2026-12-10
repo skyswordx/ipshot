@@ -1,0 +1,654 @@
+% =====================================================================
+% 第 7 章：后续内容预习（依据同一门课的旧版讲义）
+% 出处写法：\src{25-2-s96} = 旧版第二章讲义第 96 页；\src{25-3-2} 等只给到讲义份数（那几份抽取不到页码）。
+% =====================================================================
+\chapter{旧版讲义的后续内容（新版尚未讲到）}\label{ch:next}
+
+\begin{warn}[本附录不属于新版讲义]
+正文第 1 到 7 章只依据新版讲义（I1、I2、N），本附录依据的则是同一门课的旧版讲义。新版讲义目前只发到平板波导的特征模展开和 FDTD，所以下面这些内容新版会不会讲、讲到哪里、公式写法是否一样，都要等新版讲义发下来再核对。\textbf{考试范围以新版讲义和老师划的重点为准}，本附录只作预习。
+\end{warn}
+
+\begin{idea}[这一章是什么、为什么现在就值得看]
+新版讲义目前只发到第二章的平板波导和 FDTD。按照同一门课的旧版讲义，后面依次是条形波导的分析方法（第二章后半）、第三章耦合模理论、第四章集成光无源器件和第五章集成光有源器件。本附录按旧版讲义把这些内容先梳理一遍，\textbf{新版讲义发下来后以新版为准}。
+
+读这一章，\textbf{只需要用到前面几章的三样东西}。第一样是模式，也就是波导里能稳定传播的场形 $E^{(m)}(x)$，每个模式各自带一个传播常数 $\beta_m$（\pageref{ch:wave} 起）。第二样是模式彼此正交、可以用来展开，任意入射场都能写成各模式的叠加，系数用重叠积分来求。第三样是相位 $\beta z$：两个模式一起往前走时，相对相位 $(\beta_1-\beta_2)z$ 不断变化，于是出现了拍、干涉和能量交换。
+
+本附录里几乎所有的器件，包括定向耦合器、MMI、MZI、微环、AWG、布拉格光栅和光栅耦合器，\textbf{用的都是这三样东西}，只是用法不同。
+\end{idea}
+
+% =====================================================================
+\needspace{8\baselineskip}\section{多层平板与渐变折射率波导：转移矩阵法}\label{sec:nx-tmm}
+
+\subsection{单层与多层的转移矩阵}
+
+\begin{idea}[层数多了就把每层当成一个传递盒子]
+三层平板可以直接写出特征方程，可层数一多，这样写就太繁琐了。这时可以把每一层看成一个 $2\times2$ 的\textbf{传递盒子}，它把这一层下表面的 $(E_y,E_y')$ 变成上表面的 $(E_y,E_y')$。把这些盒子连乘起来，再要求最上和最下两层里是衰减场，就得到了特征方程。渐变折射率波导也能这样处理，只要先把它切成很多薄层。
+\end{idea}
+
+\begin{formula}{单层转移矩阵（TE 模）}\ix{转移矩阵法}
+第 $i$ 层厚 $d_i$、折射率 $n_i$，$k_{xi}=\sqrt{k_0^2n_i^2-\beta^2}$：
+\[
+\begin{pmatrix}E_y(d_i)\\E_y'(d_i)\end{pmatrix}=M_i\begin{pmatrix}E_y(0)\\E_y'(0)\end{pmatrix},\qquad
+M_i=\begin{pmatrix}\cos(k_{xi}d_i) & \dfrac{\sin(k_{xi}d_i)}{k_{xi}}\\[2mm] -k_{xi}\sin(k_{xi}d_i) & \cos(k_{xi}d_i)\end{pmatrix}
+\]
+因为 $E_y$ 和 $E_y'$ 在每个界面上都连续（\pageref{ch:wave} 的边界条件），层与层之间的矩阵可以直接连乘。如果某层里 $\beta>k_0n_i$，$k_{xi}$ 就变成虚数，$\cos,\sin$ 也自动变成 $\cosh,\sinh$，\textbf{所以公式不用改}。\src{25-2-s89}
+\end{formula}
+
+\begin{formula}{多层平板的特征方程}
+$N$ 层导波区夹在衬底 $n_{N+2}$（下）和覆盖层 $n_{N+1}$（上）之间，总矩阵 $M=M_N\cdots M_2M_1$。覆盖层、衬底里的场分别是 $E_y(d_N)\ee^{-\alpha_{N+1}(x-d_N)}$ 和 $E_y(0)\ee^{\alpha_{N+2}x}$，代入后两边乘行向量 $(\alpha_{N+1},\ 1)$：
+\[
+\boxed{\;0=\begin{pmatrix}\alpha_{N+1} & 1\end{pmatrix}M\begin{pmatrix}1\\ \alpha_{N+2}\end{pmatrix}\;},\qquad
+\alpha_{N+1,N+2}=\sqrt{\beta^2-k_0^2n_{N+1,N+2}^2}
+\]
+这是关于 $\beta$ 的一个方程，\textbf{数值求根即可}。求出 $\beta$ 以后，再用 $M_i$ 逐层递推，就得到场分布。\src{25-2-s90--92}
+\end{formula}
+
+\begin{warn}[乘法顺序和行向量]
+\begin{itemize}
+\item 场从下往上传，先经过第 1 层，所以总矩阵是 $M_N\cdots M_1$（右边的先乘）。课件写成了 $M_1M_2\cdots M_N$，这只在各层矩阵可交换时（例如全部相同）才一样，自己推导时\textbf{要按光路的顺序写}。
+\item 左乘的行向量是为了让左边的 $(1,\ -\alpha_{N+1})^{\mathrm T}$ 变成 0，即 $(\alpha_{N+1},1)\cdot(1,-\alpha_{N+1})^{\mathrm T}=0$。课件抽出来的文字是 $[1\ \ \alpha_{N+1}]$，以这里的推导为准。
+\item 只有一层（$N=1$）时，展开后应当回到三层平板的特征方程，\textbf{可以拿这一点来检查}。
+\end{itemize}
+\end{warn}
+
+\hbneed{6\baselineskip}\subsection{渐变折射率波导}
+
+\begin{idea}[渐变折射率波导]
+钛扩散铌酸锂和离子交换玻璃波导的折射率是连续变化的（分布公式见第 1 章材料平台一节，\pageref{sec:i-material}）。把它切成 $N$ 层薄片，每片当作均匀介质，在 $N\to\infty$、$\Delta d\to0$ 的极限下，转移矩阵法给出的就是精确结果。
+
+换成射线图像来看，光线总是\textbf{向折射率高的一侧弯}，于是在波导里走成正弦状的曲线。渐变折射率（GRIN）透镜正是利用这一点，长度取 $1/4$ 个周期，就能把点光源变成平行光。\src{25-2-s93}\src{25-3-1}
+\end{idea}
+
+% =====================================================================
+\needspace{8\baselineskip}\section{条形波导}\label{sec:nx-strip}
+
+\begin{idea}[为什么要条形波导]
+平板波导只在 $x$ 方向约束光，在 $y$ 方向上光照样会衍射发散，所以集成光路里真正用的是两个方向都约束的\textbf{条形波导}（矩形、脊形、埋入式）。麻烦在于\textbf{它没有严格的解析解}，真要严格求解，得把截面分成 9 块，每块 6 个场分量，再在 12 段界面上配边界条件。因此课程只讲两种近似方法和一类数值方法。\src{25-2-s96}
+\end{idea}
+
+\needspace{6\baselineskip}\subsection{马卡梯里法（Marcatili）}\label{sec:nx-marcatili}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=0.9]
+\fill[gray!10] (-3,-2) rectangle (3,2);
+\fill[gray!35] (-1.2,-0.7) rectangle (1.2,0.7);
+\foreach \x/\y in {-2.1/1.35,2.1/1.35,-2.1/-1.35,2.1/-1.35} \fill[pattern=north east lines,pattern color=gray] (\x-0.9,\y-0.65) rectangle (\x+0.9,\y+0.65);
+\draw (-3,-2) rectangle (3,2);
+\draw (-1.2,-2)--(-1.2,2) (1.2,-2)--(1.2,2) (-3,-0.7)--(3,-0.7) (-3,0.7)--(3,0.7);
+\node at (0,0) {$n_1$}; \node at (0,1.35) {$n_3$}; \node at (0,-1.35) {$n_2$};
+\node at (-2.1,0) {$n_5$}; \node at (2.1,0) {$n_4$};
+\draw[<->] (-1.2,-2.25)--(1.2,-2.25) node[midway,below]{$2a$};
+\draw[<->] (3.25,-0.7)--(3.25,0.7) node[midway,right]{$2b$};
+\draw[->] (-3.6,-1.8)--(-2.9,-1.8) node[right]{$x$}; \draw[->] (-3.6,-1.8)--(-3.6,-1.1) node[above]{$y$};
+\end{tikzpicture}
+
+{\small 马卡梯里法：芯区 $n_1$ 加四个侧区 $n_2\sim n_5$ 共五个区；四个角上的斜线区场很弱，直接忽略。\src{25-2-s97}}
+\end{center}
+
+\begin{formula}{马卡梯里法的特征方程（$E^x_{mn}$ 模）}\ix{马卡梯里法}
+模式记作 $E^x_{mn}$（以 $E_x,H_y$ 为主，类 TE）和 $E^y_{mn}$（以 $E_y,H_x$ 为主，类 TM），其中 $m,n$ 是 $x,y$ 方向上场的峰数。做法是分离变量，令 $H_y(x,y)=X(x)Y(y)$，于是芯区满足 $k_x^2+k_y^2+\beta^2=k_0^2n_1^2$，侧区 $i$ 里满足 $k_x^2-\alpha_i^2+\beta^2=k_0^2n_i^2$（上下两区）或 $k_y^2-\alpha_i^2+\beta^2=k_0^2n_i^2$（左右两区）。
+
+这样问题就拆成了\textbf{两个方向各解一个平板式的方程}。由于 $E^x$ 模的主分量垂直于左右界面，$x$ 方向的方程带有 TM 式的 $n^2$ 因子：
+\[
+2k_yb=n\pi-\arctan\frac{k_y}{\alpha_2}-\arctan\frac{k_y}{\alpha_3},\qquad
+2k_xa=m\pi-\arctan\frac{n_5^2k_x}{n_1^2\alpha_5}-\arctan\frac{n_4^2k_x}{n_1^2\alpha_4}
+\]
+其中 $m,n=1,2,\dots$。解出 $k_x,k_y$ 后，传播常数就是 $\beta=\sqrt{k_0^2n_1^2-k_x^2-k_y^2}$。对 $E^y_{mn}$ 模，只要把 $n^2$ 因子换到 $y$ 方向。\src{25-2-s98--101}
+\end{formula}
+
+\begin{warn}[和平板特征方程是同一个式子]
+利用 $\arctan(\alpha/k)=\frac\pi2-\arctan(k/\alpha)$，平板的 $2k_xa=m\pi+\arctan\frac{\alpha_2}{k_x}+\arctan\frac{\alpha_3}{k_x}$（$m=0,1,\dots$）就变成上面 $(m{+}1)\pi-\arctan\frac{k}{\alpha_2}-\arctan\frac{k}{\alpha_3}$ 的样子，这也是马卡梯里法的 $m,n$ 从 1 开始的原因。
+
+另外，课件写的是 $k_yb$，但图上芯区高 $2b$，按厚度 $2b$ 写成 $2k_yb$ 才和平板对得上，所以考场上要看清图里标的尺寸是\textbf{全宽还是半宽}。
+\end{warn}
+
+\needspace{6\baselineskip}\subsection{等效折射率法}\label{sec:nx-eim}
+
+\begin{recipe}{等效折射率法四步}\ix{等效折射率法}
+\begin{enumerate}
+\item 把条形波导沿 $x$ 方向切成几段竖直的平板波导（芯区一段，两侧各一段）。
+\item 每一段沿 $y$ 方向当三层平板解，得到这一段的有效折射率 $n_{\mathrm{eff},i}$（两侧若只有包层，就直接是包层折射率；脊形波导两侧是较薄的平板，得到较小的 $\neff$）。
+\item 用这些 $n_{\mathrm{eff},i}$ 拼出一个沿 $x$ 方向的新平板：中间 $n_{\mathrm{eff},1}$，两边 $n_{\mathrm{eff},2}$。
+\item 对这个新平板再解一次特征方程，得到的 $\beta$ 就是条形波导的传播常数。
+\end{enumerate}
+\textbf{偏振的选法容易弄反}：求 $E^x$（类 TE）模时，第 2 步用 TE 方程，第 4 步用 TM 方程；求 $E^y$（类 TM）模时正好反过来。原因是电场的主方向平行于第 2 步的界面，却垂直于第 4 步的界面。\src{25-2-s104}
+\end{recipe}
+
+\begin{idea}[两种方法的适用范围]
+等效折射率法特别适合\textbf{脊形波导}。不过两种方法都只是近似，在远离截止、折射率差不太大时比较准；\textbf{靠近截止时误差就大了}，因为这时场大量伸进了被忽略的角区。\src{25-2-s105--106}
+\end{idea}
+
+\needspace{6\baselineskip}\subsection{数值方法求模式}\label{sec:nx-numstrip}
+
+\begin{formula}{全矢量与半矢量波动方程}
+由 $\curl\curl\bm E=k_0^2n^2(x,y)\bm E$ 和 $\nabla\cdot(n^2\bm E)=0$ 可以得到\textbf{全矢量方程}，其中 $E_x,E_y$ 两个分量互相耦合（$n$ 随位置变化，不能消去）。设 $\bm E\propto\ee^{i\beta z}$，它就变成矩阵本征值问题 $\begin{pmatrix}P_{xx}&P_{xy}\\P_{yx}&P_{yy}\end{pmatrix}\begin{pmatrix}E_x\\E_y\end{pmatrix}=\beta^2\begin{pmatrix}E_x\\E_y\end{pmatrix}$。
+
+当两分量的耦合 $P_{xy},P_{yx}$ 很弱时，可以把它忽略，这就是\textbf{半矢量近似}，结果是
+\[
+\text{类 TE：}\ \frac{\partial}{\partial x}\!\left[\frac1{n^2}\frac{\partial(n^2E_x)}{\partial x}\right]+\frac{\partial^2E_x}{\partial y^2}+n^2k_0^2E_x=\beta^2E_x
+\]
+类 TM 把 $x,y$ 的角色对调。\src{25-2-s109--111}
+\end{formula}
+
+\begin{recipe}{有限差分（FD）模式求解}
+\begin{enumerate}
+\item 在截面上画网格，把导数换成中心差分（与 \pageref{ch:fdtd} 的 FDTD 是同一个思路，只是没有时间）。
+\item 每个格点只和上下左右四个邻点联系（\textbf{五点差分}）：$aE_{i,j-1}+bE_{i-1,j}+cE_{i,j}+dE_{i+1,j}+eE_{i,j+1}=\beta^2E_{i,j}$。
+\item 把所有格点合起来，就是一个矩阵本征值问题，本征值是 $\beta^2$，本征向量就是模场。
+\item 计算区域必须截断，可以用理想电导体（PEC）边界（场设为 0，光会被反射），也可以用 PML（光被吸收，模拟无限大空间）。\src{25-2-s112--113}
+\end{enumerate}
+其他可用的方法：线方法 MoL、矩量法 MoM、边界元 BEM、有限元 FEM。\src{25-2-s108}
+\end{recipe}
+
+\begin{exam}{课件里的典型波导参数（可以自己用模式求解器算一遍）}
+\begin{itemize}
+\item SiO\textsubscript{2} 波导：包层 1.468、Ge 掺杂芯层 1.479（$\Delta\approx0.7\%$），芯区 $5\times5$ 或 $6\times6\ \mu$m，模场接近单模光纤，便于对接。
+\item 硅纳米线：Si 3.476、SiO\textsubscript{2} 1.445，高 220 nm（或 300 nm）、宽 450 至 500 nm。TE 模场在水平方向更扁，TM 模场伸进上下包层更多。
+\item 硅脊形波导：脊高 700 nm、平板 300 nm，宽 600 至 1200 nm。
+\item InP 脊形波导（InGaAsP 芯层）、钛扩散 LiNbO\textsubscript{3} 波导的模场也在课件里给出。\src{25-2-s114--118}
+\end{itemize}
+\end{exam}
+
+% =====================================================================
+\needspace{8\baselineskip}\section{耦合模理论总览}\label{sec:nx-cmt}
+
+\begin{idea}[模式耦合是什么，靠什么发生]
+\textbf{模式耦合}说的是能量从一个模式转到另一个模式，可能是同一根波导里的模式之间互相转，也可能是从一根波导的模式转到另一根波导。这种能量交换能够发生的前提几乎总是\textbf{相位匹配}，即两个模式的传播常数（加上光栅提供的 $2\pi m/\Lambda$）要相等。\src{25-3-1}
+\end{idea}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}P{3.2cm}P{4.6cm}P{6.8cm}@{}}
+\toprule
+耦合类型 & 相位匹配条件 & 典型器件\\ \midrule
+导模与导模，同向 & $\beta_a\approx\beta_b$ & 定向耦合器、Y 分支、MZI\\
+导模与导模，反向 & $\beta_a+\beta_b=2\pi m/\Lambda$（同一模式时 $2\beta=2\pi m/\Lambda$） & 布拉格光栅、DFB / DBR 激光器\\
+导模与辐射模 & $\beta_\nu=$ 辐射模的传播常数 & 棱镜耦合、辐射损耗\\
+光栅耦合 & $n_0k_0\sin\theta_i=\beta+2\pi m/\Lambda$ & 光栅耦合器\\
+其他 & 外场改变折射率 & 电光、声光、磁光调制，非线性效应\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\needspace{6\baselineskip}\subsection{横向（端面）耦合与重叠积分}\label{sec:nx-butt}
+
+\begin{idea}[端面耦合在做什么]
+端面耦合是在波导端面直接射入一束场形接近波导模式的光，可以用透镜聚焦进去（end-fire，聚焦耦合），也可以把光纤、激光器直接顶上去（butt-coupling，对接耦合），端面都要研磨抛光。把入射场按 \pageref{ch:wave} 的特征模展开，\textbf{单模波导里只有基模那一项能留下，其余全部变成耦合损耗}，所以要尽量让入射光斑的形状接近波导基模。\src{25-3-1}
+\end{idea}
+
+\begin{formula}{功率耦合效率（重叠积分）}\ix{重叠积分}
+入射场 $E_{\mathrm{in}}(x,y)$ 耦合进第 $m$ 个模式 $E_m(x,y)$ 的功率比例：
+\[
+\eta_m=\frac{\left|\iint E_{\mathrm{in}}E_m^*\dd x\dd y\right|^2}{\iint|E_{\mathrm{in}}|^2\dd x\dd y\ \iint|E_m|^2\dd x\dd y}
+\]
+由施瓦茨不等式可知 $\eta\le1$，只有\textbf{两场完全同形}时才有 $\eta=1$。展开系数本身是 $A_m=\iint E_{\mathrm{in}}E_m^*\dd x\dd y\big/\iint|E_m|^2\dd x\dd y$。\src{25-3-1}
+\end{formula}
+
+\begin{exam}{课件里的耦合实例（定性结论）}
+\begin{itemize}
+\item \textbf{激光器到光纤}：激光器有源区的光斑扁而小，光纤的模斑却圆而大。用球透镜时球差大，效率不到 15\%，换成非球透镜可以到 35\% 以上。
+\item \textbf{宽度不同的两根波导}（BCB 1.54 / SiO\textsubscript{2} 1.44，宽 2 $\mu$m 接 6 $\mu$m）：直接对接损耗大，所以中间加一段\textbf{渐变锥形（taper）}。锥形变化得足够慢时，损耗可以降到接近 0，这叫\textbf{绝热锥形}。\ix{绝热锥形}
+\item \textbf{同宽波导}：横向偏移和折角连接都会让效率随偏移量、角度迅速下降。
+\end{itemize}
+\end{exam}
+
+\needspace{6\baselineskip}\subsection{弯曲波导}\label{sec:nx-bend}
+
+\begin{idea}[弯曲损耗从哪来]
+弯曲波导里各处的\textbf{角速度相同}，所以越往外侧，光场要跑的线速度就越快。外侧远处的倏逝场跟不上，只好辐射出去，这就是弯曲损耗。也正因为如此，弯曲波导的\textbf{模场会偏向拐弯的外侧}。\ix{弯曲损耗}
+
+课堂小测考过这一点：要减小弯曲损耗，应当\textbf{增大弯曲半径、减小波长、增大折射率差}。这三种做法要么让场束缚得更紧，要么降低外侧所需的速度。\src{25-3-1}
+\end{idea}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+SiO\textsubscript{2} 波导类型 & 低 $\Delta$ & 中 $\Delta$ & 高 $\Delta$ & 超高 $\Delta$\\ \midrule
+折射率差 $\Delta$ & 0.25\% & 0.45\% & 0.75\% & 1.5\%\\
+芯层尺寸 / $\mu$m & $8\times8$ & $8\times8$ & $6\times6$ 至 $7\times7$ & $4\times4$ 至 $5\times5$\\
+传输损耗 / (dB/cm) & $<0.01$ & 0.017 & 0.035 & 0.07\\
+与单模光纤耦合损耗 / dB & 0.1 & 0.2 & 0.5 & 2 至 2.5\\
+\bottomrule
+\end{tabular}
+
+{\small 折射率差越大，弯曲半径可以越小，芯片也就越紧凑，但与光纤的模斑失配越大，传输损耗也越高，这是集成光学里\textbf{最常见的取舍}。\src{25-3-1}}
+\end{center}
+
+\needspace{6\baselineskip}\subsection{耦合模方程从哪来（微扰思路）}
+
+\begin{idea}[推导思路（不要求逐步背）]
+推导的出发点，是把耦合系统看成\textbf{受了微扰的理想波导}：极化强度写成 $\bm P=\bm P_0+\bm P_{\mathrm{pert}}$，其中 $\bm P_{\mathrm{pert}}=\varepsilon_0\Delta(n^2)\bm E$ 来自另一根波导或光栅带来的折射率变化。然后把场按理想波导的模式展开，只是允许振幅沿 $z$ 慢慢变化，即 $E_y=\frac12\sum_mA_m(z)E^{(m)}_y(x)\ee^{i(\beta_mz-\omega t)}+\text{c.c.}$ 把它代入波动方程，用慢变振幅近似丢掉 $\dd^2A_m/\dd z^2$，再在两边乘上 $E^{(s)*}_y$ 并积分，借助模式正交性挑出第 $s$ 个模式，就得到了一阶方程组。
+
+整个推导依赖\textbf{弱耦合}这个核心假设：各波导里的场形和传播常数都保持它独立存在时的样子，耦合只体现在复振幅沿途的变化上。参考书：Yariv《现代通信光电子学》。\src{25-3-2}
+\end{idea}
+
+% =====================================================================
+\needspace{8\baselineskip}\section{同向耦合：定向耦合器}\label{sec:nx-dc}
+
+\subsection{耦合模方程与功率交换}
+
+\begin{formula}{定向耦合器的耦合模方程}\ix{耦合模方程}\ix{定向耦合器}
+两根平行波导 $a,b$ 中的总场写成 $E_y=A(z)E^{(a)}_y\ee^{i\beta_az}+B(z)E^{(b)}_y\ee^{i\beta_bz}$，振幅满足
+\[
+\frac{\dd A}{\dd z}=iK_{ab}B\,\ee^{i(\beta_b-\beta_a)z}+iM_aA,\qquad
+\frac{\dd B}{\dd z}=iK_{ba}A\,\ee^{i(\beta_a-\beta_b)z}+iM_bB
+\]
+耦合系数 $K_{ab}\propto\dfrac{\omega\varepsilon_0}{4}\displaystyle\int[n^2(x)-n_a^2(x)]E^{(a)*}_yE^{(b)}_y\dd x$ 衡量的是一个模式的场与\textbf{另一根波导带来的折射率差}的重叠，所以两根波导靠得越近，它就越大。自耦系数 $M_a,M_b$ 通常很小，只对传播常数做一点修正。
+
+真正决定能量能不能转过去的是\textbf{相位失配因子} $\delta=\dfrac{(\beta_b+M_b)-(\beta_a+M_a)}{2}$，只有 $\delta\approx0$ 时才会有明显的能量转移。\src{25-3-2}
+\end{formula}
+
+\begin{formula}{解：功率在两根波导间来回交换}
+取初值 $A(0)=0$、$B(0)=B_0$（光只从 $b$ 输入），记 $K^2=K_{ab}K_{ba}$，解得
+\[
+P_a(z)=B_0^2\,\frac{K^2}{K^2+\delta^2}\sin^2\!\left(\sqrt{K^2+\delta^2}\,z\right),\qquad P_b(z)=B_0^2-P_a(z)
+\]
+\begin{itemize}
+\item 最多能转过去的比例是 $\dfrac{K^2}{K^2+\delta^2}$，\textbf{失配越大，转过去的越少}，来回也越快。
+\item \textbf{同步耦合}（两波导完全相同，$\delta=0$，$K_{ab}=K_{ba}=K$）：$P_a=B_0^2\sin^2Kz$，$P_b=B_0^2\cos^2Kz$，可以 100\% 转移。
+\item \textbf{耦合长度}（功率完全转到另一根的最短长度）：$\boxed{L_0=\dfrac{\pi}{2K}}$，更一般地，$z=(2m+1)\dfrac{\pi}{2K}$ 时功率全在 $a$。
+\item 有损耗时两者都再乘 $\ee^{-2\alpha z}$（$\alpha$ 是波导的振幅损耗系数）。\src{25-3-2}
+\end{itemize}
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4.2cm,xmin=0,xmax=3.2,ymin=0,ymax=1.08,xlabel={$Kz$},ylabel={功率 / $B_0^2$},
+  xtick={0,0.7854,1.5708,2.3562,3.1416},xticklabels={0,$\frac\pi4$,$\frac\pi2$,$\frac{3\pi}4$,$\pi$},
+  legend style={font=\footnotesize,at={(1.02,0.5)},anchor=west,draw=none},axis lines=left,tick label style={font=\footnotesize}]
+\addplot[black,thick,domain=0:3.2,samples=120]{sin(deg(x))^2}; \addlegendentry{$P_a$，$\delta=0$}
+\addplot[black,thick,dashed,domain=0:3.2,samples=120]{cos(deg(x))^2}; \addlegendentry{$P_b$，$\delta=0$}
+\addplot[black,densely dotted,thick,domain=0:3.2,samples=160]{0.5*sin(deg(sqrt(2)*x))^2}; \addlegendentry{$P_a$，$\delta=K$}
+\end{axis}
+\end{tikzpicture}
+
+{\small 实线和虚线是同步耦合，$Kz=\pi/2$ 时功率全部转到 $a$，$\pi/4$ 处两边各一半（3 dB）。点线是 $\delta=K$ 的情形，最多只能转过去一半，周期也变短了。}
+\end{center}
+
+\hbneed{6\baselineskip}\subsection{两根相同波导的传输矩阵}
+
+\begin{formula}{两根相同波导的传输矩阵与 3 dB 耦合器}
+\[
+\begin{pmatrix}E_1'\\E_2'\end{pmatrix}=\begin{pmatrix}\cos\theta & i\sin\theta\\ i\sin\theta & \cos\theta\end{pmatrix}\begin{pmatrix}E_1\\E_2\end{pmatrix},\qquad\theta=KL
+\]
+3 dB 耦合器要求 $\cos\theta=\sin\theta=1/\sqrt2$，即 $L=\dfrac{\pi}{4K}=\dfrac{L_0}2$。只从端口 1 输入时 $(E_1',E_2')=\frac1{\sqrt2}(1,\ i)E_1$，也就是说\textbf{功率对半分，两输出口相位差 $\pi/2$}。这个 $\pi/2$ 在后面 MZI 和微环的推导里都会用到。\src{25-4}
+\end{formula}
+
+\needspace{6\baselineskip}\subsection{超模观点}\label{sec:nx-supermode}
+
+\begin{idea}[把两根波导当成一个整体]
+把两根波导合起来看成一个波导系统，它有两个本征模，叫\textbf{超模}：一个是偶对称模（两边同相，$\beta_e$ 较大），另一个是奇对称模（两边反相，$\beta_o$ 较小）。
+
+从波导 1 输入，就等于同时激发了等幅同相的偶模和奇模。刚进入时两者相加，光在波导 1；走过距离 $z$ 后，两者之间有了相位差 $(\beta_e-\beta_o)z$，等这个相位差到 $\pi$ 时，\textbf{相加变成了相减}，光就全到了波导 2。由此得到 $L_\pi=\dfrac{\pi}{\beta_e-\beta_o}$，与耦合模理论对照可得 $K=\dfrac{\beta_e-\beta_o}{2}$，可见\textbf{两种观点给出的是同一个耦合长度}。\ix{超模}\src{25-3-2}
+\end{idea}
+
+\hbneed{6\baselineskip}\subsection{定向耦合器做光开关}
+
+\begin{recipe}{定向耦合器做光开关}
+\begin{enumerate}
+\item 长度取一个耦合长度 $L=\pi/(2K)$，这样 $\delta=0$ 时光全部交叉输出（cross 态）。
+\item 用电光或热光效应改变其中一根波导的折射率，使 $\delta\neq0$，转过去的比例就会下降。
+\item 要让光完全留在原波导（bar 态），需要 $\sqrt{K^2+\delta^2}\,L=\pi$，代入 $L=\pi/(2K)$ 得 $\delta=\sqrt3\,K$。（这一步是补充推导，课件只说 $\delta$ 从 0 变到 $\delta\gg K$。）
+\end{enumerate}
+\end{recipe}
+
+\begin{warn}[定向耦合器的缺点]
+要实现强耦合，两波导的间隙就得很小，加工困难；而且输出随波长变化明显，对结构参数也很敏感，所以后面会\textbf{用 MMI 来代替它}。光纤里的同类器件用熔融拉锥法制作。\src{25-4}
+\end{warn}
+
+% =====================================================================
+\needspace{8\baselineskip}\section{反向耦合：布拉格光栅}\label{sec:nx-bragg}
+
+\subsection{布拉格条件}
+
+\begin{formula}{布拉格条件}\ix{布拉格光栅}
+在周期为 $\Lambda$ 的波纹波导里，每个厚度变化处都\textbf{相当于一个小反射面}，各处的反射光同相叠加的条件是
+\[
+\boxed{2\neff\Lambda=m\lambda_0}\quad\Longleftrightarrow\quad 2\beta=m\frac{2\pi}{\Lambda},\qquad m=1,2,\dots
+\]
+它的意思是正向模 $\beta$ 被光栅的第 $m$ 次谐波 $2\pi m/\Lambda$ \textbf{踢成了反向模} $-\beta$。更一般的相位匹配条件是$\beta_a-\beta_b-m\dfrac{2\pi}{\Lambda}=0$（反向模的 $\beta_b$ 取负值）。\src{25-3-2}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{反向耦合模方程与反射率}
+
+\begin{formula}{反向耦合模方程与反射率}
+记 $\Delta\beta=\beta-m\pi/\Lambda$（偏离布拉格条件的程度），光栅长 $L$，正向波 $A^+$ 从 $z=0$ 以 $B_0$ 入射，则
+\[
+\frac{\dd A^+}{\dd z}=KA^-\ee^{-i2\Delta\beta z},\qquad \frac{\dd A^-}{\dd z}=KA^+\ee^{i2\Delta\beta z}
+\]
+\begin{itemize}
+\item \textbf{满足布拉格条件}（$\Delta\beta=0$）：
+$A^+(z)=B_0\dfrac{\cosh K(z-L)}{\cosh KL}$，$|A^-(z)|=B_0\dfrac{|\sinh K(z-L)|}{\cosh KL}$，
+反射率 $\boxed{R=\tanh^2(KL)}$。
+\item \textbf{一般情况}（补充）：记 $S=\sqrt{K^2-\Delta\beta^2}$，反射率为
+$R=\dfrac{K^2\sinh^2(SL)}{S^2\cosh^2(SL)+\Delta\beta^2\sinh^2(SL)}$，$\Delta\beta=0$ 时 $S=K$，退回上面的 $\tanh^2(KL)$。
+\item \textbf{偏离较大}（$|\Delta\beta|\gg K$）：$S$ 变成虚数，$\sinh$、$\cosh$ 变成 $\sin$、$\cos$，$R$ 不超过 $K^2/\Delta\beta^2$，只在零附近振荡，所以反射几乎为 0，光直接透过去。
+\item 正向光在光栅区里按指数衰减，但它\textbf{不是被吸收}了，而是不断耦合成了反向光。\src{25-3-2}
+\end{itemize}
+\end{formula}
+
+\begin{idea}[为什么重要]
+布拉格光栅只反射很窄的一段波长，\textbf{波长选择性好}，所以分布反馈（DFB）和分布布拉格反射（DBR）半导体激光器都靠它实现单纵模，光纤光栅用的也是同一原理。
+\end{idea}
+
+% =====================================================================
+\needspace{8\baselineskip}\section{导模与辐射模的耦合：棱镜耦合}\label{sec:nx-prism}
+
+\subsection{棱镜耦合的原理}
+
+\begin{idea}[导模与辐射模耦合用在哪]
+它有两个方向的用处。一个是解释\textbf{辐射损耗}：波导不规则或不连续时，导模的能量会漏进辐射模。另一个是\textbf{波导激励}，反过来利用辐射模把外部的光送进导模。无论哪个方向，都只有辐射模的传播常数等于导模的 $\beta_\nu$ 时，功率才能有效转移，\textbf{靠的仍是相位匹配}。\src{25-3-2}
+\end{idea}
+
+\begin{formula}{棱镜耦合的三个条件}\ix{棱镜耦合}
+\begin{enumerate}
+\item \textbf{折射率}：$n_p>n_1>n_2>n_0$（棱镜 $>$ 导波层 $>$ 衬底 $>$ 间隙空气）。
+\item \textbf{倏逝波隧穿}：光在棱镜底面发生全反射，间隙 $s<\lambda/2$，倏逝场就能穿过间隙进入波导。
+\item \textbf{相位匹配}：棱镜中的光沿界面方向的波矢要等于导模的传播常数
+\[
+\boxed{\beta_m=k_0n_p\sin\theta_p}
+\]
+不同模式的 $\beta_m$ 不同，所以对应不同的入射（出射）角。
+\end{enumerate}
+耦合效率取决于间隙 $s$、光斑在底面的有效宽度 $W/\cos\theta$ 和位置，以及棱镜的质量，必要时可以加匹配液（水、甘油、二碘甲烷）。\src{25-3-2}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{棱镜耦合仪测薄膜}
+
+\begin{exam}{棱镜耦合仪测薄膜（课件应用）}
+\begin{itemize}
+\item 转动入射角，在某些角度上反射光会突然变暗（出现暗线），每条暗线对应一个导模的 $\beta_m=k_0n_p\sin\theta_m$。
+\item 测出所有模点，再用平板波导的特征方程反解出\textbf{薄膜折射率和厚度}。因为要用两个方程解两个未知数，至少需要两个模点。
+\item 双棱镜（输入、输出各一个）测损耗：$\alpha=-\dfrac1z\ln\dfrac{P_z}{P_0}$。
+\item 优点是效率高、能挑选模式、平板和条形波导都能测、间隙可调；缺点是对棱镜材料要求高、要精确对准，而且怕振动和温度变化。\src{25-3-2}
+\end{itemize}
+\end{exam}
+
+\needspace{8\baselineskip}\section{光栅耦合}\label{sec:nx-gratingcoupler}
+
+\begin{formula}{光栅耦合的相位匹配}\ix{光栅耦合器}
+光栅耦合是在波导表面直接刻出周期为 $\Lambda$ 的光栅，\textbf{用它替代棱镜和间隙}。光栅给传播常数加上 $mK_g$，其中 $K_g=2\pi/\Lambda$，于是
+\[
+\boxed{n_0k_0\sin\theta_i=\beta+m\frac{2\pi}{\Lambda}=\neff k_0+mK_g},\qquad m=0,\pm1,\pm2,\dots
+\]
+因为 $\neff>n_0\ge n_0\sin\theta_i$，\textbf{实际用的是负级次} $m=-1$。\src{25-3-2}
+\end{formula}
+
+\begin{exam}{光栅的制作与硅光栅耦合器}
+\begin{itemize}
+\item \textbf{双光束干涉}：两束相干光以半角 $\theta$ 相交，干涉条纹的周期是 $\Lambda=\dfrac{\lambda}{2\sin\theta}$；如果在折射率为 $n_p$ 的棱镜里干涉，周期可以缩小到 $\Lambda=\dfrac{\lambda}{2n_p\sin\theta}$。
+\item \textbf{硅光栅与光纤的耦合器}：单模光纤倾斜约 10° 对准约 12 $\mu$m 宽的光栅区，再用绝热锥形把波导收窄到纳米线。
+\item 优点是耦合位置灵活、不受波导折射率限制、可以选模、集成后稳定、对准要求低、能激励很宽的波导；缺点是带宽有限、不能耦合发散光束、偏振相关、效率较低。\src{25-3-2}
+\end{itemize}
+\end{exam}
+
+% =====================================================================
+\needspace{8\baselineskip}\section{集成光无源器件}\label{sec:nx-passive}
+
+\begin{idea}[有源和无源]
+\textbf{有源器件}要靠外加能源驱动，例如激光器、LED、探测器、光放大器、调制器和光开关。\textbf{无源器件}则不用外部光或电的能量，自身就能完成某种光学功能，例如连接器、耦合器 / 分束器、波分复用器、衰减器、滤波器、隔离器、环行器和光栅等。
+
+无源器件又分光纤型、微器件型和集成型三类，其中集成型体积小、稳定、重复性好，工艺也和集成电路兼容，虽然前期投入大，\textbf{量产后却很便宜}。\src{25-4}
+\end{idea}
+
+\begin{exam}{波导透镜（了解即可）}
+模折射率透镜是在波导上做出圆形或圆弧形的有效折射率变化，\textbf{相当于把体透镜平面化}；短程透镜则是先把衬底加工成曲面，再在上面做波导层。微透镜直径小、密度高，用于光源和探测器的耦合、准直、扩束和汇聚。\src{25-4}
+\end{exam}
+
+\needspace{6\baselineskip}\subsection{Y 分支}\label{sec:nx-ybranch}
+
+\begin{idea}[Y 分支的要点]\ix{Y 分支}
+\begin{itemize}
+\item 结构：输入波导 $\to$ 锥形过渡区（把模场慢慢展宽，减小与输出波导的失配）$\to$ 两条输出波导。
+\item 对称 Y 分支的两臂完全相同，它就是一个 3 dB 功分器。非对称 Y 分支靠改变分支角或臂宽来调分光比；也可以用电光、热光效应调节一臂的折射率，做成可调分光。
+\item 实际器件的分支尖端不可能是理想的尖角，总会留下 1 至 2 $\mu$m 的间距，这是 \textbf{Y 分支损耗的主要来源}。芯层为 6 $\mu$m 时间距至少要 2 $\mu$m，否则上包层填不进去，会留下空气并引入散射。
+\item 1×N 功分器可以用树形级联或 Sparkler 方式构成，输出端接间距 250 $\mu$m 的光纤阵列。\src{25-4}
+\end{itemize}
+\end{idea}
+
+\needspace{6\baselineskip}\subsection{多模干涉耦合器（MMI）}\label{sec:nx-mmi}
+
+\begin{formula}{MMI 的传播常数间距与拍长}\ix{多模干涉耦合器}\ix{自成像}
+设多模区的等效宽度为 $W_e$、折射率为 $n_r$，第 $\nu$ 阶模的侧向波矢是 $k_{y\nu}=(\nu+1)\pi/W_e$。由 $k_{y\nu}^2+\beta_\nu^2=k_0^2n_r^2$ 出发，利用 $\sqrt{a-b}\approx\sqrt a-\dfrac{b}{2\sqrt a}$（$k_{y\nu}^2\ll k_0^2n_r^2$）可得
+\[
+\beta_\nu\approx k_0n_r-\frac{(\nu+1)^2\pi\lambda_0}{4n_rW_e^2},\qquad
+L_\pi\equiv\frac{\pi}{\beta_0-\beta_1}\approx\frac{4n_rW_e^2}{3\lambda_0},\qquad
+\boxed{\beta_0-\beta_\nu=\frac{\nu(\nu+2)\pi}{3L_\pi}}
+\]
+\src{25-4}（课件要求会推这三步。）
+\end{formula}
+
+\begin{recipe}{自成像的位置（模式传播分析 MPA）}
+\begin{enumerate}
+\item 把输入场展开为 $E(y,0)=\sum_\nu c_\nu E_\nu(y)$。走到 $z$ 处，提出公共相位 $\ee^{i\beta_0z}$ 后
+$E(y,z)=\sum_\nu c_\nu E_\nu(y)\exp\!\left[-i\dfrac{\nu(\nu+2)\pi}{3L_\pi}z\right]$。
+\item 关键在于 $\nu$ 为偶数时 $\nu(\nu+2)$ 是偶数，$\nu$ 为奇数时它是奇数，而偶模关于 $y$ 对称，奇模反对称。据此把输入写成 $E_e(y)+E_o(y)$。
+\item $z=3L_\pi$：偶模相位 $\equiv0$，奇模 $\equiv\pi$，得到 $E_e-E_o=E_{\mathrm{in}}(-y)$，这是\textbf{镜像单像}。
+\item $z=6L_\pi$：全部相位 $\equiv0$，得到\textbf{正像}，场回到输入的样子。
+\item $z=\frac32L_\pi$：偶模相位 $\equiv0$，奇模 $\equiv-\frac{3\pi}2\equiv\frac{\pi}2$，得 $E_e+iE_o=\dfrac1{\sqrt2}\left[\ee^{i\pi/4}E_{\mathrm{in}}(y)+\ee^{-i\pi/4}E_{\mathrm{in}}(-y)\right]$，即\textbf{两个等强的像}，这就是 1×2 分束器。1×N 也用同样的方法设计。
+\end{enumerate}
+\end{recipe}
+
+\begin{warn}[MMI 相位因子的正负号]
+高阶模的 $\beta_\nu$ 比 $\beta_0$ 小，所以按本书的 $\ee^{i\beta z}$ 约定，提出公共相位后剩下的是 $\exp[-i\nu(\nu+2)\pi z/(3L_\pi)]$。课件 \src{25-4} 把间距写成了 $\beta_\nu-\beta_0=\frac{\nu(\nu+2)\pi}{3L_\pi}$，同页的 $L_\pi=\pi/(\beta_1-\beta_0)$ 也是同样的写法，相位因子因此带正号，这和它所引的 Soldano 与 Pennings 的论文用 $\exp[j(\omega t-\beta z)]$ 约定时的写法一致，但和 $\ee^{i\beta z}$ 放在一起就\textbf{差了一个符号}。
+
+符号只影响 $\frac32L_\pi$ 处两个像各自带 $\ee^{\pm i\pi/4}$ 中的哪一个，\textbf{成像位置和两个像等强的结论都不变}；答题时写清自己用的约定即可。
+
+另外，课件这一段把横向坐标写作 $x$，本书统一用 $y$，和上面的 $k_{y\nu}$ 一致。
+\end{warn}
+
+\begin{idea}[三种输入方式]
+\begin{itemize}
+\item \textbf{一般干涉}：任意位置输入，用上面的 $3L_\pi$、$6L_\pi$。
+\item \textbf{限制干涉}：从 $y=\pm W_{\mathrm{MMI}}/6$ 输入，$\nu=2,5,8,\dots$ 的模式不被激发，长度缩为 $1/3$。
+\item \textbf{对称干涉}：从中心 $y=0$ 输入，奇模不被激发，长度缩为 $1/4$。
+\end{itemize}
+和定向耦合器、Y 分支相比，MMI \textbf{结构紧凑}、容易制作、损耗小、制作容差大、偏振相关性也小，典型的应用有功分器、90° 混频器、光开关和波分复用。\src{25-4}
+\end{idea}
+
+\needspace{6\baselineskip}\subsection{马赫-曾德尔干涉仪（MZI）}\label{sec:nx-mzi}
+
+\begin{formula}{MZI 的输出}\ix{马赫曾德尔干涉仪}
+MZI 由两个 3 dB 定向耦合器夹着两条长度差为 $\Delta L$ 的干涉臂构成。端口 1 输入功率 $P_1$ 时
+\[
+P_3=P_1\sin^2\!\left(\frac{\pi\neff\Delta L f}{c}\right),\qquad P_4=P_1\cos^2\!\left(\frac{\pi\neff\Delta L f}{c}\right)
+\]
+可见两个输出口随频率\textbf{交替}出光，周期为 $c/(\neff\Delta L)$，而 $P_4=0$ 与 $P_3=0$ 的相邻频率间隔是
+\[
+\Delta f=\frac{c}{2\neff\Delta L}\ \longrightarrow\ \frac{c}{2\ng\Delta L}\ \text{（考虑色散时用群折射率）}
+\]
+正因为如此，MZI 可以把奇数信道和偶数信道分到两个口（\textbf{交错滤波}）。\src{25-4}
+\end{formula}
+
+\begin{idea}[MZI 的变化]
+\begin{itemize}
+\item \textbf{级联 MZI}：传输矩阵 $S=\Phi_N\prod_i T_i\Phi_i$，$T_i=\operatorname{diag}(\ee^{i\Gamma_i},1)$ 是臂的相位，$\Phi_i$ 是耦合器矩阵。参数选得合适，就能得到\textbf{平顶响应}，或者做成四通道粗波分复用器（CWDM）。
+\item \textbf{MZ 调制器}：两臂做在电光晶体上，加电压改变其中一臂的相位，输出强度就随电压变化，这是第五章调制器的基础。\src{25-4}
+\end{itemize}
+\end{idea}
+
+\needspace{6\baselineskip}\subsection{法布里-珀罗（FP）型滤波器}\label{sec:nx-fp}
+
+\begin{formula}{FP 滤波器的透射与指标}\ix{自由光谱范围}\ix{精细度}\ix{品质因子}
+设两面的反射率为 $R$、间距为 $d$、折射率为 $n$，则
+\[
+I_t=I_0\frac{(1-R)^2}{(1-R)^2+4R\sin^2(\delta/2)},\qquad \delta=2nk_0d\cos\theta_i,\qquad I_r=I_0-I_t
+\]
+\begin{itemize}
+\item \textbf{自由光谱范围} FSR（相邻两谐振的间隔）：$\Delta f_{\mathrm{FSR}}=\dfrac{c}{2nd}$，$\Delta\lambda_{\mathrm{FSR}}=\dfrac{\lambda^2}{2nd}$。
+\item \textbf{3 dB 带宽} $\Delta f$：透射降到最大值一半处的全宽。
+\item \textbf{精细度} $F=\dfrac{\mathrm{FSR}}{\Delta f}=\dfrac{\pi\sqrt R}{1-R}$；\textbf{品质因子} $Q=\dfrac{f}{\Delta f}=\dfrac{\lambda}{\Delta\lambda}$。
+\end{itemize}
+薄膜滤波器型复用器的\textbf{通带是平顶的}，隔离度约 25 dB，PDL 约 0.2 dB，对温度也不敏感，但通道数一般不超过 16，价格也较高。\src{25-4}
+\end{formula}
+
+\needspace{6\baselineskip}\subsection{微环谐振器}\label{sec:nx-ring}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\draw[thick] (-3,1.6)--(3,1.6); \draw[thick] (-3,-1.6)--(3,-1.6);
+\draw[thick] (0,0) circle (1.3);
+\draw[->] (-3,1.85)--(-2.2,1.85) node[above,pos=0]{input $A_1$};
+\draw[->] (2.2,1.85)--(3,1.85) node[above,pos=1]{through};
+\draw[->] (-2.2,-1.85)--(-3,-1.85) node[below,pos=1]{drop};
+\node at (0,2.0) {$t_1,\ \kappa_1$}; \node at (0,-2.0) {$t_2,\ \kappa_2$};
+\draw[->] (0.95,0.6) arc (30:-30:1.1); \node at (0,0) {$R,\ \neff,\ \alpha_R$};
+\fill (0.72,1.08) circle (1.2pt); \node at (0.55,0.75) {$B_2$}; \fill (-0.72,1.08) circle (1.2pt); \node at (-0.55,0.75) {$A_2$};
+\end{tikzpicture}
+
+{\small 上下两个耦合区各是一个定向耦合器，振幅透射比为 $t$、耦合比为 $\kappa$，满足 $t^2+\kappa^2=1$。环里的光按顺时针走，$B_2$ 是刚离开上耦合区、进入环的场，$A_2$ 是绕一圈回到上耦合区入口的场。}
+\end{center}
+
+\begin{formula}{微环的谐振条件与传递函数}\ix{微环谐振器}\ix{临界耦合}
+绕环一周的光程等于波长的整数倍时发生谐振，即
+\[
+2\pi R\,\neff=m\lambda
+\]
+记绕一圈的复传输因子为 $\tau=\exp[i\,2\pi R(\beta+i\alpha_R)]$，其中 $\beta=2\pi\neff/\lambda$，则
+\[
+\frac{B_{\text{through}}}{A_1}=\frac{t_1-t_2\tau}{1-t_1t_2\tau},\qquad
+\frac{B_{\text{drop}}}{A_1}=\frac{-\kappa_1\kappa_2\sqrt\tau}{1-t_1t_2\tau}
+\]
+（$\sqrt\tau$ 对应走半圈。）\textbf{推导并不复杂}，就是给两个耦合区各写一个定向耦合器矩阵，再加上环内绕一圈的关系 $A_2=\tau t_2B_2$：从 $B_2$ 出发绕环一周，中途经过下耦合区时透射 $t_2$，回到上耦合区入口就是 $A_2$（位置见上图）。\src{25-4}
+\end{formula}
+
+\begin{recipe}{临界耦合与谱线形状}
+\begin{enumerate}
+\item 谐振处 $\ee^{i2\pi R\beta}=1$，through 端的输出为 $\dfrac{t_1-t_2\ee^{-2\pi R\alpha_R}}{1-t_1t_2\ee^{-2\pi R\alpha_R}}$。
+\item \textbf{临界耦合}：$t_1=t_2\,\ee^{-2\pi R\alpha_R}$ 时 through 端为 0，谐振波长的光不再从 through 端出来，而是被 drop 端和环内的损耗分走；只有环无损耗时，才\textbf{全部}从 drop 端输出。
+\item 无损耗时，临界耦合就是 $\kappa_1=\kappa_2$。只要两个耦合比不相等，或者环有损耗，谐振处\textbf{都会有一部分光残留在 through 端}。
+\item $\kappa$ 越大，谐振峰越宽（Q 越低）；级联多个微环可以得到平顶响应。
+\end{enumerate}
+用途：光分插复用（OADM）、WDM 滤波器、传感器。\src{25-4}
+\end{recipe}
+
+\begin{warn}[谐振条件用 $\neff$，FSR 用 $\ng$]
+谐振波长由 $2\pi R\neff=m\lambda$ 确定，但算相邻谐振的间隔时，要考虑 $\neff$ \textbf{随波长变化}，结果是$\Delta\lambda_{\mathrm{FSR}}\approx\dfrac{\lambda^2}{\ng\,2\pi R}$。课件在谐振条件后的括号里注明了群折射率，就是在提醒这一点。（FSR 公式为补充。）
+\end{warn}
+
+\needspace{6\baselineskip}\subsection{波分复用与阵列波导光栅（AWG）}\label{sec:nx-awg}
+
+\begin{idea}[波分复用器]
+波分复用（WDM）是在一根光纤里同时传多个波长，发送端把它们合起来（复用），接收端再分开（解复用）。由于光路可逆，\textbf{同一个器件两个方向都能用}。
+
+波分复用器有光纤耦合器型、光纤光栅型、薄膜滤波器型、体光栅型和阵列波导光栅型几种。体光栅型满足光栅方程 $n\Lambda(\sin\theta_i-\sin\theta_d)=m\lambda$，不同波长的衍射角不同，于是在空间上分开；平面刻蚀光栅（Echelle）就是它的集成版本。\src{25-4}
+\end{idea}
+
+\begin{formula}{AWG 的光栅方程、中心波长与 FSR}\ix{阵列波导光栅}
+AWG 的结构依次是输入波导 $\to$ 输入自由传输区（FPR，平板区，光散开到很多条阵列波导）$\to$ 阵列波导（相邻长度差 $\Delta L$）$\to$ 输出 FPR（不同波长的相位面聚焦到不同输出波导）$\to$ 输出波导。
+\[
+n_{\mathrm{FPR}}d_i\sin\theta_i+n_{\mathrm{FPR}}d_o\sin\theta_o+n_a\Delta L=m\lambda
+\]
+\begin{itemize}
+\item 中心波长（$\theta_i=\theta_o=0$）：$\boxed{n_a\Delta L=m\lambda_c}$。
+\item 自由光谱范围（不计色散）：$\Delta\lambda_{\mathrm{FSR}}\approx\lambda_c/m$，它必须大于 $N_{\mathrm{ch}}\Delta\lambda_{\mathrm{ch}}$，否则相邻级次的通道会重叠。
+\item 温漂：$\Delta\lambda=\lambda\gamma\Delta T/n$，SiO\textsubscript{2} 的热光系数 $\gamma=1.1\times10^{-5}$，对应约 0.01 nm/°C，所以要温控或者做无热化（加补偿槽）。
+\item 偏振敏感：由于 $n_a(\TE)\ne n_a(\TM)$，会产生偏振相关的波长偏移 $\Delta\lambda=\lambda_{\TE}-\lambda_{\TM}=\Delta n_a\Delta L/m$。\src{25-4}
+\end{itemize}
+\end{formula}
+
+\begin{exam}{AWG 的典型指标与设计取舍}
+\begin{itemize}
+\item 信道间隔 1.6 / 0.8 / 0.4 nm，端口 1×8 至 1×128；插损 3 至 5 dB，而且\textbf{不随通道数增加}；隔离度约 35 dB；PDL $<1$ dB；需要温控（约 0.01 nm/°C）。在 16 通道以上的 WDM 系统里，它最有竞争力。
+\item 通带默认是高斯型。做平坦化（在输入端加 MMI、抛物形波导，或用双光栅结构等）可以容忍激光器的波长漂移和温漂，代价是插损增大。
+\item 插损主要来自 FPR 与阵列波导连接处的间隙所造成的模场失配，可以用垂直楔形波导来缓解；两级 AWG 级联能把串扰压到 $-80$ dB。
+\item 选型的经验是：平面刻蚀光栅适合通道少、间隔宽的场合，FSR 可以做得很大；AWG 适合间隔窄的场合，但 FSR 要小，通道数也受限。
+\item 制作流程：薄膜沉积、光刻、溅射金属、剥离、刻蚀、去除金属、沉积上包层。\src{25-4}
+\end{itemize}
+\end{exam}
+
+\needspace{6\baselineskip}\subsection{光隔离器与环行器}\label{sec:nx-isolator}
+
+\begin{idea}[非互易器件]\ix{光隔离器}
+\textbf{光隔离器}只允许光往一个方向传，把反向的光挡住，主要放在激光器和光放大器后面，防止反射光扰乱它们工作，典型指标是插入损耗约 0.5 dB、隔离度 40 至 50 dB。
+
+普通的介质波导器件都是互易的，做不到这一点，所以隔离器是典型的\textbf{非互易}器件，一般靠磁光效应实现。环行器则把多个端口按顺序单向连接起来。课件在这里还列了三种集成实现方式，但旧版讲义的文字没有抽取完整，以新版讲义为准。\src{25-4}
+\end{idea}
+
+% =====================================================================
+\needspace{8\baselineskip}\section{集成光有源器件：半导体光源}\label{sec:nx-active}
+
+\begin{idea}[第五章的范围]
+有源器件包括激光器、发光二极管、探测器、调制器和光开关。旧版讲义正文只讲到半导体激光器的基础（能带、增益、泵浦、异质结、FP 激光器），后面几种器件以新版讲义为准。
+
+对光源的基本要求是功率足够且稳定、容易调制、波长对准光纤的低损耗窗口、与光纤的耦合效率高、谱线窄、可靠、驱动功率低、电光转换效率高、体积小。按用途来分，长距离、高速的场合用\textbf{激光器 LD}，短距离、低速和模拟系统用\textbf{发光二极管 LED}。\src{25-5}
+\end{idea}
+
+\begin{exam}{半导体激光器的发展（简答题素材）}
+1962 年出现了同质结 GaAs 激光器，它只能在液氮温度下脉冲工作；1967 年的单异质结激光器做到了室温脉冲工作；1970 年贝尔实验室的双异质结激光器实现了\textbf{室温连续工作}。
+
+此后出现了量子阱激光器，它用 MBE、MOCVD 生长原子尺度的薄层，阈值低、效率高、功率大，应变量子阱还拓宽了波长范围。工作波长也从 0.83 至 0.85 $\mu$m 发展到了 1.3、1.55 $\mu$m（InGaAsP/InP）。\src{25-5}
+\end{exam}
+
+\needspace{6\baselineskip}\subsection{能带与载流子}\label{sec:nx-semi}
+
+\begin{formula}{费米分布与浓度作用定律}\ix{费米分布}
+\begin{itemize}
+\item 原子组成晶体后，分立的能级展宽成能带，有满带、价带、导带和禁带。半导体的禁带较窄（0.1 至 2 eV），绝缘体则有 3 至 6 eV。
+\item 能量为 $E$ 的能级被电子占据的概率是 $f(E)=\dfrac1{1+\exp[(E-E_f)/k_BT]}$，被空穴占据的概率是 $1-f(E)$，在 $E_f$ 处占据概率恰好为 $1/2$。
+\item 热平衡时 $p_0n_0=n_i^2$。本征半导体中 $n=p$；n 型半导体的多数载流子是电子，p 型是空穴。
+\item 非平衡（光或电注入）时，导带和价带各有自己的准费米能级，$E_{fc}\ne E_{fv}$，此时 $pn>n_i^2$。\src{25-5}
+\end{itemize}
+\end{formula}
+
+\begin{idea}[为什么硅不发光]
+光子的动量很小，所以电子和空穴复合发光时，要求导带底正对着价带顶，这就是\textbf{直接带隙}材料（如 GaAs、InP 系），这时辐射复合远多于非辐射复合。硅是\textbf{间接带隙}材料，复合时需要声子帮忙，概率小，于是非辐射复合占了主导，发光效率很低。第一章材料表里说硅不适合做光源、InP 适合做激光器（\pageref{ch:intro}），原因就在这里。\src{25-5}
+\end{idea}
+
+\needspace{6\baselineskip}\subsection{净增益与粒子数反转}\label{sec:nx-gain}
+
+\begin{formula}{净增益条件}\ix{粒子数反转}
+光与载流子之间有三个过程：吸收、自发辐射和受激辐射，其中 $h\nu=E_2-E_1$。要让受激辐射的速率大于吸收速率，就要求 $f_c(E_2)-f_v(E_1)>0$，代入费米分布得到
+\[
+\boxed{E_{fc}-E_{fv}>h\nu>E_g}
+\]
+也就是说，能量为 $E_2$ 的导带态被电子占据的概率，要大于能量为 $E_1$ 的价带态被电子占据的概率：高能态上的电子比低能态上的多，这称为\textbf{粒子数反转}。
+
+峰值增益可以近似为 $\gamma_p\approx\alpha\left(\dfrac{\Delta n}{\Delta n_T}-1\right)$，这里的 $\alpha$ 是未注入载流子时材料的吸收系数，和前面各章的包层衰减系数不是一回事，$\Delta n_T$ 是透明载流子浓度（更精确用对数形式）。\src{25-5}
+\end{formula}
+
+\begin{idea}[两种泵浦]
+实现粒子数反转有两种泵浦方式。光泵浦用外加的光产生电子空穴对，吸收饱和时 $h\nu_{\mathrm{pump}}=E_{fc}-E_{fv}>h\nu$，所以\textbf{泵浦光频率要高于激光频率}。它不需要 PN 结，制作方便，但要额外的光源，效率也不高，多用于测量材料（光致发光 PL）。
+
+电泵浦则是给 PN 结加正向偏压，耗尽区变窄，扩散超过漂移，大量载流子注入结区，实现反转并复合发光（电致发光）。
+\end{idea}
+
+\needspace{6\baselineskip}\subsection{双异质结与 FP 激光器}\label{sec:nx-dh}
+
+\begin{idea}[双异质结：一个结构同时约束载流子和光]
+同质结的问题在于增益区太厚（1 至 10 $\mu$m），载流子关不住，漏电流大，光也没有被约束。\textbf{双异质结}（如 InGaAsP/InP，有源层约 0.3 $\mu$m）同时解决了这两个问题。
+
+一方面，带隙不连续 $\Rightarrow$ 载流子被关在薄薄的有源层里，浓度就高了；另一方面，折射率也不连续（有源层折射率较高）$\Rightarrow$ 有源层本身就成了一个\textbf{三层平板波导}，把光也约束在增益区里，前面几章的平板波导理论在激光器里就直接用在这里。\src{25-5}
+\end{idea}
+
+\begin{formula}{FP 激光器的基本关系}
+FP 激光器用解理面作两面反射镜，中间是 PN 结增益介质，腔长为 $L$（课件把腔长也记作 $d$，这里改用 $L$，免得和下面的有源层厚度 $d$ 混淆）。
+\begin{itemize}
+\item \textbf{相位条件}：$2\beta L=2m\pi$（往返相位是 $2\pi$ 的整数倍，和平板波导的自洽条件同一个思路）。
+\item \textbf{注入载流子浓度}：$n=\dfrac{\eta_i\tau J}{ed}$，$\tau$ 为载流子寿命，$\dfrac1\tau=\dfrac1{\tau_{\mathrm{rad}}}+\dfrac1{\tau_{\mathrm{nonrad}}}$，内量子效率 $\eta_i=\dfrac{R_{\mathrm{rad}}}{R_{\mathrm{rad}}+R_{\mathrm{nonrad}}}$（这里的 $d$ 是有源层厚度）。
+\item \textbf{材料增益随电流}：$\gamma_p\approx\alpha\left(\dfrac{J}{J_T}-1\right)$，$J_T$ 为透明电流密度，$\alpha$ 同上，是材料的吸收系数。
+\item 补充（课件未写出）：阈值时增益抵消损耗，$\Gamma g_{\mathrm{th}}=\alpha_i+\dfrac1{2L}\ln\dfrac1{R_1R_2}$，$\Gamma$ 是光场落在有源层里的比例（限制因子），$L$ 是腔长。\src{25-5}
+\end{itemize}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{本附录内容的可靠程度}
+
+\begin{warn}[本附录内容的可靠程度]
+\begin{itemize}
+\item 本附录依据的是旧版讲义的文字抽取，部分公式在抽取时有缺损，已按标准推导补齐，补的地方都注明了。课件原图如果与这里不同，\textbf{以课件和新版讲义为准}。
+\item 第五章在旧版讲义里只讲到激光器基础，LED、探测器、调制器、光开关的内容等新版讲义发布后再补。
+\item 旧版数值方法讲义目录列了有限元法（FEM），但正文只讲到 FDTD 小结，这里没有 FEM 的内容。
+\end{itemize}
+\end{warn}
+
+\hbneed{6\baselineskip}\subsection{旧版课堂小测：连续光的 FDTD 仿真}
+
+\begin{exam}[label=ex:fdtdquiz]{旧版课堂小测：用 FDTD 模拟光纤里的单频连续光 \src{25-N-s26}}
+\textbf{原题}：To simulate a CW light (single frequency, group velocity $v_g$) propagating inside an optical fiber (length $L$), which simulation setting shall we use?
+(1) CW 激励，仿真时间短于 $L/v_g$；(2) CW 激励，仿真时间长于 $L/v_g$；(3) 宽的（谱窄的）调制高斯脉冲，仿真时间短于 $L/v_g$；(4) 宽的（谱窄的）调制高斯脉冲，仿真时间长于 $L/v_g$。
+
+\textbf{分析}：\textbf{仿真时间必须长于光走完全程的时间} $L/v_g$，否则光还没到出口仿真就停了，所以 (1)(3) 可以排除。
+
+新版讲义 \src{N-s15} 讲的 FDTD 光源是调制高斯脉冲，它在时间上越宽，频谱就越窄，\textbf{越接近单频}，同时也满足讲义的终止条件（能量衰减后自动停止），所以按讲义的思路应选 (4)。严格的 CW 激励永远不会结束，不满足能量终止条件，只能靠设定的时间来截断。
+
+课件没有给出答案，以上是按讲义内容推断的，请以老师的讲解为准。
+\end{exam}

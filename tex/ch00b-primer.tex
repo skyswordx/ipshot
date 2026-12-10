@@ -1,0 +1,312 @@
+% =====================================================================
+% 第零章：零基础入门（写给学过高中物理和微积分、没系统学过电磁场的读者）
+% 只讲“是什么、为什么”；推导和答题模板见后面各章（用 \pageref 指过去）。
+% =====================================================================
+
+\chapter{零基础入门：光为什么能被一层薄膜关住}\label{ch:primer}
+
+\begin{idea}[这一章写给谁、怎么读]
+这一章写给\textbf{学过高中物理和微积分，但对电磁场、物理光学都不太熟}的读者，读完以后，后面各章出现的词就都认识了。顺着读一遍大约要 1 小时，每节先用一两句话概括，再给图、类比和最少的公式，最后说明它在题目里怎么出现、详细内容在第几页。累了的时候只看每节的【直觉】框和图，也能抓住大意。
+
+数学不熟的读者可以先翻\pageref{sec:p-math}的数学预备包，只有六条，半小时就能补完。考场上碰到不认识的词，查书末术语表（\pageref{tab:glossary}）。
+
+本章只讲是什么、为什么，不做推导，推导和答题模板都留在后面各章。
+\end{idea}
+
+% =====================================================================
+\section{这门课在讲什么：一张总图}\label{sec:p-overview}
+
+\subsection{把光关在芯片上的波导里}
+
+\begin{idea}[集成光学做的事]
+集成光学就是把光关在芯片表面一条几微米宽的透明通道（光波导）里传，再在这条通道上做出分束、干涉、调制、探测等功能。课程前半段只解决其中一个问题：\textbf{光为什么能被关住，关住以后又以什么样子往前走}。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+% 三层平板
+\fill[gray!8] (0,1.0) rectangle (9,1.8); \node[anchor=west] at (9.1,1.4) {覆盖层 $n_3$（常是空气或 SiO$_2$）};
+\fill[gray!30] (0,0) rectangle (9,1.0); \node[anchor=west] at (9.1,0.5) {芯层（导波层）$n_1$ 最大};
+\fill[gray!15] (0,-0.8) rectangle (9,0); \node[anchor=west] at (9.1,-0.4) {衬底 $n_2$};
+\draw (0,0)--(9,0); \draw (0,1)--(9,1);
+% 锯齿光线
+\draw[->,very thick] (0.3,0.05)--(1.3,0.95)--(2.3,0.05)--(3.3,0.95)--(4.3,0.05)--(5.3,0.95)--(6.0,0.32);
+\draw[dashed] (1.3,0.95)--(1.3,0.3); \draw (1.3,0.65) arc (-90:-138:0.35); \node at (1.05,0.45) {$\theta$};
+% 模场
+\begin{scope}[shift={(7.6,0)}]
+\draw[thick,domain=-0.8:0,samples=30,smooth] plot ({0.9*exp(2.27*\x)*cos(deg(0.9))},\x);
+\draw[thick,domain=0:1,samples=30,smooth] plot ({0.9*cos(deg(1.8*(\x-0.5)))},\x);
+\draw[thick,domain=1:1.8,samples=30,smooth] plot ({0.9*exp(-2.27*(\x-1))*cos(deg(0.9))},\x);
+\draw[gray] (0,-0.8)--(0,1.8);
+\node[font=\scriptsize,align=center] at (0.5,2.1) {横向场分布\\（模式）};
+\end{scope}
+\draw[->] (0,-1.1)--(1.2,-1.1) node[right] {$z$ 传播方向};
+\draw[->] (0,-1.1)--(0,-0.85) node[left] {$x$};
+\node[font=\scriptsize,align=left] at (3.2,-1.3) {射线图：光在两个界面之间来回全反射，呈锯齿形前进};
+\end{tikzpicture}
+
+{\small 图 0.1\quad 平板光波导：中间高折射率的芯层把光关住。左边是射线图（第 4 章），右边是同一束光的波动图：芯层里是余弦，包层里是指数衰减的尾巴（第 5 章）。}
+\end{center}
+
+\hbneed{6\baselineskip}\subsection{六部分内容的先后关系}
+
+\begin{idea}[课程前半段的六部分内容]
+\whereami{1,2,3,4,5,6}
+课程前半段可以按上图从左到右分成六部分，后面的部分都建立在前面的基础上。第 2 章讲电磁场：光是电磁波，满足麦克斯韦方程，在两种材料的交界面上，电场、磁场的切向分量连续。第 3 章讲界面与全反射，光从光密射向光疏、角度又足够大时，会被全部反射，同时多出一个相移。
+
+有了这两样准备，就可以用两种方法分析平板波导。第 4 章的射线法把光看成在芯层里锯齿形前进的光线，要求它来回一趟的相位自洽，由此得到模式方程；第 5 章的波动方程法直接解 Helmholtz 方程，\textbf{得到的是同一个模式方程}，还能给出场分布。
+
+第 5 章后半接着讨论模式的性质，包括模式数、单模条件、截止、倏逝场和正交展开。形状复杂的结构没有解析解，只能用 FDTD 等方法在电脑上算，这是第 6 章数值方法的内容。后面的耦合模理论、无源器件和有源器件，都建立在波动方程法和模式性质这两部分的基础上（新版讲义尚未讲到，旧版的内容见附录 A）。
+\end{idea}
+
+% =====================================================================
+\section{核心概念一：约束光靠全反射}\label{sec:p-tir}
+
+\subsection{临界角和全反射}
+
+\begin{idea}[光为什么出不去]
+光从折射率大的材料射向折射率小的材料，只要入射角超过临界角 $\theta_c=\arcsin(n_2/n_1)$，就一点也透不过去，全部反射回来。所以把高折射率材料夹在两层低折射率材料中间，光在两侧都出不去，\textbf{就被困在了里面}。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\begin{scope}
+\fill[gray!25] (-2,0) rectangle (2,-1.6); \node at (-1.3,-1.35) {$n_1$（光密）}; \node at (-1.3,0.9) {$n_2$（光疏）};
+\draw (-2,0)--(2,0); \draw[dashed] (0,-1.6)--(0,1.2);
+\draw[->,thick] (-1.0,-1.5)--(0,0); \draw[->,thick] (0,0)--(1.0,-1.5); \draw[->,thick,dashed] (0,0)--(0.55,1.1);
+\node at (0,-1.9) {(a) 小角度：部分反射，部分折射};
+\end{scope}
+\begin{scope}[shift={(5.2,0)}]
+\fill[gray!25] (-2,0) rectangle (2,-1.6); \node at (-1.6,-1.35) {$n_1$}; \node at (-1.6,0.9) {$n_2$};
+\draw (-2,0)--(2,0); \draw[dashed] (0,-1.6)--(0,1.2);
+\draw[->,thick] (-1.5,-1.0)--(0,0); \draw[->,thick] (0,0)--(1.5,-1.0);
+\foreach \y/\o in {0.15/0.9,0.35/0.55,0.6/0.3} \draw[opacity=\o,line width=1.2pt] (-1.2,\y)--(1.2,\y);
+\node[font=\scriptsize] at (0.3,1.25) {倏逝波：贴着界面走，往外指数衰减};
+\node at (0,-1.9) {(b) 超过临界角：全反射};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{idea}[类比]
+站在游泳池底往上看，斜着望向水面，水面会像镜子一样亮，那就是全反射。光纤和芯片上的波导靠的也是这个现象。
+\end{idea}
+
+\hbneed{6\baselineskip}\subsection{倏逝波、反射相移和常见折射率}
+
+全反射有两个容易忽略的地方。第一，全反射时界面外面并不是什么都没有，而是有一层贴着界面、往外指数衰减的\textbf{倏逝波}。第二，反射光比入射光多了一个相移 $\phi$，它的大小和入射角、偏振（TE / TM）有关。后面的模式方程里，这两件事都要用到。
+
+作为参考，常见材料的折射率是：空气 1.00，水 1.33，SiO$_2$ 玻璃 1.46\,左右，铌酸锂 2.2，硅 3.48（1550 nm）。
+
+考题里这一块常要求求临界角、写全反射相移，或者解释为什么包层里的场要取衰减解（根号前取 $+i$ 还是 $-i$），详细的推导在第 3 章：Snell 定律见\pageref{sec:snell}，全反射相移见\pageref{sec:tirphase}。
+
+% =====================================================================
+\section{核心概念二：模式 = 横向站住的驻波 × 纵向前进的行波}\label{sec:p-mode}
+
+\subsection{模式与传播常数}
+
+\begin{idea}[光在波导里只能取几种固定形状]
+光在波导里不能想怎么走就怎么走：它在横截面上的分布必须是某几种固定的形状，这些形状叫\textbf{模式}（mode）。每种形状各自以自己的速度沿 $z$ 方向往前推进，可以写成
+\[
+E(x,z,t)=E_m(x)\,\ee^{i(\beta_m z-\omega t)} .
+\]
+其中 $E_m(x)$ 是横向形状，芯层里是余弦或正弦，包层里是指数尾巴；$\beta_m$ 叫\textbf{传播常数}，由它得到的 $\neff=\beta/k_0$ 叫\textbf{有效折射率}。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,x=0.9cm,y=0.9cm]
+\foreach \m/\xs in {0/0,1/3.2,2/6.4}{
+ \begin{scope}[shift={(\xs,0)}]
+ \fill[gray!20] (-1,-0.5) rectangle (1.6,0.5);
+ \draw[gray] (-1,-0.5)--(1.6,-0.5); \draw[gray] (-1,0.5)--(1.6,0.5);
+ \draw[gray] (0,-1.4)--(0,1.4);
+ \node at (0.3,-1.75) {TE$_\m$，$m=\m$};
+ \end{scope}}
+% m=0
+\draw[thick,smooth,domain=-1.4:-0.5,samples=20,shift={(0,0)}] plot ({1.2*cos(deg(2.477*0.5))*exp(7.185*(\x+0.5))},\x);
+\draw[thick,smooth,domain=-0.5:0.5,samples=30] plot ({1.2*cos(deg(2.477*\x))},\x);
+\draw[thick,smooth,domain=0.5:1.4,samples=20] plot ({1.2*cos(deg(2.477*0.5))*exp(-7.185*(\x-0.5))},\x);
+% m=1
+\begin{scope}[shift={(3.2,0)}]
+\draw[thick,smooth,domain=-1.4:-0.5,samples=20] plot ({-1.2*sin(deg(4.886*0.5))*exp(5.821*(\x+0.5))},\x);
+\draw[thick,smooth,domain=-0.5:0.5,samples=30] plot ({1.2*sin(deg(4.886*\x))},\x);
+\draw[thick,smooth,domain=0.5:1.4,samples=20] plot ({1.2*sin(deg(4.886*0.5))*exp(-5.821*(\x-0.5))},\x);
+\end{scope}
+% m=2
+\begin{scope}[shift={(6.4,0)}]
+\draw[thick,smooth,domain=-1.4:-0.5,samples=20] plot ({1.2*cos(deg(7.049*0.5))*exp(2.840*(\x+0.5))},\x);
+\draw[thick,smooth,domain=-0.5:0.5,samples=40] plot ({1.2*cos(deg(7.049*\x))},\x);
+\draw[thick,smooth,domain=0.5:1.4,samples=20] plot ({1.2*cos(deg(7.049*0.5))*exp(-2.840*(\x-0.5))},\x);
+\end{scope}
+\end{tikzpicture}
+
+{\small 图 0.2\quad 对称平板波导的前三个 TE 模（灰色是芯层，横轴是场的大小）。阶数 $m$ 就是芯层里场过零的次数；阶数越高，尾巴伸得越远，被关得越松。三条曲线按 $V=3.8$ 的真实解画出，场和它的斜率在界面上都连续。}
+\end{center}
+
+\begin{idea}[两个类比]
+第一个类比是吉他弦。两端固定的弦只能以基频、二倍频、三倍频这些固定的形状振动，不能随便振。波导的横向也像一根被两个界面夹住的弦，只能以几个固定形状站住；不同的是，界面并没有把弦死死固定，\textbf{场会漏出去一点}，这就是倏逝尾巴。
+
+第二个类比是量子力学里的有限深势阱。波导的 Helmholtz 方程 $E''+(k_0^2n^2-\beta^2)E=0$ \textbf{和薛定谔方程长得一模一样}：$n^2$ 大的芯层相当于势阱，$\beta^2$ 相当于能量（取负号）。
+
+势阱里的束缚态只有分立的几个，对应导模；能量高过阱口的是连续的散射态，对应辐射模。学过量子力学的读者可以直接套用这个图像。
+\end{idea}
+
+\hbneed{6\baselineskip}\subsection{导模条件与 TE、TM 两类模式}
+
+导模要满足的条件是 $n_{\text{包层}}<\neff<n_1$。$\neff$ 比芯层的折射率小，是因为光有一部分跑到了包层里；它又必须比包层大，否则就不是被关住的光了。
+
+另外要分清 TE 和 TM 两类模式：TE 模的电场只有 $E_y$（平行于界面），TM 模的磁场只有 $H_y$，\textbf{两者的模式方程只差一个系数}。
+
+题目会让你判断某个 $\neff$ 是不是导模，比较不同阶模式的 $\beta$ 大小，画场分布，或者说明高阶模为什么束缚差。这些问题分别在传播常数和有效折射率（\pageref{sec:beta}）、场分布（\pageref{sec:field}）、导模与辐射模（\pageref{sec:orth}）几节里展开。
+
+% =====================================================================
+\section{核心概念三：模式方程 = 来回一趟的相位要对得上}\label{sec:p-self}
+
+\begin{idea}[来回一趟的相位必须对上]
+光在芯层里上下来回反射一趟，横向走过的相位加上两次全反射的相移，必须正好是 $2\pi$ 的整数倍；否则来回很多趟以后，各趟的光会互相抵消。这个条件叫\textbf{自洽条件}（横向谐振条件）：
+\[
+\underbrace{2\,k_x\,t}_{\text{横向往返相位}}\;-\;\underbrace{\phi_{12}-\phi_{13}}_{\text{两次全反射相移}}\;=\;2m\pi,\qquad k_x=n_1k_0\cos\theta .
+\]
+这里的 $t$ 是芯层的全厚度，等于半厚度 $a$ 的两倍（$t=2a$），后面讲 $V$ 时用的是 $a$。
+式中的整数 $m$ 就是模式阶数。每个 $m$ 只允许一个角度 $\theta_m$，于是 $\beta_m=n_1k_0\sin\theta_m$ 也只能取分立的值。
+\end{idea}
+
+\begin{idea}[类比]
+法布里-珀罗腔和激光谐振腔里，腔长必须装下整数个半波长才会共振。\textbf{波导就是一个横着放的谐振腔}，只不过镜子换成了全反射界面，而这面镜子的反射相移会随角度变化。
+\end{idea}
+
+这个方程有两种得法。射线法用几何光程加全反射相移（第 4 章），波动方程法用分区解加边界连续（第 5 章），两条路得到的式子完全一样，\textbf{这一点本身就是考点}。
+
+题目常要求推导平板波导的模式方程，它有时也叫色散方程、本征方程或特征方程，\textbf{这几个名字指的是同一个式子}。射线法的推导在\pageref{sec:selfcons}，波动方程法的推导在\pageref{sec:charTE}，两者的对照在\pageref{sec:raywave}。
+
+% =====================================================================
+\section{核心概念四：一个数 $V$ 决定能装下几个模式}\label{sec:p-V}
+
+\subsection{V 参数与模式数}
+
+\begin{idea}[三个参数合成一个数]
+把芯层半厚度 $a$、波长 $\lambda$ 和折射率差合成一个无量纲的数
+\[
+V=k_0a\sqrt{n_1^2-n_2^2}=\frac{2\pi a}{\lambda}\,\NA,\qquad \NA\equiv\sqrt{n_1^2-n_2^2},
+\]
+其中 $\NA$ 叫\textbf{数值孔径}（numerical aperture），它原本用来描述光纤能接收多大角度的光：光从空气射到端面上时，能被关住的最大入射角满足 $\sin\theta_{\max}=\NA$。平板波导借用了同一个式子和名字。
+在对称平板波导里，\textbf{每当 $V$ 增加 $\pi/2$，就多装下一个模式}。$V<\pi/2$ 时只有一个模式，这种情况叫单模。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,>=Stealth]
+\draw[->] (0,0)--(10.2,0) node[right] {$V$};
+\foreach \x/\l in {0/0,2.2/{$\pi/2$},4.4/{$\pi$},6.6/{$3\pi/2$},8.8/{$2\pi$}} {\draw (\x,0.08)--(\x,-0.08) node[below] {\l};}
+\node at (1.1,0.45) {1 个模}; \node at (3.3,0.45) {2 个模}; \node at (5.5,0.45) {3 个模}; \node at (7.7,0.45) {4 个模};
+\draw[decorate,decoration={brace,amplitude=4pt}] (0,0.75)--(2.2,0.75) node[midway,above=4pt] {单模区};
+\end{tikzpicture}
+\end{center}
+
+\begin{idea}[为什么是这几个量]
+芯层越厚、波长越短、折射率差越大，芯层里就越宽敞，\textbf{装得下的驻波形状也就越多}。这三个因素都合在了 $V$ 里，所以设计时只要看 $V$。
+\end{idea}
+
+\hbneed{6\baselineskip}\subsection{为什么要单模，单模芯层有多薄}
+
+之所以要追求单模，是因为多模波导里\textbf{几个模式的速度不同}，信号会被拉宽（模间色散），干涉器件也会因此乱掉，所以集成光学和长距离光纤绝大多数都用单模。
+
+至于具体的尺寸，可以看两个数量级：SiO$_2$ 掺锗波导（$n_1=1.47,n_2=1.46$）在 1550 nm 要做到单模，芯厚须 $<4.5\,\mu$m；硅波导（$n_1=3.48,n_2=1.444$）则要求芯厚 $<0.245\,\mu$m。两者的折射率差相差约 200 倍，$\NA$ 相差约 18 倍，单模芯厚也就小了约 18 倍（单模厚度和 $\NA$ 成反比，并不直接和折射率差成正比），\textbf{硅光能做到高密度集成}，原因就在这里。
+
+这类题通常给出参数，求模式数、单模条件、截止波长或截止厚度，用到的图解法、模式数和单模条件、归一化色散曲线分别在\pageref{sec:graph}、\pageref{sec:modecount}和\pageref{sec:Vb}。
+
+% =====================================================================
+\section{核心概念五：复杂结构交给电脑：把麦克斯韦方程摆到网格上}\label{sec:p-num}
+
+\subsection{把场放到网格上一步步算}
+
+\begin{idea}[没有解析解时怎么办]
+平板波导能用笔解出来，但真实器件（弯波导、光栅、微环、光子晶体）没有解析解。数值方法的做法是\textbf{把空间切成小格子}，在每个格子上用差分代替导数，让电脑一步步把场算出来。其中 FDTD 是在时间上一步步往前推，FEM 则是在频域里解一个大的线性方程组。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,>=Stealth]
+\draw[->] (0,0)--(9,0) node[right] {$z$};
+\foreach \k in {0,...,7} {\fill (0.4+1.1*\k,0) circle (1.6pt); \node[below] at (0.4+1.1*\k,-0.05) {$E$};}
+\foreach \k in {0,...,6} {\draw[fill=white] (0.95+1.1*\k,0) circle (1.6pt); \node[above] at (0.95+1.1*\k,0.05) {$H$};}
+\node[align=left,anchor=west] at (0,-0.8) {实心点放 $E$，空心点放 $H$，错开半格；时间上也错开半步：先用 $E$ 更新 $H$，再用 $H$ 更新 $E$，像青蛙跳。};
+\end{tikzpicture}
+\end{center}
+
+\begin{idea}[类比]
+天气预报也是这样做的：把大气切成网格，用当前每一格的气压、风速算出下一时刻的值，再一步步往前推。FDTD 做的是同一件事，只不过推的是电场和磁场。
+\end{idea}
+
+\hbneed{6\baselineskip}\subsection{PML、高斯脉冲光源和 FMM}
+
+这里先认识第 6 章会出现的三个词。PML 是包在计算区域外面的\textbf{一层吸收材料}，它把跑出去的光吃掉，效果相当于让空间变成无限大。FDTD 的光源常用包络为高斯的短脉冲，因为这样\textbf{一个脉冲就包含了一整段频率}，算一次就能得到整条光谱。FMM（又叫 RCWA）则是专门计算周期结构（例如光栅）的频域方法，不适合非周期结构。
+
+考到这部分时多是简答：解释 Yee 网格、PML 吸收边界、为什么用高斯脉冲当光源，以及 FDTD 和 FMM（RCWA）各适合什么结构，这些都在第 6 章（\pageref{ch:fdtd}）。
+
+% =====================================================================
+\section{数学预备包：只要六条}\label{sec:p-math}
+
+\begin{formula}{复数和时谐场}\ix{复振幅}\ix{时谐场}
+\begin{enumerate}
+\item \textbf{欧拉公式}：$\ee^{i\phi}=\cos\phi+i\sin\phi$，$|\ee^{i\phi}|=1$，所以模为 1 的复数只代表一个相位。
+\item \textbf{用复数表示正弦振动}：$A\cos(\omega t+\varphi_0)=\mathrm{Re}\{A\ee^{-i\varphi_0}\ee^{-i\omega t}\}$。其中 $\tilde A=A\ee^{-i\varphi_0}$ 叫\textbf{复振幅}，它只和位置有关。初相的正负号和课件\src{I2-s23}、第 2 章一致。
+\item \textbf{时间导数变乘法}：场都带 $\ee^{-i\omega t}$ 时，$\partial/\partial t\to-i\omega$，$\partial^2/\partial t^2\to-\omega^2$，这样麦克斯韦方程就从偏微分方程变成了只含空间导数的方程。
+\item \textbf{沿 $z$ 传播的模式}：模式带着因子 $\ee^{i\beta z}$，所以同样有 $\partial/\partial z\to i\beta$。
+\end{enumerate}
+课件里 $i$ 和 $j$ 混用，含义相同，都是 $\sqrt{-1}$；本书统一写 $i$，时间因子取 $\ee^{-i\omega t}$。
+\end{formula}
+
+\begin{formula}{旋度只需会展开}\ix{旋度}
+\[
+\nabla\times\bm A=\begin{vmatrix}\bm e_x&\bm e_y&\bm e_z\\ \partial_x&\partial_y&\partial_z\\ A_x&A_y&A_z\end{vmatrix}
+=\Big(\partial_yA_z-\partial_zA_y,\ \partial_zA_x-\partial_xA_z,\ \partial_xA_y-\partial_yA_x\Big).
+\]
+平板波导里场沿 $y$ 不变（$\partial_y=0$），沿 $z$ 是 $\ee^{i\beta z}$（$\partial_z=i\beta$），所以展开以后真正要算的只剩对 $x$ 的导数。
+\end{formula}
+
+\begin{formula}{两种常微分方程的解（全章就靠它们）}\ix{Helmholtz 方程}
+\begin{itemize}
+\item $y''+k^2y=0$（系数为正）$\Rightarrow y=A\cos(kx-\varphi)$，解是振荡的，芯层里就是这种。
+\item $y''-\alpha^2y=0$（系数为负）$\Rightarrow y=B\ee^{-\alpha x}+C\ee^{\alpha x}$。因为在无穷远处场必须有限，\textbf{只能留下衰减的一支}，包层里就是这种。
+\end{itemize}
+对同一个方程 $E''+(k_0^2n^2-\beta^2)E=0$ 来说，要求系数 $k_0^2n^2-\beta^2$ 在芯层为正、在包层为负，写出来就是导模的条件 $n_2<\neff<n_1$。
+\end{formula}
+
+\begin{formula}{波数的几种写法}\ix{波数}
+\[
+k_0=\frac{2\pi}{\lambda}=\frac{\omega}{c}\ \text{(真空)},\qquad k=nk_0\ \text{(介质中)},\qquad \beta=\neff k_0,\qquad k_x^2+\beta^2=n_1^2k_0^2 .
+\]
+最后一式其实是芯层里波矢的勾股定理：斜着走的波矢 $n_1k_0$ 可以拆成横向 $k_x=n_1k_0\cos\theta$ 和纵向 $\beta=n_1k_0\sin\theta$（$\theta$ 是光线和界面法线的夹角）。
+\end{formula}
+
+\begin{formula}{反三角函数和图解法}
+\begin{itemize}
+\item $\tan(\arctan x)=x$；$\arctan x\in(-\pi/2,\pi/2)$；$\arctan x+\arctan(1/x)=\pi/2$（$x>0$）。
+\item 方程 $f(u)=g(u)$ 解不出时，在同一张图上画 $y=f(u)$ 和 $y=g(u)$，交点就是解。平板波导的特征方程是超越方程，课上用的就是这种方法。
+\end{itemize}
+\end{formula}
+
+\begin{formula}{分贝}
+损耗 $\text{dB}=10\lg(P_{\text{入}}/P_{\text{出}})$。3 dB 是剩一半，10 dB 是剩十分之一，所以光纤损耗 0.2 dB/km 意味着走 15 km 剩下一半。
+\end{formula}
+
+% =====================================================================
+\section{从麦克斯韦方程到器件}\label{sec:p-whole}
+
+\begin{idea}[本章各节在推导中的先后关系]
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,node distance=4mm,
+ b/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,text width=2.5cm}]
+\node[b] (a) {麦克斯韦方程\\+ 边界条件};
+\node[b,right=of a] (b) {Helmholtz 方程\\$E''+(k_0^2n^2-\beta^2)E=0$};
+\node[b,right=of b] (c) {分区解\\芯层 cos，包层 exp};
+\node[b,right=of c] (d) {边界连续\\$\Rightarrow$ 特征方程};
+\node[b,below=7mm of d] (e) {图解 / 数值求根\\$\Rightarrow\beta_m,\ \neff$};
+\node[b,left=of e] (f) {$V$、$b$ 归一化\\模式数、单模、截止};
+\node[b,left=of f] (g) {场分布、穿透深度\\正交、模式展开};
+\node[b,left=of g] (h) {耦合模理论\\与器件（附录 A）};
+\draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e); \draw[->] (e)--(f); \draw[->] (f)--(g); \draw[->] (g)--(h);
+\node[b,above=6mm of c,text width=6.0cm] (r) {射线法：全反射相移 + 自洽条件\\（得到同一个特征方程）};
+\draw[->,dashed] (r) -| (d);
+\end{tikzpicture}
+\end{center}
+\end{idea}
+

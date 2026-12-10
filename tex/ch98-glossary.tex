@@ -1,0 +1,135 @@
+\chapter*{术语表}\addcontentsline{toc}{chapter}{术语表}\phantomsection\label{ch:glossary}\phantomsection\label{tab:glossary}\markboth{术语表}{术语表}
+\noindent 按第一个字的拼音查，英文缩写按字母查；符号写在术语名后面。页码列先列第零章的入门页（有的话），再列后面各章的详解页。由 \texttt{tools/make\_glossary.py} 从 \texttt{gloss-*.tex} 生成。
+
+{\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}P{3.8cm}P{11.6cm}>{\raggedleft\arraybackslash}p{1.0cm}@{}}
+\toprule
+术语 & 释义 & 页码\\ \midrule
+\endfirsthead
+\toprule
+术语 & 释义 & 页码\\ \midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries A}\\*
+ABC & Absorbing Boundary Condition，吸收边界条件 & \pgs{sec:bc}\\
+AWG & Arrayed Waveguide Grating，见阵列波导光栅 & \pgs{sec:nx-awg}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries B}\\*
+边界条件 & 界面上 $\bm E$、$\bm H$ 切向连续，$\bm D$、$\bm B$ 法向连续 & \pgs{sec:boundary}\\
+波动方程（Helmholtz 方程） & $E''+(k_0^2n^2-\beta^2)E=0$，芯层振荡、包层衰减 & \pgs{sec:p-math,sec:waveeq}\\
+BPM & Beam Propagation Method，光束传播法 & \pgs{sec:numover}\\
+布拉格光栅 & 周期波纹把正向模耦合成反向模，只反射 $2\neff\Lambda=m\lambda_0$ 附近的窄带；反射率 $\tanh^2(KL)$ & \pgs{sec:nx-bragg}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries C}\\*
+超模 & 把两根耦合波导看成一体时的偶、奇本征模，$K=(\beta_e-\beta_o)/2$ & \pgs{sec:nx-supermode}\\
+衬底层 & 芯层下方的包层，折射率 $n_2$ & \pgs{sec:slab}\\
+衬底辐射模 & 上界面全反射、下界面漏光的光线，$n_3<\neff<n_2$ & \pgs{sec:guidecond}\\
+重叠积分 & 入射场与模式场的归一化内积的模平方，就是端面耦合的功率效率 & \pgs{sec:nx-butt}\\
+传播常数 $\beta$ & 模式沿 $z$ 的波数 $\beta=n_1k_0\sin\theta=\neff k_0$ & \pgs{sec:p-mode,sec:beta}\\
+穿透深度 $1/\alpha$ & 倏逝场衰减到 $1/\ee$ 的距离 $1/\alpha$ & \pgs{sec:evan}\\
+CMOS & Complementary Metal-Oxide-Semiconductor，互补金属氧化物半导体（工艺平台） & \pgs{sec:i-history}\\
+CPO & Co-Packaged Optics，共封装光学 & \pgs{sec:i-app}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries D}\\*
+单模条件 & 只有基模：对称平板 $V<\pi/2$，$t<\lambda/(2\NA)$ & \pgs{sec:p-V,sec:modecount}\\
+导波层（芯层） & 中间折射率最大的一层 & \pgs{sec:slab}\\
+导模 & 包层中指数衰减、$\beta$ 分立、无损耗的模式；$n_2<\neff<n_1$ & \pgs{sec:p-mode,sec:guidecond}\\
+等效折射率法 & 条形波导先竖着切成几段平板求 $\neff$，再横着拼成新平板求 $\beta$；偏振两步相反 & \pgs{sec:nx-eim}\\
+定向耦合器 & 两根靠近的平行波导靠倏逝场交换功率；同步时耦合长度 $\pi/(2K)$，一半长度为 3 dB & \pgs{sec:nx-dc}\\
+端面耦合 & 光从波导端面直接射入（聚焦耦合、对接耦合），效率由重叠积分决定 & \pgs{sec:nx-butt}\\
+对称波导 & 衬底与覆盖层折射率相同；基模没有截止 & \pgs{sec:graph}\\
+多模干涉耦合器（MMI） & 宽多模区里各模式相位按 $\nu(\nu+2)$ 增长，在 $3L_\pi$、$\frac32L_\pi$ 等处自成像 & \pgs{sec:nx-mmi}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries E}\\*
+EIM & Effective Index Method，见等效折射率法 & \pgs{sec:nx-eim}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries F}\\*
+FDTD & Finite-Difference Time-Domain，见时域有限差分法 & \pgs{sec:p-num,sec:yee}\\
+非对称波导 & $n_2\ne n_3$；基模也有截止 & \pgs{sec:asym}\\
+费米分布 & 能级被电子占据的概率 $1/\{1+\exp[(E-E_f)/k_BT]\}$ & \pgs{sec:nx-semi}\\
+FEM & Finite Element Method，有限元法 & \pgs{sec:numover}\\
+FMM（RCWA） & Fourier Modal Method，傅里叶模态法，周期结构（光栅）快而准 & \pgs{sec:compare}\\
+Fresnel 公式 & 界面反射系数；TE 同侧配，TM 交叉配 & \pgs{sec:fresnel}\\
+覆盖层 & 芯层上方的包层，折射率 $n_3$ & \pgs{sec:slab}\\
+辐射模 & 包层中振荡、$\beta$ 连续、沿传播方向有损耗 & \pgs{sec:orth}\\
+复振幅 & 去掉 $\ee^{-i\omega t}$ 后只依赖位置的复数 & \pgs{sec:p-math,sec:phasor}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries G}\\*
+光隔离器 & 只许光单向通过的非互易器件，插损约 0.5 dB、隔离度 40 至 50 dB & \pgs{sec:nx-isolator}\\
+光栅耦合器 & 波导表面的光栅补上动量差：$n_0k_0\sin\theta_i=\beta+2\pi m/\Lambda$ & \pgs{sec:nx-gratingcoupler}\\
+光源（FDTD） & 调制高斯脉冲，一次仿真得到宽谱 & \pgs{sec:bc}\\
+光子学 & 研究光子的产生、控制、探测及应用的技术科学 & \pgs{sec:i-photonics}\\
+归一化传播常数 $b$ & $b=(\neff^2-n_2^2)/(n_1^2-n_2^2)\in[0,1)$ & \pgs{sec:p-whole,sec:Vb}\\
+归一化频率（$V$ 参数） & $V=k_0a\sqrt{n_1^2-n_2^2}$，决定模式数 & \pgs{sec:p-V,sec:Vb}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries H}\\*
+横向波矢 $k_x$ & $k_x=\sqrt{n_1^2k_0^2-\beta^2}=n_1k_0\cos\theta$ & \pgs{sec:fieldsol}\\
+横向谐振条件 & 同自洽条件 & \pgs{sec:p-self,sec:selfcons}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries J}\\*
+渐变折射率波导 & 芯层折射率连续变化，如 Ti 扩散 LiNbO$_3$ & \pgs{sec:i-material}\\
+集成光路（PIC） & 用波导把多种光学元件集成在同一衬底上 & \pgs{sec:i-what}\\
+集成光学 & 研究薄膜中光学现象及光学元件集成化的学科 & \pgs{sec:p-overview,sec:i-what}\\
+截止 & $\neff\to n_2$、$\alpha\to0$，场不再被束缚，$b=0$；对称平板 $V_c=m\pi/2$ & \pgs{sec:p-V,sec:cutoff}\\
+截止波长 $\lambda_c$ & 对称平板 $\lambda_c^{(m)}=2t\NA/m$ & \pgs{sec:cutoff}\\
+精细度 & FP 腔的 FSR 与 3 dB 带宽之比，$\pi\sqrt R/(1-R)$ & \pgs{sec:nx-fp}\\
+绝热锥形（taper） & 宽度变化足够慢的过渡波导，模式跟着慢慢变形，耦合损耗趋于 0 & \pgs{sec:nx-butt}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries L}\\*
+棱镜耦合 & 高折射率棱镜底面全反射，倏逝场隧穿间隙进波导；$\beta_m=k_0n_p\sin\theta_p$ & \pgs{sec:nx-prism}\\
+临界角 $\theta_c$ & $\theta_c=\arcsin(n_2/n_1)$ & \pgs{sec:p-tir,sec:tirr}\\
+临界耦合 & 微环 $t_1=t_2\ee^{-2\pi R\alpha_R}$ 时谐振波长的直通输出为 0，光全部下载 & \pgs{sec:nx-ring}\\
+粒子数反转 & 导带电子多于空穴、价带空穴多于电子，$E_{fc}-E_{fv}>h\nu>E_g$，才有净增益 & \pgs{sec:nx-gain}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries M}\\*
+马赫-曾德尔干涉仪（MZI） & 两个 3 dB 耦合器夹两条不等长臂，两输出口随频率交替出光 & \pgs{sec:nx-mzi}\\
+马卡梯里法 & 矩形波导忽略四个角区，$x$、$y$ 两个方向各解一个平板式特征方程 & \pgs{sec:nx-marcatili}\\
+MMI & Multimode Interference，见多模干涉耦合器 & \pgs{sec:nx-mmi}\\
+模式 & 横向形状固定、沿 $z$ 以 $\ee^{i\beta z}$ 前进的场 & \pgs{sec:p-mode,sec:field}\\
+模式数 & 对称平板每种偏振 $\lfloor2V/\pi\rfloor+1$ & \pgs{sec:p-V,sec:modecount}\\
+模式展开 & 任意入射场 = 各模式叠加，$E=\sum A_mE^{(m)}\ee^{i\beta_mz}$，系数用重叠积分 & \pgs{sec:expand}\\
+MZI & Mach-Zehnder Interferometer，见马赫-曾德尔干涉仪 & \pgs{sec:nx-mzi}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries N}\\*
+NA & Numerical Aperture，数值孔径，本书 $\NA=\sqrt{n_1^2-n_2^2}$ & \pgs{sec:modecount}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries O}\\*
+OEIC & Opto-Electronic Integrated Circuit，光电子集成回路，在 PIC 上再集成电子器件 & \pgs{sec:i-what}\\
+耦合长度 & 同步定向耦合器中功率完全转到另一根波导的最短长度 $L_0=\pi/(2K)$ & \pgs{sec:nx-dc}\\
+耦合模方程 & 弱耦合下各模式场形不变、只有复振幅沿 $z$ 缓变的一阶方程组 & \pgs{sec:nx-dc}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries P}\\*
+拍长 $L_\pi$ & TE$_0$、TE$_1$ 同时激发时光斑从一侧摆到另一侧的距离 $\pi/(\beta_0-\beta_1)$ & \pgs{sec:expand}\\
+PEC / PMC & Perfect Electric / Magnetic Conductor，理想电导体 / 理想磁导体边界 & \pgs{sec:bc}\\
+PIC / OIC & Photonic / Optical Integrated Circuit，见集成光路 & \pgs{sec:i-what}\\
+平板波导 & 三层介质、$y$ 方向无限均匀的波导 & \pgs{sec:p-overview,sec:slab}\\
+品质因子 $Q$ & 谐振频率与 3 dB 带宽之比 $f/\Delta f=\lambda/\Delta\lambda$ & \pgs{sec:nx-fp}\\
+PML & Perfectly Matched Layer，见完美匹配层 & \pgs{sec:p-num,sec:bc}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries Q}\\*
+全反射 & 光密到光疏且超过临界角时 $|r|=1$ & \pgs{sec:p-tir,sec:tirr}\\
+全反射相移 $\phi$ & $r=\ee^{-i\phi}$，$\phi_{\TE}=2\arctan\frac{\sqrt{n_1^2\sin^2\theta-n_2^2}}{n_1\cos\theta}$ & \pgs{sec:p-tir,sec:tirphase}\\
+群速度 $v_g$、群折射率 $\ngr$ & $v_g=\dd\omega/\dd\beta=c/\ngr$ & \pgs{sec:Vb}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries R}\\*
+RCWA & Rigorous Coupled-Wave Analysis，严格耦合波分析，同 FMM & \pgs{sec:compare}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries S}\\*
+射线光学法 & 把模式看成锯齿光线，用自洽条件求模式 & \pgs{sec:p-self,ch:ray}\\
+时域有限差分法（FDTD） & Yee 网格上用中心差分交替更新 $E$、$H$ & \pgs{sec:p-num,sec:yee}\\
+衰减系数 $\alpha_2,\alpha_3$ & 衬底、覆盖层中 $\alpha=\sqrt{\beta^2-k_0^2n_{2,3}^2}$ & \pgs{sec:fieldsol}\\
+双异质结 & 有源层夹在宽带隙、低折射率材料之间，同时约束载流子和光（就是一个平板波导） & \pgs{sec:nx-dh}\\
+倏逝波 & 全反射时界面外沿法向指数衰减、沿界面前进的场 & \pgs{sec:p-tir,sec:evan}\\
+SOI & Silicon-On-Insulator，绝缘体上硅 & \pgs{sec:i-material}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries T}\\*
+TE 模（横电模） & Transverse Electric，电场只有 $E_y$（平行界面） & \pgs{sec:p-mode,sec:waveeq}\\
+特征方程 & $2k_xa=m\pi+\arctan\frac{\alpha_2}{k_x}+\arctan\frac{\alpha_3}{k_x}$；又称本征方程、色散方程、模式方程 & \pgs{sec:p-self,sec:charTE}\\
+条形波导 & 横截面两个方向都约束光的波导（矩形、脊形、埋入式），无严格解析解 & \pgs{sec:nx-strip}\\
+TIR & Total Internal Reflection，全内反射，见全反射 & \pgs{sec:tirr}\\
+TM 模（横磁模） & Transverse Magnetic，磁场只有 $H_y$；特征方程多 $(n_1/n_2)^2$ & \pgs{sec:p-mode,sec:charTM}\\
+图解法 & 画 $w=u\tan(u-m\pi/2)$ 与圆 $u^2+w^2=V^2$ 求交点 & \pgs{sec:graph}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries W}\\*
+完美匹配层（PML） & 无反射吸收出射波的人工边界 & \pgs{sec:p-num,sec:bc}\\
+弯曲损耗 & 弯曲波导外侧倏逝场跟不上而辐射；半径大、波长短、折射率差大则损耗小 & \pgs{sec:nx-bend}\\
+微环谐振器 & 环形波导与直波导耦合，$2\pi R\neff=m\lambda$ 处谐振，用作滤波、分插复用、传感 & \pgs{sec:nx-ring}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries X}\\*
+相位失配因子 $\delta$ & 两耦合模式传播常数差的一半，$\delta\gg K$ 时几乎不交换功率 & \pgs{sec:nx-dc}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries Y}\\*
+Y 分支 & 单模波导经锥形过渡分成两臂的功分器；尖端的工艺间隙是主要损耗来源 & \pgs{sec:nx-ybranch}\\
+Yee 网格 & $E$、$H$ 空间错开半格、时间错开半步，蛙跳更新 & \pgs{sec:p-num,sec:yee}\\
+有限差分 & 用相邻点函数值之差近似导数，中心差分二阶精度 & \pgs{sec:fd}\\
+有效折射率 $\neff$ & $\neff=\beta/k_0$，介于包层和芯层折射率之间 & \pgs{sec:p-mode,sec:beta}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{13pt}\normalsize\sffamily\bfseries Z}\\*
+正交性 & 不同导模重叠积分为零，$\int E^{(m)}E^{(s)*}\dd x\propto\delta_{ms}$ & \pgs{sec:orth}\\
+阵列波导光栅（AWG） & 一组长度依次差 $\Delta L$ 的波导造出与波长相关的相位面，把不同波长聚到不同输出口；$n_a\Delta L=m\lambda_c$ & \pgs{sec:nx-awg}\\
+中心差分 & $f'\approx[f(x+\frac{\Delta}{2})-f(x-\frac{\Delta}{2})]/\Delta$ & \pgs{sec:fd}\\
+转移矩阵法 & 每层用 $2\times2$ 矩阵联系上下表面的 $(E_y,E_y')$，连乘求多层平板的特征方程 & \pgs{sec:nx-tmm}\\
+自成像 & 多模区里各模式相位在特定长度上重新对齐，输入场重现为单像或多像 & \pgs{sec:nx-mmi}\\
+自洽条件 & 横向往返相位 $2k_xt-\phi_{12}-\phi_{13}=2m\pi$ & \pgs{sec:p-self,sec:selfcons}\\
+自由光谱范围（FSR） & 相邻两个谐振（或衍射级）的间隔，FP 为 $c/(2nd)$ & \pgs{sec:nx-fp}\\
+\end{longtable}}

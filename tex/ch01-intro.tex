@@ -1,0 +1,177 @@
+\chapter{绪论：集成光学是什么、为什么难}\label{ch:intro}
+
+\noindent 绪论不考推导，开卷考试里它常以\textbf{简答题、名词解释、材料对比}的形式出现，所以本章把课件第一章和第二章开头的事实整理成了可以直接抄的条目，内容取自 \src{I1-s1--57} 和 \src{I2-s3--16}。
+
+\section{这部分讲什么、需要什么基础}\label{sec:i-info}
+\begin{itemize}
+\item 主题：集成光子学（Integrated Photonics），考核方式以课程公布的为准。\src{I1-s2,8}
+\item 先修课：物理光学、数学物理方法、电磁理论、半导体物理、基本编程。\src{I1-s2}
+\item 参考书：Adams《An Introduction to Optical Waveguides》，Snyder《Optical Waveguide Theory》，Hunsperger《Integrated Optics: Theory and Technology》（第 5 版），唐天同、王兆宏《集成光学》，西原浩《集成光路》。\src{I1-s7}
+\end{itemize}
+
+\section{为什么叫光子学：光与电的三次结合}\label{sec:i-photonics}
+
+\subsection{光子学的由来}
+
+\begin{formula}{光与电的三次结合（简答题模板）}\ix{光子学}
+\begin{enumerate}
+\item \textbf{第一次}，19 世纪麦克斯韦的电磁理论：无线电波和光波都是电磁波。\src{I1-s12}
+\item \textbf{第二次}，1905 年爱因斯坦用量子论解释光电效应，提出光子。光电探测器（光 $\to$ 电）和半导体激光器（电 $\to$ 光）是光子和电子相互转换的典型器件。\src{I1-s16--17}
+\item \textbf{第三次}，1960 年激光器发明（理论基础是 1917 年爱因斯坦的受激发射）。电子学里振荡、放大、倍频、混频、调制、通信、雷达等概念都延伸到了光频。\src{I1-s18}
+\end{enumerate}
+光学和电子学交融形成\textbf{光子学}（Photonics）：研究作为信息载体和能量载体的光子的产生、控制、探测及其应用。就像电子学是发展到现阶段的电学，光子学是发展到现阶段的光学。\src{I1-s19--21}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{通信波段与光子学的优点}
+
+\begin{formula}{通信波段划分及传输介质}
+频率从低到高：电力、电话（ELF、VF，约 $10^2$ 到 $10^3$ Hz）$\to$ AM、FM 无线电和电视（LF 到 VHF）$\to$ 微波、卫星通信（UHF 到 EHF，$10^9$ 到 $10^{11}$ Hz）$\to$ 红外、可见光（$10^{13}$ 到 $10^{15}$ Hz）。对应的传输介质依次是双绞线、同轴电缆、自由空间或波导，以及\textbf{光纤}。光纤工作在红外和可见光波段，对应的自由空间波长约 $10^{-6}$ m。\src{I1-s13}
+\end{formula}
+
+\begin{formula}{光子学相对电子学的优点}
+不受电磁干扰；没有短路和地回路；在易燃环境中安全；难以被窃听；传输损耗低；\textbf{带宽大}（可复用）；体积小、重量轻；材料丰富、成本低。\src{I1-s22}
+
+带宽有一条经验法则：可用带宽约为载波频率的 10\%。按这个比例，铜线 1 MHz $\to$ 约 100 kHz；同轴电缆 100 MHz $\to$ 约 10 MHz；微波 100 GHz $\to$ 约 10 GHz；光纤载波 100 到 1000 THz $\to$ 约 50 THz。
+
+光纤这一项是课件直接给的数，并不是把 10\% 硬套上去算出来的（硬套会得到 10 到 100 THz），课件前一页的对比图上标的单模光纤带宽则是 25 THz，\textbf{量级都是几十 THz}。\src{I1-s14--15}
+\end{formula}
+
+\section{什么是集成光学}\label{sec:i-what}
+
+\begin{idea}[研究热度]
+课件用 Nature 系列期刊封面和 Web of Science 的统计来说明\textbf{集成光学是当前的前沿}：以 integrated photonics 为主题的论文，2019 年约 1000 篇，此后逐年增加，到 2025 年约 2200 篇（2026 年的柱子只统计了当年的一部分）。\xin\src{I1-s27--28}
+\end{idea}
+
+\begin{formula}{定义（名词解释模板）}\ix{集成光学}\ix{集成光路}\ix{PIC}
+\begin{itemize}
+\item \textbf{集成光学}：研究媒质薄膜中的光学现象以及光学元器件集成化的学科。它要获得具有不同功能、不同集成度的\textbf{集成光路}，实现光信息处理系统的集成化和微小化。它建立在光电子学、光波导理论、激光技术和微电子微细加工工艺的基础上，是光子学的重要分支。\src{I1-s25--26}
+\item 集成光学的任务：把传统光学元器件和系统微型化，并按新的物理观点集成为多功能体系，其核心是光波导、激光器、调制器、探测器等。\src{I1-s29}
+\item \textbf{集成光路}（OIC 或 PIC）：用光波导把发光、透镜、调制、耦合、接收等元件连起来，集成在同一衬底上，构成有独立功能的微型光学体系。\src{I1-s30}
+\item \textbf{光电子集成回路}（OEIC）：在 PIC 的基础上再集成场效应管、电阻、电容等电子器件。\src{I1-s30}
+\end{itemize}
+\end{formula}
+
+\begin{idea}[为什么需要集成：动机]
+激光器出现以后有了相干光源，但光在自由空间里传播会受大气扰动，而且用棱镜、透镜、反射镜、电光调制器搭起来的系统要占一张几米见方、带隔振的光学平台。这在实验室里还能接受，到了实际应用中就不行了，所以才要\textbf{把整张平台缩到一块芯片上}。\src{I1-s24}
+\end{idea}
+
+\section{历史与发展}\label{sec:i-history}
+
+\subsection{发展时间线}
+
+\begin{formula}{历史时间线}
+\begin{itemize}
+\item 1870 年：丁达尔演示光随水流弯曲（全反射）。1955 年：卡帕尼发明玻璃光导纤维（芯层折射率大于包层）。\src{I2-s3}
+\item 1962 年：GaAs pn 结激光器中发现导波现象。1965 年：制成红外波段薄膜波导。\src{I1-s39}
+\item 1966 年：高锟和霍克哈姆发表《用于光频的介质纤维表面波导》，奠定光纤通信基础（2009 年诺贝尔奖）。\src{I2-s4--6}
+\item \textbf{1969 年：贝尔实验室 S.\,E.\,Miller 提出集成光学的概念，核心是平面光波导。}\src{I1-s39}\src{I2-s10} 论文是 \textit{Integrated Optics: An Introduction}，发表在 \textit{The Bell System Technical Journal}（1969 年 9 月）。\xin\src{I1-s40}
+\item 1970 年：康宁公司制成 20 dB/km 的石英光纤；室温连续工作的双异质结激光器研制成功。此后光纤损耗降到 0.2 dB/km（1979）、0.14 dB/km（1990），接近石英理论极限约 0.1 dB/km。\src{I2-s6}
+\item 1995 年前后：商用 AWG 波分复用器出现。\src{I1-s43}
+\item 近年：共封装光学（CPO）、光 I/O 芯粒、硅光晶圆异质集成激光器等（详见\pageref{sec:i-app}）。\xin\src{I1-s32--34}
+\end{itemize}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{比集成电路发展慢的原因}
+
+\begin{formula}{集成光学为什么比集成电路发展慢（简答题模板）}
+集成电路 1958 年发明，到 70 年代已经做到中大规模集成；集成光路 1969 年才提出，直到 1995 年左右才有商用 AWG。慢的原因可以按下表逐项对比来回答：\src{I1-s43,47}
+
+\smallskip
+\begin{tabular}{@{}P{2.4cm}P{6.2cm}P{6.2cm}@{}}
+\toprule
+ & 集成电子学 & 集成光学\\ \midrule
+材料 & 单一材料硅，SiO$_2$ 是绝好的绝缘体 & 多种互不兼容的材料：GaAs、InP、聚合物、LiNbO$_3$ 等\\
+工艺 & 单一平台 CMOS & 许多不同的制作工艺配方\\
+基本元件 & 单一：晶体管 & 很多：激光器、探测器、调制器、滤波器等\\
+路线图 & 统一的 ITRS 路线图 & 各公司各自推行方案\\
+尺寸 & 10 nm 到几 $\mu$m & 几 $\mu$m 到几 cm\\
+\bottomrule
+\end{tabular}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{光子学的摩尔定律}
+
+\begin{formula}{摩尔定律与光子学摩尔定律}
+\textbf{摩尔定律}：1965 年 Intel 公司的 G.\,Moore 提出，CMOS 芯片单位面积的晶体管数量每 24 个月翻一倍。\src{I1-s44}
+\textbf{光子学摩尔定律}：课件图中按年份标出集成光路的集成密度（单位 cm$^{-2}$），图中空心点是实验室首次演示，实心点是商用产品：最早的点是 1988 年前后 Smit 演示的 AWG，商用 AWG（NEL）出现在 1994 年前后，和上面历史条目里的 1995 年前后一致；之后是 OADM、OXC、4 通道 WDM 接收机、光子晶体触发器。
+
+这些点近似也随时间指数增长，但\textbf{比电子芯片低好几个数量级}（课件对比图中二者相差约 $10^6$）。\src{I1-s45--46}
+\end{formula}
+
+\begin{idea}[和集成电子学的类比]
+电子学经历了真空管 $\to$ 晶体管 $\to$ 集成电路的过程，光子学也在走类似的路，从各种分立的激光器、探测器 $\to$ 微纳光子器件和光子集成芯片。\textbf{两者的方向一样}，都是更小的器件、更紧密的集成、更便宜的工艺，所以也有人提出了光子学的摩尔定律。\src{I1-s41--46}
+\end{idea}
+
+\section{波导材料平台}\label{sec:i-material}
+
+\subsection{材料要求与五种平台}
+
+\begin{formula}{对集成光学材料的要求}\ix{波导材料}
+\textbf{折射率一般比衬底高}；传输损耗满足要求；最好能实现多种功能，便于成膜、制作和集成；在各种环境下能长期稳定工作。\src{I2-s12}
+\end{formula}
+
+\begin{formula}{五种材料平台对比（必背表）}
+{\small
+\begin{tabular}{@{}P{2.0cm}P{3.2cm}P{9.6cm}@{}}
+\toprule
+材料 & 典型结构 & 主要特点\\ \midrule
+铌酸锂 LiNbO$_3$ & Ti 扩散或质子交换 & 电光系数高、非线性效应强；损耗较大\\
+二氧化硅 SiO$_2$ & Ge:SiO$_2$ 芯 / SiO$_2$ / Si 衬底 & PECVD、干法刻蚀；\textbf{损耗小，但只能做无源器件}\\
+硅 Si（SOI） & Si 芯 / SiO$_2$ 埋层 / Si 衬底 & \textbf{折射率对比高、集成度高、与 CMOS 兼容}；间接带隙，不适合发光\\
+磷化铟 InP & InGaAsP 芯 / InP & \textbf{直接带隙}，适合激光器、高速调制器、光开关；损耗较大\\
+聚合物 & 聚合物芯 / 基底 & 旋涂、刻蚀，成本低，电光、热光效应较高；稳定性差、易老化\\
+\bottomrule
+\end{tabular}}
+\src{I2-s13}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{阶跃型与渐变型折射率分布}
+
+\begin{formula}{折射率分布的两类}\ix{渐变折射率}
+\begin{itemize}
+\item \textbf{阶跃型（突变型）}：芯层和包层之间折射率突变。例：SiO$_2$:Ge（$n=1.47$）/ SiO$_2$（$n=1.46$），SOI，InP，聚合物。\src{I2-s14}
+\item \textbf{渐变型}：折射率在芯层里连续变化。例：Ti 扩散 LiNbO$_3$ 波导，K$^+$ 离子交换玻璃波导。Ti 扩散波导的分布可写为\src{I2-s16}
+\[
+n(x,y)=n_0+\Delta n\,g(x)f(y),\quad
+g(x)=\tfrac12\Big[\mathrm{erf}\tfrac{w/2+x}{h_x}+\mathrm{erf}\tfrac{w/2-x}{h_x}\Big],\quad f(y)=\ee^{-y^2/h_y^2},
+\]
+$n_0$ 为基片折射率，$\Delta n$ 为最大折射率变化，$w$ 为扩散条宽，$h_x,h_y$ 为横向和深度方向的扩散深度。
+\end{itemize}
+\end{formula}
+
+\section{应用与优点}\label{sec:i-app}
+
+\begin{formula}{主要应用}
+\begin{itemize}
+\item \textbf{光通信}：光收发模块、波分复用。\src{I1-s31}
+\item \textbf{共封装光学（co-packaged optics，CPO）}\xin：课件以 NVIDIA 的硅光网络交换产品为例（补充：CPO 把硅光引擎和交换芯片封装在一起，缩短电信号走线、降低功耗）。\src{I1-s32--33}
+\item \textbf{光 I/O 芯粒（optical IO chiplet）}\xin：在 12 英寸硅光晶圆上异质集成半导体激光器，课件给出的是国内一个研究团队与合作单位的工作。\src{I1-s34}
+\item \textbf{传感}：激光雷达、芯片原子钟、片上光谱仪、光学相干层析成像（OCT）。\src{I1-s35}
+\item \textbf{光计算和光量子}：集成光学神经网络、集成多维量子纠缠芯片。集成光路将成为光计算机的主要部分。\src{I1-s36--37}
+\item 其他：生物医学、照明显示、光存储、材料研究、光学仪器、光谱研究。\src{I1-s3}
+\end{itemize}
+\end{formula}
+
+\begin{formula}{平面光波导型器件的优点}
+成本低、尺寸小、稳定性高、适合大批量生产、抗电磁干扰；制作工艺与集成电路（部分）兼容，可以和其他光电子器件做在同一衬底上实现\textbf{单片集成}。\src{I1-s49}
+\end{formula}
+
+\section{本课程讲什么}\label{sec:i-course}
+
+\begin{formula}{课程六部分}
+\begin{enumerate}
+\item \textbf{介质波导基础理论}：波导结构，二维、三维波导的模式理论，耦合理论。理论上有两条路，一条是基于麦克斯韦方程的电磁理论，另一条是基于射线光学的锯齿波模型。
+\item \textbf{无源器件}：耦合器、干涉仪、滤波器、波分复用器、隔离器、环行器。
+\item \textbf{有源器件和光电集成}：激光器、调制器、探测器、光开关。
+\item \textbf{加工制作}：成膜（外延、离子注入、扩散、离子交换、溅射、蒸发等），光路微加工（光刻、电子束曝光、全息曝光、化学刻蚀、反应离子刻蚀等）。
+\item \textbf{数值模拟}：时域有限差分法（FDTD）、光束传播法（BPM）、模式匹配法。新版的课程大纲把 FDTD 列在第一位，并且已经用一份讲义专门讲了 FDTD（第 6 章）。\xin
+\item \textbf{前沿}：硅基光子器件、光子晶体、零折射率超构材料。
+\end{enumerate}
+器件测试包括直波导损耗测试、高速信号的电光和光电转换测试、误码率分析。\src{I1-s5--6,51--56}
+\end{formula}
+
+\begin{idea}[光纤分两种（考场上偶尔会问）]
+单模光纤的跳线常为黄色，传输距离长；多模光纤常为橙色或灰色，芯径 50 或 62.5\,$\mu$m，包层 125\,$\mu$m，传输距离短。
+
+另外，\textbf{波导的包层里其实仍有光}（倏逝波），只是波导的限制作用让光束不会像在自由空间中那样发散。\src{I2-s8--9}
+\end{idea}

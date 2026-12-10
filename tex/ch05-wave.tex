@@ -1,0 +1,433 @@
+\chapter{平板波导（二）：波动方程法与模式性质}\label{ch:wave}
+
+\noindent 本章从麦克斯韦方程出发，先建立波导里的波动方程（Helmholtz 方程），再结合边界条件导出模式的特征方程，然后讨论模式数、单模条件、截止、场分布和正交展开。\textbf{这是全书最核心的一章}，后面的耦合模理论和器件都要用到这里的结论。本章内容取自 \src{I2-s56--89}。
+
+\section{从麦克斯韦方程到波动方程}\label{sec:waveeq}
+
+\subsection{TE、TM 两组场分量}
+
+\begin{formula}{TE、TM 两组场分量}\ix{TE 模}\ix{TM 模}
+平板波导在 $y$ 方向均匀（$\partial_y=0$），波沿 $z$ 传播，各分量都带 $\ee^{i\beta z}$（$\partial_z=i\beta$）。时谐麦克斯韦方程 $\nabla\times\bm E=i\omega\mu_0\bm H$，$\nabla\times\bm H=-i\omega\varepsilon\bm E$ 的六个分量方程，就分成了\textbf{互不相干的两组}：
+\[
+\text{TE 模}\ (E_y,H_x,H_z):\quad
+\begin{cases}
+H_x=-\dfrac{\beta}{\omega\mu_0}E_y\\[2mm]
+\dfrac{\partial E_y}{\partial x}=i\omega\mu_0H_z\\[2mm]
+i\beta H_x-\dfrac{\partial H_z}{\partial x}=-i\omega\varepsilon E_y
+\end{cases}
+\]
+\[
+\text{TM 模}\ (H_y,E_x,E_z):\quad
+\begin{cases}
+E_x=\dfrac{\beta}{\omega\varepsilon}H_y\\[2mm]
+E_z=\dfrac{i}{\omega\varepsilon}\dfrac{\partial H_y}{\partial x}\\[2mm]
+i\beta E_x-\dfrac{\partial E_z}{\partial x}=i\omega\mu_0H_y
+\end{cases}
+\]
+\src{I2-s58}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{TE 模波动方程的推导}
+
+\begin{exam}{推导：TE 模的波动方程 \src{I2-s58--60}}
+\textbf{第 1 步}：由第二式得到 $H_z=\dfrac{1}{i\omega\mu_0}\dfrac{\partial E_y}{\partial x}$，由第一式得到 $H_x=-\dfrac{\beta}{\omega\mu_0}E_y$。
+
+\textbf{第 2 步}：把这两个分量代入第三式，得到
+\[
+i\beta\Big(-\frac{\beta}{\omega\mu_0}E_y\Big)-\frac{1}{i\omega\mu_0}\frac{\partial^2E_y}{\partial x^2}=-i\omega\varepsilon E_y .
+\]
+\textbf{第 3 步}：两边同乘 $i\omega\mu_0$，注意 $i\cdot i=-1$，于是左边第一项变成 $\beta^2E_y$，第二项变成 $-\partial_x^2E_y$，右边变成 $\omega^2\mu_0\varepsilon E_y$，整理后得到
+\[
+\frac{\partial^2E_y}{\partial x^2}+(\omega^2\mu_0\varepsilon-\beta^2)E_y=0 .
+\]
+\textbf{第 4 步}：利用 $c=1/\sqrt{\varepsilon_0\mu_0}$ 和 $\omega=k_0c$，可以把系数写成 $\omega^2\mu_0\varepsilon=\omega^2\mu_0\varepsilon_0n^2=k_0^2n^2$，最后得到
+\[
+\boxed{\frac{\dd^2E_y}{\dd x^2}+(k_0^2n_j^2-\beta^2)E_y=0},\qquad j=1,2,3\ \text{对应三层}.
+\]
+这就是 \textbf{Helmholtz 方程}。对 TM 模的 $H_y$，也能得到形式完全相同的方程。
+\end{exam}
+
+\section{分区场解与导模条件}\label{sec:fieldsol}
+
+\subsection{TE 导模的分区解}
+
+\begin{formula}{TE 导模的场分布}\ix{场分布}\ix{横向波矢}\ix{衰减系数}
+把芯层放在 $-a\le x\le a$（覆盖层在 $x>a$，衬底在 $x<-a$），场分布写成
+\[
+E_y(x)=\begin{cases}
+E_3\,\ee^{-\alpha_3(x-a)}, & x>a\quad(\text{覆盖层})\\
+E_1\cos(k_xx-\varphi), & -a\le x\le a\quad(\text{芯层})\\
+E_2\,\ee^{\alpha_2(x+a)}, & x<-a\quad(\text{衬底})
+\end{cases}
+\]
+\[
+k_x^2=k_0^2n_1^2-\beta^2,\qquad \alpha_2^2=\beta^2-k_0^2n_2^2,\qquad \alpha_3^2=\beta^2-k_0^2n_3^2 .
+\]
+其中 $k_x$ 叫\textbf{横向波矢}，$\alpha_2,\alpha_3$ 分别是衬底、覆盖层中的\textbf{衰减系数}；$E_1,E_2,E_3,\varphi$ 则由边界条件和功率归一化确定。\src{I2-s61--62}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{导模条件与四种情况}
+
+\begin{formula}{导模条件（波动法）}\ix{导模条件}
+芯层里的场要振荡、包层里的场要衰减，这就要求 $k_x,\alpha_2,\alpha_3$ \textbf{都是实数}：
+\[
+k_0n_1>\beta>\max(k_0n_2,k_0n_3)\quad\Longleftrightarrow\quad\max(n_2,n_3)<\neff<n_1 ,
+\]
+\textbf{这与射线法的结果一致}。\src{I2-s62}
+\end{formula}
+
+\begin{idea}[四种情况一张表]
+表里设 $n_2\ge n_3$，对称波导时 $n_2=n_3$，第三行不存在。
+\par\smallskip
+\begin{tabular}{@{}llP{8.6cm}@{}}
+$\beta$ 的范围 & 芯层 & 包层\\ \midrule
+$\beta>k_0n_1$ & 指数 & 指数：芯层两侧的指数解在两个界面上无法同时接上，无物理解\\
+$k_0n_2<\beta<k_0n_1$ & 余弦（振荡） & 两侧都指数衰减：\textbf{导模}\\
+$k_0n_3<\beta<k_0n_2$ & 余弦 & 衬底一侧余弦、覆盖层一侧指数：\textbf{衬底辐射模}\\
+$\beta<k_0n_3$ & 余弦 & 两侧都是余弦：能量向外辐射，\textbf{辐射模}
+\end{tabular}
+\end{idea}
+
+\section{TE 模的特征方程}\label{sec:charTE}
+
+\begin{exam}{推导：TE 模特征方程（必会）\src{I2-s63--65}}
+\textbf{第 0 步}（边界条件）：$E_y$ 是切向分量，在界面上连续；$H_z=\frac{1}{i\omega\mu_0}\partial_xE_y$ 也是切向分量，同样连续，所以 $\partial E_y/\partial x$ 也连续。
+
+\textbf{第 1 步}（$x=-a$）：在下界面上，这两个连续条件写成
+\[
+E_1\cos(k_xa+\varphi)=E_2,\qquad k_xE_1\sin(k_xa+\varphi)=\alpha_2E_2 .
+\]
+两式相除，就得到 $\tan(k_xa+\varphi)=\dfrac{\alpha_2}{k_x}$。
+
+\textbf{第 2 步}（$x=a$）：上界面的做法相同，
+\[
+E_1\cos(k_xa-\varphi)=E_3,\qquad k_xE_1\sin(k_xa-\varphi)=\alpha_3E_3 .
+\]
+两式相除得到 $\tan(k_xa-\varphi)=\dfrac{\alpha_3}{k_x}$。
+
+\textbf{第 3 步}（消去 $\varphi$）：因为 $\tan$ 的周期为 $\pi$，上面两式可以写成
+$k_xa+\varphi=\arctan\frac{\alpha_2}{k_x}+p\pi$ 和 $k_xa-\varphi=\arctan\frac{\alpha_3}{k_x}+q\pi$。两式相加，并记 $m=p+q$，得到
+\[
+\boxed{2k_xa=m\pi+\arctan\frac{\alpha_2}{k_x}+\arctan\frac{\alpha_3}{k_x}},\qquad m=0,1,2,\dots
+\]
+两式相减则得到 $\varphi=\frac12\big[\arctan\frac{\alpha_2}{k_x}-\arctan\frac{\alpha_3}{k_x}\big]+\frac{(p-q)\pi}{2}$。
+
+对称波导里 $\alpha_2=\alpha_3$，方括号为零，只剩 $\varphi=(p-q)\pi/2$。$p-q$ 和 $p+q=m$ 相差 $2q$，奇偶相同，所以 $(p-q)\pi/2$ 和 $m\pi/2$ 只差 $\pi$ 的整数倍，而 $\varphi$ 差 $\pi$ 只会让整个场变号，于是可以直接取 $\varphi=m\pi/2$：$m$ 为偶数时芯层里的场是余弦（\textbf{偶模}），为奇数时是正弦（\textbf{奇模}）。
+\end{exam}
+
+\begin{formula}[label=fml:charTE]{TE 模特征方程（本征值方程）}\ix{特征方程}
+\[
+2k_xa=m\pi+\arctan\frac{\alpha_2}{k_x}+\arctan\frac{\alpha_3}{k_x},\qquad
+k_x=\sqrt{k_0^2n_1^2-\beta^2},\ \alpha_{2,3}=\sqrt{\beta^2-k_0^2n_{2,3}^2}.
+\]
+式中三个量都是 $\beta$ 的函数，所以这是一个关于 $\beta$ 的超越方程；$m$ 是模式阶数，\textbf{即芯层中场的零点个数}。\src{I2-s65}
+\end{formula}
+
+\section{TM 模的特征方程}\label{sec:charTM}
+
+\begin{formula}[label=fml:charTM]{TM 模特征方程}
+TM 模的未知函数是 $H_y$，边界上 $H_y$ 连续，$E_z=\frac{i}{\omega\varepsilon}\partial_xH_y$ 连续，也就是 $\frac{1}{n^2}\partial_xH_y$ 连续。照 TE 的步骤推下去，\textbf{衰减系数前面会多出折射率的平方比}：
+\[
+2k_xa=m\pi+\arctan\Big(\frac{n_1^2}{n_2^2}\frac{\alpha_2}{k_x}\Big)+\arctan\Big(\frac{n_1^2}{n_3^2}\frac{\alpha_3}{k_x}\Big).
+\]
+\src{I2-s66}
+\end{formula}
+
+\begin{warn}[TM 的 $1/n^2$ 从哪来]
+边界上连续的是 $E_z$，而 $E_z\propto\frac{1}{\varepsilon}\partial_xH_y$。由于 $\varepsilon$ 在界面两侧不同，\textbf{真正连续的是} $\frac{1}{n^2}\partial_xH_y$，而不是 $\partial_xH_y$。两侧各除以自己的 $n^2$，两式相除后就出现了 $n_1^2/n_2^2$。
+\end{warn}
+
+\section{射线法与波动方程法一致}\label{sec:raywave}
+
+\begin{formula}{两种方法的对应关系}\ix{射线法}\ix{波动方程法}
+\begin{tabular}{@{}lll@{}}
+\toprule
+射线法 & 波动方程法 & 对应\\ \midrule
+光线角 $\theta$ & 传播常数 $\beta$ & $\beta=n_1k_0\sin\theta$\\
+$n_1k_0\cos\theta$ & 横向波矢 $k_x$ & $k_x=\sqrt{n_1^2k_0^2-\beta^2}=n_1k_0\cos\theta$\\
+全厚度 $t$ & $2a$ & $t=2a$\\
+半个全反射相移 $\frac{\phi_{1j}}{2}$ & $\arctan\frac{\alpha_j}{k_x}$ & $\alpha_j=k_0\sqrt{n_1^2\sin^2\theta-n_j^2}$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+代入后，射线法的 $2n_1k_0t\cos\theta-\phi_{12}-\phi_{13}=2m\pi$ 除以 2，就是波动法的 $2k_xa=m\pi+\arctan\frac{\alpha_2}{k_x}+\arctan\frac{\alpha_3}{k_x}$。\src{I2-s67}
+\end{formula}
+
+\begin{idea}[为什么会一样]
+把芯层里的余弦场 $\cos(k_xx-\varphi)\ee^{i\beta z}$ 拆开，得到 $\frac12\big[\ee^{i(k_xx+\beta z)}+\ee^{i(-k_xx+\beta z)}\big]$，这正是两束分别斜着向上、向下走的平面波，波矢为 $(\pm k_x,\beta)$，与 $z$ 轴的夹角满足 $\tan=k_x/\beta$。射线法里的锯齿光线就是这两束平面波，包层里的指数尾巴则是全反射时的倏逝波，所以\textbf{两种方法描述的是同一个场}。
+\end{idea}
+
+\section{对称波导的图解法}\label{sec:graph}
+
+\begin{formula}[label=fml:graph]{对称波导的两条曲线}\ix{图解法}\ix{对称波导}
+对称波导中 $n_2=n_3$，所以 $\alpha_2=\alpha_3=\alpha$。记 $u=k_xa$，$w=\alpha a$，特征方程就变成两条曲线：
+\[
+\text{(1)}\ \ w=u\tan\!\Big(u-\frac{m\pi}{2}\Big)\quad(\text{TE}),\qquad
+w=\frac{n_2^2}{n_1^2}\,u\tan\!\Big(u-\frac{m\pi}{2}\Big)\quad(\text{TM}),
+\]
+\[
+\text{(2)}\ \ u^2+w^2=k_0^2a^2(n_1^2-n_2^2)\equiv V^2 .
+\]
+其中 (2) 由 $k_x^2+\alpha^2=k_0^2(n_1^2-n_2^2)$ 乘以 $a^2$ 得到，是一个半径为 $V$ 的圆。两条曲线在第一象限（$u,w>0$）的\textbf{交点就是模式}。\src{I2-s68--69}
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=8.5cm,xmin=0,xmax=5.2,ymin=0,ymax=5.2,
+ xlabel={$u=k_xa$},ylabel={$w=\alpha a$},
+ xtick={0,1.5708,3.1416,4.7124},xticklabels={$0$,$\frac\pi2$,$\pi$,$\frac{3\pi}2$},
+ ytick={0,1,2,3,4,5},tick label style={font=\scriptsize},label style={font=\small},clip=true]
+\addplot[thick,domain=0:1.36,samples=80] {x*tan(deg(x))};
+\addplot[thick,domain=1.5708:2.95,samples=80] {-x/tan(deg(x))};
+\addplot[thick,domain=3.1416:4.45,samples=80] {x*tan(deg(x))};
+\addplot[dashed,domain=0:90,samples=60] ({1.2*cos(x)},{1.2*sin(x)});
+\addplot[dashed,domain=0:90,samples=60] ({2.6*cos(x)},{2.6*sin(x)});
+\addplot[densely dotted,thick,domain=0:90,samples=80] ({4.67*cos(x)},{4.67*sin(x)});
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0.82,0.88)(1.29,4.49)(2.56,3.91)(3.77,2.75)};
+\draw[gray] (axis cs:1.5708,0)--(axis cs:1.5708,5.2); \draw[gray] (axis cs:3.1416,0)--(axis cs:3.1416,5.2);
+\node[font=\scriptsize,anchor=east] at (axis cs:1.25,4.7) {$m=0$};
+\node[font=\scriptsize] at (axis cs:2.25,4.9) {$m=1$};
+\node[font=\scriptsize] at (axis cs:3.75,4.9) {$m=2$};
+\node[font=\scriptsize,anchor=south west] at (axis cs:0.3,1.15) {$V=1.2$};
+\node[font=\scriptsize,anchor=south west] at (axis cs:1.75,1.9) {$V=2.6$};
+\node[font=\scriptsize,anchor=east] at (axis cs:4.35,1.0) {$V=4.67$};
+\end{axis}
+\end{tikzpicture}
+
+{\small 对称平板波导 TE 模的图解法。实线是 $w=u\tan(u-m\pi/2)$，每支从 $u=m\pi/2$ 出发；虚线和点线是半径为 $V$ 的四分之一圆。$V=1.2$ 的圆只与 $m=0$ 一支相交（单模），$V=2.6$ 与两支相交，$V=4.67$（$n_1=1.5,n_2=1.45,a=3\,\mu$m，$\lambda=1.55\,\mu$m）与三支相交，黑点就是交点。}
+\end{center}
+
+\section{模式数、单模条件}\label{sec:modecount}
+
+\subsection{模式数公式与取整}
+
+\begin{formula}[label=fml:modecount]{对称平板波导的模式数与单模条件}\ix{模式数}\ix{单模条件}
+结论可以直接从图上读出来。第 $m$ 支曲线从 $u=m\pi/2$、$w=0$ 出发向上，圆的半径 $V$ 必须超过 $m\pi/2$ 才能和它相交。因此在对称波导里，\textbf{0 阶模总是存在}，无论 $V$ 多小；而第 $m$ 阶模存在的条件是 $V>\dfrac{m\pi}{2}$，即 $k_0^2a^2(n_1^2-n_2^2)>\Big(\dfrac{m\pi}{2}\Big)^2$，比如 1 阶模需要 $V>\pi/2$，2 阶模需要 $V>\pi$。
+
+数一数满足条件的阶数，就得到每种偏振的\textbf{模式数}：
+\[
+M=\Big\lfloor\frac{2V}{\pi}\Big\rfloor+1=\Big\lfloor\frac{2k_0a\sqrt{n_1^2-n_2^2}}{\pi}\Big\rfloor+1 .
+\]
+要只剩基模，就得满足\textbf{单模条件} $V<\dfrac{\pi}{2}$，即 $k_0^2a^2(n_1^2-n_2^2)<\dfrac{\pi^2}{4}$，用全厚度写为 $t=2a<\dfrac{\lambda}{2\sqrt{n_1^2-n_2^2}}$。\textbf{TE 和 TM 的截止条件相同}，因为对称波导的 TM 曲线只是被压低了，起点不变，所以 TE、TM 各有 $M$ 个模。\src{I2-s70--73,79}
+\end{formula}
+
+\begin{warn}[模式数公式的取整]
+课件 \src{I2-s70} 写的是对 $\frac{2k_0a\sqrt{n_1^2-n_2^2}}{\pi}$ 向下取整。自己用 $V>m\pi/2$ 推一遍就会发现，允许的 $m$ 为 $0,1,\dots,\lfloor 2V/\pi\rfloor$，共 $\lfloor 2V/\pi\rfloor+1$ 个。例如 $V=1$ 时 $2V/\pi=0.64$，向下取整为 0，但实际有 1 个模（基模总存在）。\textbf{考试时写清楚推导}，用 $\lfloor 2V/\pi\rfloor+1$（$2V/\pi$ 不是整数时等于向上取整）。
+\end{warn}
+
+\hbneed{6\baselineskip}\subsection{两种平台的单模厚度}
+
+\begin{exam}{数值例：两种平台的单模厚度}
+先看掺锗石英，$n_1=1.47$，$n_2=1.46$，$\lambda=1.55\,\mu$m。这时 $\NA=\sqrt{1.47^2-1.46^2}=0.171$，单模要求 $t<\frac{1.55}{2\times0.171}=4.53\,\mu$m。
+
+再看 SOI 平板，$n_1=3.48$，$n_2=n_3=1.444$，算出 $\NA=3.166$，单模要求 $t<\frac{1.55}{2\times3.166}=0.245\,\mu$m，常用的 220 nm 硅层\textbf{正好落在单模范围内}。
+
+两者对比可以看出，\textbf{折射率差越大，单模波导越薄}，器件越紧凑，但对加工误差也越敏感。
+\end{exam}
+
+\section{截止}\label{sec:cutoff}
+
+\begin{formula}{截止条件、截止波长、截止厚度}\ix{截止}\ix{截止波长}
+模式\textbf{截止}指的是 $\beta\to k_0n_2$（$\neff\to n_2$），这时包层衰减系数 $\alpha\to0$，场不再被束缚，$b=0$。对称波导第 $m$ 阶模截止时 $V=m\pi/2$，由此得到截止波长和截止厚度：
+\[
+\lambda_c^{(m)}=\frac{2\pi a\sqrt{n_1^2-n_2^2}}{m\pi/2}=\frac{4a\sqrt{n_1^2-n_2^2}}{m}=\frac{2t\,\NA}{m},
+\qquad
+t_c^{(m)}=\frac{m\lambda}{2\NA}.
+\]
+也就是说，波长 $\lambda<\lambda_c^{(m)}$ 时第 $m$ 阶模可以传输，$\lambda>\lambda_c^{(m)}$ 时截止；要单模工作，波长范围就是 $\lambda>\lambda_c^{(1)}=2t\,\NA$。
+\src{I2-s74--75,79}
+\end{formula}
+
+\begin{idea}[截止时发生了什么]
+越接近截止，$\alpha$ 越小，倏逝尾巴就越长，越来越多的能量跑到包层里，最后整个场散到包层中，不再是导模。所以接近截止的模式\textbf{对弯曲和粗糙度特别敏感}，损耗也大。
+\end{idea}
+
+\section{非对称平板波导}\label{sec:asym}
+
+\subsection{非对称波导的截止条件}
+
+\begin{formula}{非对称波导的截止（补充）}\ix{非对称波导}
+考虑 $n_1>n_2>n_3$ 的情况（例如覆盖层是空气）。截止发生在 $\beta=k_0n_2$，此时$\alpha_2=0$，$\alpha_3=k_0\sqrt{n_2^2-n_3^2}$，$k_x=k_0\NA$，代入 F\ref{fml:charTE} 得
+\[
+k_0t\sqrt{n_1^2-n_2^2}=m\pi+\arctan\sqrt{\frac{n_2^2-n_3^2}{n_1^2-n_2^2}}\qquad(\text{TE 第 $m$ 阶模的截止}).
+\]
+右边在 $m=0$ 时也不为零，所以\textbf{非对称波导的基模也有截止}，芯层太薄时一个导模也没有，这是它和对称波导最大的区别。
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{玻璃上薄膜波导的截止厚度}
+
+\begin{exam}{数值例：玻璃上的薄膜波导}
+取 $n_1=1.5$，$n_2=1.45$（衬底），$n_3=1.0$（空气），$\lambda=1.55\,\mu$m。先算出 $\NA=0.384$，再算 $\sqrt{(n_2^2-n_3^2)/(n_1^2-n_2^2)}=\sqrt{1.1025/0.1475}=2.734$，于是 $\arctan2.734=1.220$。
+TE$_0$ 的截止厚度是 $t=\frac{1.220}{k_0\NA}=\frac{1.220}{4.054\times0.384}=0.78\,\mu$m，TE$_1$ 的是 $t=\frac{\pi+1.220}{1.557}=2.80\,\mu$m，TE$_2$ 的是 $4.82\,\mu$m。所以膜厚在 $0.78$ 到 $2.80\,\mu$m 之间时，\textbf{TE 偏振是单模的}。
+
+TM 模要在 $\arctan$ 里多乘 $(n_1/n_3)^2$ 重算，得到 TM$_0$、TM$_1$ 的截止厚度为 $0.91\,\mu$m 和 $2.92\,\mu$m，所以膜厚在 $0.91$ 到 $2.80\,\mu$m 之间时，TE$_0$ 和 TM$_0$ \textbf{同时存在，每种偏振各一个模}，这和第 \ref{ch:examples} 章 SOI 例题说单模时的口径相同。
+\end{exam}
+
+\section{归一化参数与色散曲线}\label{sec:Vb}
+
+\subsection{归一化频率与归一化传播常数}
+
+\begin{formula}[label=fml:Vb]{归一化频率 $V$ 与归一化传播常数 $b$}\ix{V 参数}\ix{归一化传播常数}\ix{归一化频率}
+特征方程里有 $n_1,n_2,a,\lambda$ 四个参数，改一个就得重解一次，\textbf{所以要做归一化}：
+\[
+V=k_0a\sqrt{n_1^2-n_2^2},\qquad
+b=\frac{(\beta/k_0)^2-n_2^2}{n_1^2-n_2^2}=\frac{\neff^2-n_2^2}{n_1^2-n_2^2},\quad 0\le b<1 .
+\]
+于是 $u=k_xa=V\sqrt{1-b}$，$w=\alpha a=V\sqrt b$，对称波导的 TE 特征方程就变成只含 $V,b$ 的普适形式：
+\[
+\boxed{V\sqrt{1-b}=\frac{m\pi}{2}+\arctan\sqrt{\frac{b}{1-b}}},\qquad m=0,1,2,\dots
+\]
+反过来，有效折射率可以由 $\neff=\sqrt{n_2^2+b(n_1^2-n_2^2)}$ 求出。\src{I2-s77--78}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{从归一化色散曲线读出模式}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=6.2cm,xmin=0,xmax=8,ymin=0,ymax=1,xlabel={$V$},ylabel={$b$},
+ grid=major,grid style={gray!20},tick label style={font=\scriptsize},label style={font=\small},
+ xtick={0,1.5708,3.1416,4.7124,6.2832},xticklabels={$0$,$\frac\pi2$,$\pi$,$\frac{3\pi}2$,$2\pi$}]
+\pgfplotsinvokeforeach{0,1,2,3}{
+\addplot[thick,domain=0.0005:0.97,samples=120,variable=\b] ({(#1*pi/2+rad(atan(sqrt(\b/(1-\b)))))/sqrt(1-\b)},{\b});
+}
+\node[font=\scriptsize] at (axis cs:1.2,0.62) {TE$_0$};
+\node[font=\scriptsize] at (axis cs:3.0,0.45) {TE$_1$};
+\node[font=\scriptsize] at (axis cs:4.6,0.35) {TE$_2$};
+\node[font=\scriptsize] at (axis cs:6.25,0.3) {TE$_3$};
+\end{axis}
+\end{tikzpicture}
+
+{\small 对称平板波导 TE 模的归一化色散曲线 $b(V)$。TE$_m$ 在 $V=m\pi/2$ 处从 $b=0$ 出发（截止），$V\to\infty$ 时 $b\to1$（场几乎全在芯层，$\neff\to n_1$）。}
+\end{center}
+
+\begin{idea}[从图上读出的四件事]
+给定 $V$ 后在图上画一条竖线，它和几条曲线相交，\textbf{就有几个模}。在同一个 $V$ 下，$m=0$ 的 $b$ 最大（$\beta$ 也最大），$m$ 越大 $b$ 越小。
+
+每条曲线落到 $b=0$ 处对应的 $V$ 就是这个模的截止 $V$，例如 TE$_1$ 的截止点在 $\pi/2$，所以 $V<\pi/2$ 是单模区，比它大就进入多模区。
+
+TM 模的曲线和 TE 稍有不同，不过相对折射率差 $\Delta=\dfrac{n_1^2-n_2^2}{2n_1^2}\approx\dfrac{n_1-n_2}{n_1}$ 不到 1\% 时，\textbf{同阶的 TE、TM 可以认为相同}。\src{I2-s79}
+
+模式习惯用阶数做下标，写成 TE$_0$、TE$_1$、TM$_0$ 等。
+\end{idea}
+
+\hbneed{6\baselineskip}\subsection{色散曲线与群速度}
+
+\begin{formula}{色散曲线（$\omega$ 与 $\beta$ 的关系图）}\ix{色散曲线}\ix{群速度}
+均匀介质中的平面波满足 $\omega=\frac{c}{n}k$，在图上是一条直线。平板波导的导模曲线则夹在包层线 $\omega=\frac{c}{n_2}\beta$ 和芯层线 $\omega=\frac{c}{n_1}\beta$ 之间，频率低时贴近包层线（接近截止），频率高时贴近芯层线。
+
+从这条曲线上可以读出两种速度，相速度是 $v_p=\omega/\beta=c/\neff$，群速度是 $v_g=\dd\omega/\dd\beta=c/\ngr$，其中\textbf{群折射率} $\ngr=\neff-\lambda\dfrac{\dd\neff}{\dd\lambda}$（补充）。即使材料本身不色散，$\neff$ 也会随 $\lambda$ 变化，这叫\textbf{波导色散}。
+\src{I2-s80,87}
+\end{formula}
+
+\hbneed{6\baselineskip}\subsection{求传播常数的步骤}
+
+\begin{recipe}[label=rc:order]{求传播常数的顺序（课件流程）}
+\begin{enumerate}
+\item 已知波导参数 $a,n_1,n_2$ 和波长 $\lambda$。
+\item 算 $V=\frac{2\pi}{\lambda}a\sqrt{n_1^2-n_2^2}$，判断有几个模（F\ref{fml:modecount}）。
+\item 由色散曲线（或数值解 F\ref{fml:Vb}）读出各模式的 $b$。
+\item 由 $\neff=\sqrt{n_2^2+b(n_1^2-n_2^2)}$ 求出有效折射率，再得到 $\beta=k_0\neff$。
+\item 由 $k_x=\frac{V\sqrt{1-b}}{a}$、$\alpha=\frac{V\sqrt b}{a}$ 写出电场分布，再求其余场分量。
+\item 需要时由 $\neff(\lambda)$ 求群速度和色散。
+\end{enumerate}
+\src{I2-s87}
+\end{recipe}
+
+\section{模式的场分布}\label{sec:field}
+
+\begin{formula}{场分布的性质}\ix{场分布}\ix{穿透深度}
+解出 $\beta$ 后代入分区解，确定系数就得到 $E_y$，再由 $H_x=-\frac{\beta}{\omega\mu_0}E_y$，$H_z=\frac{1}{i\omega\mu_0}\partial_xE_y$ 求其余分量。\src{I2-s81}
+
+场在覆盖层和衬底中按指数衰减，衰减的快慢由 $\alpha_2$、$\alpha_3$ 决定。$\alpha$ 大则衰减快，穿透深度 $1/\alpha$ 浅，场主要束缚在芯层；$\alpha$ 小则束缚能力差。$\alpha$ 既与包层折射率有关，也与模阶 $m$ 密切相关：\textbf{$m$ 越大，$\beta$ 越小，$\alpha_2,\alpha_3$ 也越小}，所以高阶模的场会延伸到芯层外更远的地方。
+
+再看场的形状。对称波导里，偶数阶模是偶函数（芯层里为余弦），奇数阶模是奇函数（正弦），$m$ 阶模在芯层里有 $m$ 个零点。非对称波导的场则\textbf{偏向折射率较高的衬底一侧}（$\alpha_2<\alpha_3$，衬底一侧的尾巴更长）。
+\src{I2-s82--83}
+\end{formula}
+
+\begin{idea}[有效厚度（补充）]
+因为场伸进了包层，\textbf{模式实际占据的厚度比芯层要厚}：$t_{\text{eff}}=t+\frac1{\alpha_2}+\frac1{\alpha_3}$。接近截止时 $\alpha\to0$，有效厚度趋于无穷，场散开、不再被束缚，和上面讲截止时说的是同一件事。
+\end{idea}
+
+\begin{formula}{模式的完整写法}
+\[
+\bm E(\bm r,t)=\bm E_0(x)\exp(i\beta z)\exp(-i\omega t),\qquad\beta=k_0\neff,\qquad n_2<\neff<n_1 .
+\]
+和平面波 $\bm E_0\exp(ikz)\exp(-i\omega t)$ 对比，横向从均匀变成了有形状的 $\bm E_0(x)$，纵向波数则从 $k_0n$ 变成了 $k_0\neff$。\src{I2-s84--85}
+\end{formula}
+
+\hbneed{13\baselineskip}
+\section{导模、辐射模与正交性}\label{sec:orth}
+
+\begin{formula}{导模与辐射模对比}\ix{导模}\ix{辐射模}
+\begin{tabular}{@{}P{3cm}P{5.8cm}P{5.8cm}@{}}
+\toprule
+ & 导模 & 辐射模\\ \midrule
+包层中的场 & 指数衰减 & 振荡\\
+传播常数 & 分立 & 连续\\
+损耗 & 理论上无损耗 & 沿传播方向有损耗\\
+其他 & 各导模互相正交 & 与导模一起组成完备正交函数集\\
+\bottomrule
+\end{tabular}
+\src{I2-s88--89}
+\end{formula}
+
+\begin{formula}[label=fml:orth]{导模的正交归一关系（TE）}\ix{正交性}
+\[
+\int_{-\infty}^{\infty}E_y^{(m)}E_y^{(s)*}\dd x=\frac{2\omega\mu_0}{\beta_m}\,\delta_{s,m},\qquad
+\delta_{s,m}=\begin{cases}1,&s=m\\0,&s\ne m\end{cases}
+\]
+右边的系数来自功率归一化：单位宽度的功率 $P=-\frac12\int\mathrm{Re}(E_yH_x^*)\dd x=\frac{\beta}{2\omega\mu_0}\int|E_y|^2\dd x$，取 $\int|E_y|^2\dd x=\frac{2\omega\mu_0}{\beta}$，就意味着\textbf{每个模式携带单位功率}。\src{I2-s88}
+\end{formula}
+
+\section{特征模展开}\label{sec:expand}
+
+\subsection{模式展开与光束蠕动}
+
+\begin{formula}[label=fml:expand]{任意入射场的模式展开}\ix{模式展开}
+任意电场分布的光入射到波导里，都可以按模式（导模 + 辐射模）展开，\textbf{就像傅里叶级数那样}：
+\[
+E(x,z,t)=\sum_mA_mE^{(m)}(x)\exp[i(\beta_mz-\omega t)]\ +\ (\text{辐射模积分}),
+\]
+展开系数利用正交性来求（重叠积分）：
+\[
+A_m=\frac{\beta_m}{2\omega\mu_0}\int_{-\infty}^{\infty}E_{\text{入}}(x)E^{(m)*}(x)\dd x .
+\]
+\src{I2-s89}
+\end{formula}
+
+\begin{idea}[光束像蛇一样蠕动]
+各导模以各自的 $\beta_m$ 前进，传播过程中不同模式之间的相位差 $(\beta_m-\beta_s)z$ 不断变化，叠加出的场形状也就随 $z$ 改变，于是光斑在芯层里左右摆动，\textbf{像蛇一样蠕动着前进}；辐射模的部分则逐渐漏掉。\src{I2-s89}
+
+两个模式的情形最简单：TE$_0$ 和 TE$_1$ 同时激发时，光斑在 $L_\pi=\dfrac{\pi}{\beta_0-\beta_1}$ 的距离上从一侧摆到另一侧（补充）。多模干涉耦合器（MMI）和定向耦合器\textbf{用的都是这个道理}（旧版讲义的内容，见附录 A）。
+\end{idea}
+
+\hbneed{6\baselineskip}\subsection{对称平板波导的综合算例}
+
+\begin{exam}[label=ex:symnum]{综合数值例：对称平板波导的模式}
+\textbf{题}：对称平板波导，$n_1=1.5$，$n_2=n_3=1.45$，芯层全厚度 $6\,\mu$m，$\lambda=1.55\,\mu$m。求 TE 模式数、各模式有效折射率、TE$_0$ 的穿透深度；芯厚为多少时单模？
+
+\textbf{解}：
+\begin{enumerate}
+\item $a=3\,\mu$m，$k_0=2\pi/1.55=4.054\,\mu\text{m}^{-1}$，$\NA=\sqrt{1.5^2-1.45^2}=0.384$，$V=k_0a\NA=4.67$。
+\item $2V/\pi=2.97$，模式数 $M=\lfloor2.97\rfloor+1=3$：TE$_0$、TE$_1$、TE$_2$。
+\item 用图解（或数值求根）找 $w=u\tan(u-m\pi/2)$ 与 $u^2+w^2=V^2$ 的交点，TE$_0$ 为 $u=1.291$，$w=4.489$，TE$_1$ 为 $u=2.561$，$w=3.906$，TE$_2$ 为 $u=3.772$，$w=2.754$。
+\item 由 $\neff=\sqrt{n_1^2-(u/k_0a)^2}$ 算出 TE$_0$ 为 1.4962，TE$_1$ 为 1.4851，TE$_2$ 为 1.4676，都在 $(1.45,1.5)$ 内。
+\item TE$_0$ 的穿透深度 $1/\alpha=a/w=3/4.489=0.67\,\mu$m，TE$_2$ 的是 $3/2.754=1.09\,\mu$m，可见高阶模伸得更远。
+\item 单模要求 $t<\frac{\lambda}{2\NA}=\frac{1.55}{0.768}=2.02\,\mu$m。
+\end{enumerate}
+同参数下 TM 模的 $\neff$ 为 1.4962、1.4849、1.4672，\textbf{比同阶 TE 略小}。
+\end{exam}
+
+\hbneed{6\baselineskip}\subsection{平板波导模式题的总套路}
+
+\begin{recipe}[label=rc:modes]{平板波导模式题的总套路}
+\begin{enumerate}
+\item 看清对称还是非对称、给的是全厚度还是半厚度、问 TE 还是 TM。
+\item 算出 $V=k_0a\NA$。对称波导的模式数是 $\lfloor2V/\pi\rfloor+1$，单模条件是 $V<\pi/2$；非对称波导则要用 §\ref{sec:asym} 的截止式逐阶比较。
+\item 求 $\beta$ 时先写出特征方程（F\ref{fml:charTE} 或 F\ref{fml:charTM}），对称波导可以用图解两曲线（F\ref{fml:graph}），也可以查 $b$ 与 $V$ 的关系曲线（F\ref{fml:Vb}）。
+\item 写场时芯层用 $\cos/\sin$，包层用 $\ee^{-\alpha|x|}$，并说明穿透深度 $1/\alpha$ 和阶数的关系。
+\item 推导题按这条路线走：从 Helmholtz 方程 $\to$ 分区解 $\to$ 两个界面各写 $E_y$、$\partial_xE_y$ 连续 $\to$ 相除得 $\tan$ $\to$ 相加消去 $\varphi$。
+\item 交卷前检查三件事，$\neff$ 是否在 $(n_2,n_1)$ 之间，TM 有没有漏 $(n_1/n_2)^2$，$a$ 和 $t$ 有没有混。
+\end{enumerate}
+\end{recipe}
